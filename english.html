@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภาษาอังกฤษ — สสท.ทร. พ.ศ.2568</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    /* ===== Memory-Optimized Color Palette =====
+       งานวิจัยทางจิตวิทยาสีสำหรับการเรียนรู้:
+       - Teal/Cyan = สีเย็น ช่วยสมาธิและความจำระยะยาว
+       - Amber/Gold = สีอุ่น เป็นจุดเน้น (von Restorff effect — ช่วยจำสิ่งที่แตกต่าง)
+       - Sage Green = สีบวก ลดความเครียด ใช้สำหรับคำตอบถูก
+       - Soft Coral = สีแดงนุ่ม ไม่กระตุ้นความเครียด ใช้สำหรับคำตอบผิด
+       - Off-white บน Warm Navy = ลดอาการตาล้าจากการอ่านนาน */
+
+    --navy: #0F1B2E;        /* warm dark navy - ลดความเย็นเกินไป สบายตา */
+    --navy2: #1A2942;       /* card background, slightly elevated */
+    --blue: #1E3A6E;        /* deep blue - secondary surfaces */
+    --blue2: #14B8A6;       /* teal - main interactive (button) — ช่วยสมาธิ */
+    --cyan: #5EEAD4;        /* soft teal - primary accent — สบายตา ตื่นตัวอ่อน */
+    --cyan2: #A7F3D0;       /* very soft teal - subtitles/labels */
+    --gold: #FCD34D;        /* warm amber - memory cue ⭐ */
+    --gold2: #FEF3C7;       /* soft amber - highlight text */
+    --green: #86EFAC;       /* sage green - success, calm reinforcement */
+    --red: #FCA5A5;         /* soft coral - error, gentle */
+    --orange: #FDBA74;      /* soft orange - warning */
+    --white: #F1F5F9;       /* off-white - main text (ไม่ขาวจัด ลดตาล้า) */
+    --muted: #94A3B8;       /* cool gray - secondary text */
+    --card: rgba(167,243,208,0.04);  /* very subtle teal tint on cards */
+    --border: rgba(94,234,212,0.18); /* soft teal border */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px -2px rgba(94,234,212,0.4);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+  .nav-tab:hover { background: var(--card); color: var(--white); }
+  .nav-tab.active { background: rgba(94,234,212,0.15); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== CHAPTER OVERVIEW ===== */
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .chapter-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(94,234,212,0.25); }
+  .chapter-card:hover::before { opacity: 1; }
+  .ch-num { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ch-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .topic-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+    color: var(--cyan2);
+  }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-controls {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .fc-filter {
+    padding: 7px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--white); cursor: pointer; font-family: 'Sarabun', sans-serif;
+  }
+  .fc-filter option { background: var(--navy2); }
+  .btn {
+    padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+  }
+  .btn-primary { background: var(--blue2); color: var(--navy); font-weight: 700; }
+  .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--cyan); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-red { background: var(--red); color: white; }
+
+  .card-stage {
+    perspective: 1200px;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, var(--navy2), #1E3A6E);
+    border: 1px solid var(--border);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0E2620, #1A4D3D);
+    border: 1px solid rgba(134,239,172,0.3);
+    transform: rotateY(180deg);
+  }
+  .card-chapter-label {
+    font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8;
+  }
+  .card-question { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 1.5rem; }
+  .card-answer { font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .card-answer .highlight { color: var(--gold); font-weight: 700; text-shadow: 0 0 12px rgba(252,211,77,0.25); }
+  .card-answer .code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--cyan2); }
+
+  .card-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-progress {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+  }
+  .card-progress-fill { height: 100%; background: var(--cyan); border-radius: 4px; transition: width 0.3s; }
+  .card-counter { font-size: 12px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue2)); transition: width 0.4s; }
+  .quiz-q-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .quiz-score-badge {
+    background: rgba(244,161,0,0.15); border: 1px solid rgba(244,161,0,0.3);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gold2);
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, rgba(94,234,212,0.04), rgba(20,184,166,0.06));
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem 2rem; margin-bottom: 1.2rem;
+  }
+  .quiz-chapter-tag {
+    font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .quiz-q-text { font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; line-height: 1.5; transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: var(--cyan); background: rgba(94,234,212,0.08); transform: translateX(2px); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(134,239,172,0.14); color: var(--green); box-shadow: 0 0 0 1px rgba(134,239,172,0.3); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(252,165,165,0.10); color: var(--red); }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  }
+
+  .quiz-explanation {
+    background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px; padding: 1rem 1.2rem; font-size: 13px; line-height: 1.7;
+    margin-bottom: 1.2rem; display: none;
+  }
+  .quiz-explanation.visible { display: block; }
+  .quiz-explanation strong { color: var(--cyan2); }
+
+  .quiz-result {
+    text-align: center; padding: 3rem 2rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .result-score { font-size: 64px; font-weight: 700; color: var(--gold2); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+  .result-grade { font-size: 24px; font-weight: 600; margin-bottom: 2rem; }
+  .result-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .green-text { color: var(--green); }
+  .red-text { color: var(--red); }
+  .gold-text { color: var(--gold2); }
+
+  /* ===== REFERENCE ===== */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ref-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem;
+  }
+  .ref-title { font-size: 13px; font-weight: 600; color: var(--cyan2); margin-bottom: 10px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ref-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .ref-table td:first-child { color: var(--muted); width: 40%; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table .val { color: var(--white); font-weight: 500; }
+  .ref-table .mono { font-family: 'IBM Plex Mono', monospace; color: var(--cyan2); font-size: 11px; }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: radial-gradient(ellipse at top, rgba(0,180,216,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+    margin: -2rem -2rem 2.5rem;
+  }
+  .home-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .home-subtitle { color: var(--muted); font-size: 14px; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+  .home-badge {
+    display: inline-block;
+    background: rgba(244,161,0,0.15);
+    border: 1px solid rgba(244,161,0,0.3);
+    color: var(--gold2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .subject-card {
+    background: linear-gradient(145deg, var(--navy2), rgba(26,74,138,0.3));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .subject-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--card);
+  }
+  .subject-card:not(.disabled):hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(94,234,212,0.5);
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .subject-card:not(.disabled):hover::after { opacity: 1; }
+  .subj-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .subject-card.disabled .subj-icon {
+    background: var(--card);
+    border: 1px dashed var(--border);
+  }
+  .subj-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .subj-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--cyan2);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .subj-meta span { display: flex; align-items: center; gap: 5px; }
+  .subj-status-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .status-active { background: rgba(6,214,160,0.18); color: var(--green); border: 1px solid rgba(6,214,160,0.4); }
+  .status-coming { background: rgba(136,153,187,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .home-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .home-stat-num { font-size: 26px; font-weight: 700; color: var(--cyan); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  .home-stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ===== SUBJECT HERO / BREADCRUMB ===== */
+  .subject-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .breadcrumb-back:hover { color: var(--cyan); border-color: var(--cyan); }
+  .subject-hero-info { flex: 1; }
+  .subject-hero-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .subject-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .home-view, .subject-view { display: none; }
+  .home-view.active, .subject-view.active { display: block; }
+
+  /* ===== CHAPTER DETAIL MODAL ===== */
+  .chapter-card {
+    position: relative;
+  }
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px;
+  }
+  .chapter-card:hover::after {
+    content: '👁 คลิกดูรายละเอียด';
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 46, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--navy2);
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px -10px rgba(94,234,212,0.4);
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-header {
+    padding: 1.5rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(20,184,166,0.05));
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+  .modal-ch-num { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-ch-title { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--white); }
+  .modal-ch-summary { font-size: 13px; color: var(--cyan2); line-height: 1.7; margin-bottom: 8px; }
+  .modal-ch-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-ch-topics .topic-tag { font-size: 10px; }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+  .modal-body { padding: 1.5rem 1.8rem 2rem; }
+  .modal-section {
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    background: rgba(94,234,212,0.04);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+  }
+  .modal-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-section-body {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.8;
+  }
+  .modal-section-body .highlight-key {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .modal-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .app-header { padding: 0 1rem; }
+    .card-question { font-size: 15px; }
+    .quiz-q-text { font-size: 15px; }
+    .result-score { font-size: 48px; }
+    .home-hero { margin: -1rem -1rem 1.5rem; padding: 2rem 1rem; }
+    .home-title { font-size: 24px; }
+    .subject-hero { flex-wrap: wrap; }
+  }
+</style>
+<style>
+  :root { --subject-accent: #FDBA74; --subject-dim: rgba(253,186,116,0.15); --subject-border: rgba(253,186,116,0.3); }
+  .nav-tab.active { background:rgba(253,186,116,0.15);border-color:#FDBA74;color:#FDBA74;font-weight:600; }
+  .btn-primary { background:#FDBA74;color:var(--navy);font-weight:700; }
+  .btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px); }
+  .card-chapter-label { color:#FDBA74; }
+  .quiz-score-badge { color:#FDBA74;background:rgba(253,186,116,0.15);border-color:rgba(253,186,116,0.3); }
+  .ref-title { color:#FDBA74; }
+  .back-btn { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:16px;transition:all .15s;flex-shrink:0; }
+  .back-btn:hover { color:var(--white);border-color:#FDBA74; }
+  .topic-tag { background:rgba(253,186,116,0.15);border-color:rgba(253,186,116,0.3);color:#FDBA74; }
+  .chapter-card:hover { border-color:#FDBA74;box-shadow:0 8px 24px -8px rgba(0,0,0,.35); }
+  .card-front { border-color:rgba(253,186,116,0.3); }
+  .quiz-progress-fill { background:linear-gradient(90deg,#FDBA74,#FDBA7488); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <a href="home.html" class="back-btn" title="กลับหน้าหลัก">←</a>
+    <div class="logo-icon" id="subjectIcon">📡</div>
+    <div>
+      <div class="logo-text" id="subjectName">วิชา</div>
+      <div class="logo-sub">สสท.ทร. พ.ศ.2568</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('overview',this)">📚 ภาพรวมบท</button>
+    <button class="nav-tab" onclick="showScreen('flashcard',this)">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showScreen('quiz',this)">📝 ข้อสอบฝึกหัด</button>
+    <button class="nav-tab" onclick="showScreen('reference',this)">📋 ตารางอ้างอิง</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<section id="screen-overview" class="screen active">
+  <p class="section-title" id="overviewLabel">เนื้อหา — คลิกเพื่อดูรายละเอียด</p>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+</section>
+
+<section id="screen-flashcard" class="screen">
+  <p class="section-title">ท่องจำแนวคิดสำคัญ</p>
+  <div class="flashcard-controls">
+    <select class="fc-filter" id="fcChapterFilter" onchange="filterFlashcards()">
+      <option value="all">ทุกบท</option>
+    </select>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-primary" onclick="resetCards()">↺ เริ่มใหม่</button>
+    <span class="card-counter" id="fcCounter">1 / 1</span>
+  </div>
+  <div class="card-stage" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-chapter-label" id="cardChapterLabel"></div>
+        <div class="card-question" id="cardQuestion"></div>
+        <div class="card-hint">คลิกเพื่อดูคำตอบ</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-chapter-label" id="cardChapterLabel2"></div>
+        <div class="card-answer" id="cardAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← ก่อนหน้า</button>
+    <div class="card-progress"><div class="card-progress-fill" id="cardProgressFill"></div></div>
+    <button class="btn btn-primary" onclick="nextCard()">ถัดไป →</button>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <p class="section-title">ข้อสอบฝึกหัด</p>
+  <div id="quizStartScreen">
+    <div style="max-width:560px;margin:0 auto;text-align:center;padding:3rem 1rem">
+      <div style="font-size:56px;margin-bottom:1rem">📝</div>
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:.5rem">เริ่มทำข้อสอบ</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7">เลือกบทและจำนวนข้อที่ต้องการ</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="fc-filter" id="quizChapterFilter">
+          <option value="all">ทุกบท (สุ่มผสม)</option>
+        </select>
+        <select class="fc-filter" id="quizCount">
+          <option value="10">10 ข้อ</option>
+          <option value="20" selected>20 ข้อ</option>
+          <option value="30">30 ข้อ</option>
+          <option value="999">ทั้งหมด</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+    </div>
+  </div>
+  <div id="quizActiveScreen" style="display:none">
+    <div class="quiz-header">
+      <span class="quiz-q-label" id="quizQLabel">1 / 20</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <span class="quiz-score-badge" id="quizScoreBadge">0 คะแนน</span>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-chapter-tag" id="quizChapterTag"></div>
+      <div class="quiz-q-text" id="quizQText"></div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none">ข้อถัดไป →</button>
+    </div>
+  </div>
+  <div id="quizResultScreen" style="display:none">
+    <div class="quiz-result">
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-label">คะแนนรวม</div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-num green-text" id="resCorrect">0</div><div class="stat-lbl">ถูก</div></div>
+        <div class="stat-item"><div class="stat-num red-text" id="resWrong">0</div><div class="stat-lbl">ผิด</div></div>
+        <div class="stat-item"><div class="stat-num gold-text" id="resTotal">0</div><div class="stat-lbl">ทั้งหมด</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startQuiz()">ทำอีกครั้ง</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('quizStartScreen').style.display='block';document.getElementById('quizResultScreen').style.display='none'">เปลี่ยนชุดข้อสอบ</button>
+        <a href="home.html" class="btn btn-ghost">← กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-reference" class="screen">
+  <p class="section-title">ตารางอ้างอิงด่วน</p>
+  <div class="ref-grid" id="refGrid"></div>
+</section>
+
+</main>
+
+<script>
+
+// ===== DATA =====
+const chapters = [
+  { num:1, title:"Vocabulary — Family & Relationships",
+    summary:"คำศัพท์ครอบครัว ความสัมพันธ์ และคำเรียกบุคคล grandfather grandmother aunt uncle niece nephew single married",
+    topics:["Family","Relationships","Single/Married"] },
+  { num:2, title:"Vocabulary — Occupations & Education",
+    summary:"คำศัพท์เกี่ยวกับอาชีพ การศึกษา การเลือกสาขา dentist nurse doctor degree professional/technical field",
+    topics:["Jobs","Education","Career"] },
+  { num:3, title:"Vocabulary — Weather, Environment & Emotions",
+    summary:"คำศัพท์เกี่ยวกับสภาพอากาศ พายุ และอารมณ์ frightened pleased angry tired hungry hurt",
+    topics:["Weather","Storm","Emotions"] },
+  { num:4, title:"Grammar — Present Perfect Tense",
+    summary:"การใช้ have/has + V3 สำหรับเหตุการณ์ที่เริ่มในอดีตและยังต่อเนื่องถึงปัจจุบัน หรือเหตุการณ์ที่เพิ่งเสร็จสิ้น",
+    topics:["have/has + V3","for/since","ever/never"] },
+  { num:5, title:"Grammar — If Clauses (Conditional)",
+    summary:"ประโยคเงื่อนไขแบบ Present/Future Probability (Type 1) — If + present, will + V1",
+    topics:["Type 1","Real conditional","If + present"] },
+  { num:6, title:"Grammar — Time Adverbs",
+    summary:"already / yet / still / anymore / no longer / any longer ใช้กับ Present Perfect และ Negative",
+    topics:["already","yet","still","anymore","no longer"] },
+  { num:7, title:"Grammar — Coordinate Conjunctions",
+    summary:"การเชื่อมประโยค and / but / or / so / for / nor / yet — แสดงความสัมพันธ์ระหว่างประโยค",
+    topics:["FANBOYS","and/or/but/so"] },
+  { num:8, title:"Grammar — Modal Verbs",
+    summary:"could (possibility), can (ability), will (future), may/might (probability) และการใช้ในรูปต่างๆ",
+    topics:["could","can","will","may/might"] },
+  { num:9, title:"Grammar — -ing / -ed Adjectives",
+    summary:"-ing adjective อธิบายลักษณะของสิ่งของ/สถานการณ์ | -ed adjective อธิบายความรู้สึกของบุคคล",
+    topics:["interesting/interested","boring/bored","exciting/excited"] },
+  { num:10, title:"Conversation Patterns & Common Phrases",
+    summary:"วลีสนทนาทั่วไป การถาม-ตอบ การให้ข้อเสนอแนะ การพูดถึงการตัดสินใจ และโครงสร้างประโยค Q&A",
+    topics:["Greetings","Suggestions","Decisions","Q&A"] },
+  { num:11, title:"Armed Forces & Military Ranks ⭐",
+    summary:"คำศัพท์เกี่ยวกับกองทัพ ยศชั้น และคำที่ใช้ในชีวิตทหาร — Army, Navy, Air Force, Marine Corps + Petty Officer ranks (Book 14)",
+    topics:["Armed Forces","Petty Officer","Insignia","Rank/Grade"] },
+  { num:12, title:"Comparatives & Superlatives",
+    summary:"การเปรียบเทียบขั้นกว่า (-er/more) และขั้นสูงสุด (-est/most) สำหรับ adjective และ adverb (Book 13, 15)",
+    topics:["-er/-est","more/most","irregular forms"] },
+  { num:13, title:"Phrasal Verbs (Separable)",
+    summary:"กริยาวลีที่แยกได้ระหว่างกริยาและคำเสริม (Book 13)",
+    topics:["Separable","pick up/turn off"] },
+  { num:14, title:"Future Progressive Tense",
+    summary:"will be + V-ing สำหรับเหตุการณ์ที่กำลังดำเนินอยู่ในช่วงเวลาในอนาคต (Book 14)",
+    topics:["will be V-ing"] },
+  { num:15, title:"Reported Speech",
+    summary:"การถ่ายทอดคำพูดของผู้อื่น — ปรับ tense, pronoun, time (Book 15)",
+    topics:["He said that...","tense backshift"] },
+  { num:16, title:"Reflexive & Indefinite Pronouns",
+    summary:"Reflexive (myself/yourself) + Indefinite compounds (somewhere/anywhere/everyone) (Book 15)",
+    topics:["myself/yourself","someone/anyone"] },
+
+  // ===== BOOK 12 — Lesson by Lesson =====
+  { num:17, title:"📕 BOOK 12 — Lesson 1",
+    summary:"Family Vocabulary + If clauses (present/future probability) + Present Perfect Tense (have/has + V3, for/since)",
+    topics:["Family","If clauses","Present Perfect"] },
+  { num:18, title:"📕 BOOK 12 — Lesson 2",
+    summary:"Education choices + Time adverbs (already/yet/still/anymore) + Conjunctions (or/so)",
+    topics:["Education","Time Adverbs","or/so"] },
+  { num:19, title:"📕 BOOK 12 — Lesson 3",
+    summary:"Building/house vocabulary (enlarge, addition, suburb) + -ing/-ed Adjectives (interesting/interested)",
+    topics:["Building","-ing/-ed"] },
+  { num:20, title:"📕 BOOK 12 — Lesson 4-6",
+    summary:"Modals possibility (could/may/might) + Reported say + Mixed review",
+    topics:["Modals","Reported say"] },
+
+  // ===== BOOK 13 — Lesson by Lesson =====
+  { num:21, title:"📗 BOOK 13 — Lesson 1",
+    summary:"Sports vocabulary (score/win/tie/beat) + Certainty/Uncertainty (sure/positive/doubt) + -est Superlative",
+    topics:["Sports","Certainty","Superlative"] },
+  { num:22, title:"📗 BOOK 13 — Lesson 2",
+    summary:"Separable Phrasal Verbs (wake up, do over, throw away, pay back) + Permission (could I, do you mind if)",
+    topics:["Phrasal Verbs","Permission"] },
+  { num:23, title:"📗 BOOK 13 — Lesson 3",
+    summary:"Buying/Selling functions (department store, sale, percent off) + Adjectives (entertaining, recommend)",
+    topics:["Shopping","Functions"] },
+  { num:24, title:"📗 BOOK 13 — Lesson 4",
+    summary:"Reported Speech (told me that...) + Measurement vocabulary (cm, m, km, ft, yd, mi)",
+    topics:["Reported Speech","Measurement"] }
+];
+
+const flashcards = [
+  // ----- Ch 1 Family -----
+  { ch:1, q:"\"Aunt\" หมายถึงอะไร? และคู่กับใคร?", a:"<span class='highlight'>ป้า/น้า/อา (ผู้หญิง)</span>\\nคู่กับ <span class='highlight'>Uncle</span> (ลุง/น้า/อา ผู้ชาย)\\nลูกของ aunt/uncle = <span class='highlight'>cousin</span> (ลูกพี่ลูกน้อง)" },
+  { ch:1, q:"\"Niece\" vs \"Nephew\"", a:"<span class='highlight'>Niece</span> = หลานสาว (ลูกของพี่/น้อง)\\n<span class='highlight'>Nephew</span> = หลานชาย\\n💡 จำ: Niece = N(สาว)iece, Nephew = N(ชาย)ephew" },
+  { ch:1, q:"\"Single\" vs \"Married\" (สถานะสมรส)", a:"<span class=\'highlight\'>Single</span> = โสด (ยังไม่แต่งงาน)\\n<span class=\'highlight\'>Married</span> = แต่งงานแล้ว\\n💡 ในบริบทคู่ contrast: \"My single brother\" (โสด) vs \"My married brother\" (แต่งงานแล้ว)\\n⚠️ ในประโยคเดี่ยว \"my single brother\" อาจแปล \"พี่ชายคนเดียว\" (only one) ได้ — ต้องดู context" },
+  { ch:1, q:"คำเรียกพ่อแม่/ปู่ย่า ในภาษาอังกฤษ", a:"<span class='highlight'>Father / Mother</span> = พ่อ / แม่\\n<span class='highlight'>Grandfather / Grandmother</span> = ปู่/ตา / ย่า/ยาย\\n<span class='highlight'>Parents</span> = บิดามารดา\\n<span class='highlight'>Grandparents</span> = ปู่ย่าตายาย" },
+  { ch:1, q:"\"Pleasant\" หมายว่าอะไร?", a:"<span class='highlight'>น่ารื่นรมย์ / น่าพอใจ</span>\\nตัวอย่าง: It was a very pleasant dinner.\\n— เป็นมื้อเย็นที่น่ารื่นรมย์มาก" },
+
+  // ----- Ch 2 Occupations & Education -----
+  { ch:2, q:"\"Dentist\" คืออาชีพอะไร?", a:"<span class='highlight'>หมอฟัน / ทันตแพทย์</span>\\nคำที่เกี่ยวข้อง:\\n• <span class='highlight'>Doctor</span> = หมอ\\n• <span class='highlight'>Nurse</span> = พยาบาล\\n• <span class='highlight'>Surgeon</span> = ศัลยแพทย์" },
+  { ch:2, q:"Professional Field vs Technical Field", a:"<span class='highlight'>Professional Field</span> = สาขาวิชาชีพ (เช่น แพทย์ ทนาย)\\n<span class='highlight'>Technical Field</span> = สาขาเทคนิค (เช่น ช่าง วิศวกร)\\nใช้ในการตัดสินใจเรียนต่อ" },
+  { ch:2, q:"\"Degree\" หมายว่าอะไร?", a:"<span class='highlight'>ปริญญา / วุฒิการศึกษา</span>\\nWill you get a degree? = คุณจะได้ปริญญาไหม?\\nA degree in nursing = ปริญญาด้านการพยาบาล" },
+  { ch:2, q:"\"Career\" vs \"Job\" vs \"Course\"", a:"<span class='highlight'>Career</span> = อาชีพ (ระยะยาว เป็นเส้นทาง)\\n<span class='highlight'>Job</span> = งาน (ตำแหน่งที่ทำ)\\n<span class='highlight'>Course</span> = วิชาเรียน / หลักสูตร" },
+  { ch:2, q:"\"Take a course\" หมายว่าอะไร?", a:"<span class='highlight'>ลงเรียนวิชา</span>\\nI'm taking medical courses = ผมกำลังเรียนวิชาแพทย์\\n💡 take + course/class = ลงเรียน" },
+  { ch:2, q:"\"Make a decision\" หมายว่าอะไร?", a:"<span class='highlight'>ตัดสินใจ</span>\\nI've got to make a decision about college.\\n— ฉันต้องตัดสินใจเรื่องมหาวิทยาลัย\\n💡 ใช้ make ไม่ใช่ do" },
+
+  // ----- Ch 3 Weather & Emotions -----
+  { ch:3, q:"\"Frightened\" หมายว่าอะไร?", a:"<span class='highlight'>กลัว / หวาดกลัว</span> (ความรู้สึก)\\n= scared / afraid\\nI was very frightened.\\n💡 -ed = อารมณ์คน, -ing = สิ่งที่ทำให้กลัว (frightening)" },
+  { ch:3, q:"\"Slippery\" หมายว่าอะไร?", a:"<span class='highlight'>ลื่น</span>\\nThe water in the streets was very deep, and it was slippery.\\n— น้ำในถนนลึกมาก และลื่น" },
+  { ch:3, q:"\"Clear up\" (Phrasal Verb)", a:"<span class='highlight'>(สภาพอากาศ) แจ่มใส</span> / หายฝน\\nThen did it clear up?\\n— แล้วฟ้าแจ่มใสไหม?\\nWe were all very glad when it cleared up." },
+  { ch:3, q:"\"Remain calm\" หมายว่าอะไร?", a:"<span class='highlight'>คงความสงบ / ไม่ตื่นตระหนก</span>\\nDid you remain calm during the storm?\\n— คุณสงบอยู่ระหว่างที่มีพายุไหม?" },
+  { ch:3, q:"คำคุณศัพท์อารมณ์ที่พบบ่อย", a:"<span class='highlight'>tired</span> = เหนื่อย\\n<span class='highlight'>happy</span> = มีความสุข\\n<span class='highlight'>sad</span> = เศร้า\\n<span class='highlight'>angry / upset</span> = โกรธ/ไม่พอใจ\\n<span class='highlight'>excited</span> = ตื่นเต้น\\n<span class='highlight'>pleased</span> = พอใจ\\n<span class='highlight'>hurt</span> = บาดเจ็บ" },
+
+  // ----- Ch 4 Present Perfect -----
+  { ch:4, q:"โครงสร้าง Present Perfect Tense", a:"<span class='highlight'>Subject + have/has + V3 (Past Participle)</span>\\nI/You/We/They → have\\nHe/She/It → has\\nตัวอย่าง: I have known him for 5 years." },
+  { ch:4, q:"Present Perfect ใช้กับเหตุการณ์แบบใด?", a:"<span class='highlight'>1) เริ่มในอดีต ยังต่อเนื่องถึงปัจจุบัน</span>\\nI've lived here since 2010.\\n<span class='highlight'>2) ประสบการณ์</span>\\nI've never been to Paris.\\n<span class='highlight'>3) เพิ่งเสร็จสิ้น</span>\\nI have just finished." },
+  { ch:4, q:"\"For\" vs \"Since\"", a:"<span class='highlight'>For + ระยะเวลา</span>\\nfor 5 years, for 2 weeks\\n<span class='highlight'>Since + จุดเริ่มต้น</span>\\nsince 2010, since last Wednesday\\n💡 for=ระยะ, since=จุด" },
+  { ch:4, q:"\"I've known Captain Jackson for five years\" แปลว่า?", a:"<span class='highlight'>ฉันรู้จักกัปตันแจ็คสันมา 5 ปีแล้ว</span>\\n— ใช้ Present Perfect + for เพราะรู้จักมา 5 ปี และยังรู้จักอยู่\\n(known = past participle ของ know)" },
+  { ch:4, q:"Present Perfect Continuous ต่างจาก Present Perfect ยังไง?", a:"<span class='highlight'>Present Perfect</span>: have/has + V3\\nเน้นผลลัพธ์ — I've finished my work.\\n<span class='highlight'>Present Perfect Continuous</span>: have/has + been + V-ing\\nเน้นการกระทำต่อเนื่อง — I've been working all day." },
+
+  // ----- Ch 5 If Clauses -----
+  { ch:5, q:"If Clause Type 1 — Present/Future Probability", a:"<span class='highlight'>If + Present Simple, will/can + V1</span>\\nใช้กับเหตุการณ์ที่เป็นไปได้จริงในอนาคต\\nตัวอย่าง: If it rains, I will stay home.\\n— ถ้าฝนตก ฉันจะอยู่บ้าน" },
+  { ch:5, q:"If Clause vs Result Clause", a:"<span class='highlight'>If clause</span> (เงื่อนไข) ใช้ Present\\n<span class='highlight'>Result clause</span> (ผล) ใช้ will/can/may\\nIf you study hard, you will pass.\\n💡 ห้ามใช้ will ใน if clause" },
+  { ch:5, q:"\"If the traffic's not bad...\" — ขึ้นต้นด้วยอะไรได้?", a:"<span class='highlight'>If + Present, จะตามด้วย will/can/should</span>\\nIf the traffic's not bad, <span class='highlight'>I'll be there at 7</span>.\\nIf the traffic's not bad, <span class='highlight'>we can go shopping</span>." },
+  { ch:5, q:"การใช้ \"if\" กับ \"unless\"", a:"<span class='highlight'>If</span> = ถ้า (เงื่อนไขบวก)\\n<span class='highlight'>Unless</span> = เว้นแต่ / ถ้าไม่ (= if not)\\nIf you hurry, you'll catch the bus.\\nUnless you hurry, you'll miss the bus." },
+
+  // ----- Ch 6 Time Adverbs -----
+  { ch:6, q:"\"Already\" ใช้อย่างไร?", a:"<span class='highlight'>แล้ว / เรียบร้อยแล้ว</span> (เร็วกว่าที่คาด)\\nใช้ใน <span class='highlight'>Affirmative + Present Perfect</span>\\nI have already finished. = ฉันทำเสร็จแล้ว\\nวางหลัง have/has หรือท้ายประโยค" },
+  { ch:6, q:"\"Yet\" ใช้อย่างไร?", a:"<span class='highlight'>ยัง</span> — ใช้ใน <span class='highlight'>Negative</span> และ <span class='highlight'>Question</span>\\nวางท้ายประโยค\\nI haven't finished yet. = ยังไม่เสร็จ\\nHave you finished yet? = เสร็จหรือยัง?" },
+  { ch:6, q:"\"Still\" ใช้อย่างไร?", a:"<span class='highlight'>ยังคง</span> — แสดงว่าสิ่งนั้นยังเป็นอยู่\\nวาง<span class='highlight'>หน้า main verb</span> หรือหลัง be\\nHe still works here. = เขายังทำงานที่นี่\\nShe is still busy. = เธอยังยุ่งอยู่" },
+  { ch:6, q:"\"Anymore / No longer\" ใช้อย่างไร?", a:"<span class='highlight'>ไม่...อีกต่อไป</span>\\n<span class='highlight'>anymore</span> วางท้ายประโยค (negative)\\n<span class='highlight'>no longer</span> วางหน้า main verb\\nHe doesn't live here anymore.\\n= He no longer lives here." },
+  { ch:6, q:"แยก already vs yet ในตัวอย่าง", a:"<span class='highlight'>It's nine-thirty, and I haven't eaten dinner ___</span>\\n→ ใช้ <span class='highlight'>yet</span> (negative + ท้ายประโยค)\\n<span class='highlight'>I have ___ finished my homework</span>\\n→ ใช้ <span class='highlight'>already</span> (positive + กลางประโยค)" },
+
+  // ----- Ch 7 Conjunctions -----
+  { ch:7, q:"FANBOYS คืออะไร?", a:"คำย่อของ Coordinate Conjunctions 7 ตัว:\\n<span class='highlight'>F</span>or — เพราะ\\n<span class='highlight'>A</span>nd — และ\\n<span class='highlight'>N</span>or — และไม่\\n<span class='highlight'>B</span>ut — แต่\\n<span class='highlight'>O</span>r — หรือ\\n<span class='highlight'>Y</span>et — แต่กระนั้น\\n<span class='highlight'>S</span>o — ดังนั้น" },
+  { ch:7, q:"\"So\" ใช้อย่างไร?", a:"<span class='highlight'>ดังนั้น / จึง</span> — แสดงผล\\nIt was raining, <span class='highlight'>so</span> we didn't go to the lake.\\n— ฝนตก เราจึงไม่ไปทะเลสาบ\\nHe is sick, so his mother picked him up." },
+  { ch:7, q:"\"Or\" ใช้อย่างไร?", a:"<span class='highlight'>หรือ</span> — แสดงทางเลือก\\nHe can drive his car <span class='highlight'>or</span> he can take the bus.\\n— เขาขับรถได้ หรือนั่งรถบัสก็ได้" },
+  { ch:7, q:"\"But\" vs \"And\" vs \"So\"", a:"<span class='highlight'>And</span> = และ (เพิ่มเติม)\\n<span class='highlight'>But</span> = แต่ (ขัดแย้ง)\\n<span class='highlight'>So</span> = ดังนั้น (ผล)\\nI was tired, <span class='highlight'>but</span> I kept working." },
+
+  // ----- Ch 8 Modal Verbs -----
+  { ch:8, q:"\"Could\" ใช้แสดงอะไร?", a:"<span class='highlight'>1. ความเป็นไปได้</span> — Robert could be at Jim's house. (อาจจะอยู่ที่บ้านจิม)\\n<span class='highlight'>2. ความสามารถในอดีต</span> — I could swim when I was 5.\\n<span class='highlight'>3. คำขออย่างสุภาพ</span> — Could you help me?" },
+  { ch:8, q:"\"Could\" vs \"Can\"", a:"<span class='highlight'>Can</span> = สามารถ (ปัจจุบัน) / ขอได้\\n<span class='highlight'>Could</span> = สามารถ (อดีต) / สุภาพกว่า / อาจจะ\\nCan you swim? = ว่ายน้ำเป็นไหม?\\nCould you help? = ช่วยหน่อยได้ไหม? (สุภาพ)" },
+  { ch:8, q:"\"May / Might\" ใช้แสดงอะไร?", a:"<span class='highlight'>ความเป็นไปได้</span> (มีความแน่นอนน้อยกว่า will)\\nIt may rain tomorrow. = พรุ่งนี้อาจจะฝนตก\\nMight = สุภาพ/แน่นอนน้อยกว่า may" },
+  { ch:8, q:"การปฏิเสธ Modal Verbs", a:"<span class='highlight'>cannot / can't</span>\\n<span class='highlight'>could not / couldn't</span>\\n<span class='highlight'>will not / won't</span>\\n<span class='highlight'>may not / might not</span>\\n💡 modal + not + V1" },
+
+  // ----- Ch 9 -ing/-ed Adjectives -----
+  { ch:9, q:"\"-ing\" vs \"-ed\" Adjectives — กฎสำคัญ", a:"<span class='highlight'>-ing</span> = อธิบายลักษณะของ<span class='highlight'>สิ่ง/สถานการณ์</span>\\nThe movie is <span class='highlight'>boring</span>. (หนังน่าเบื่อ)\\n<span class='highlight'>-ed</span> = อธิบาย<span class='highlight'>ความรู้สึกของคน</span>\\nI am <span class='highlight'>bored</span>. (ฉันเบื่อ)" },
+  { ch:9, q:"interesting / interested", a:"<span class='highlight'>The book is interesting.</span>\\n— หนังสือน่าสนใจ (ลักษณะของหนังสือ)\\n<span class='highlight'>I am interested in the book.</span>\\n— ฉันสนใจหนังสือ (ความรู้สึกของฉัน)" },
+  { ch:9, q:"exciting / excited", a:"<span class='highlight'>The game was exciting.</span>\\n— เกมน่าตื่นเต้น\\n<span class='highlight'>She was excited about the game.</span>\\n— เธอตื่นเต้นกับเกม" },
+  { ch:9, q:"frightening / frightened", a:"<span class='highlight'>The storm was frightening.</span>\\n— พายุน่ากลัว (ลักษณะของพายุ)\\n<span class='highlight'>I was frightened by the storm.</span>\\n— ฉันกลัวพายุ (ความรู้สึก)" },
+  { ch:9, q:"คู่ -ing/-ed ที่ใช้บ่อย", a:"<span class='highlight'>tiring / tired</span> — เหนื่อย\\n<span class='highlight'>confusing / confused</span> — สับสน\\n<span class='highlight'>surprising / surprised</span> — ประหลาดใจ\\n<span class='highlight'>amazing / amazed</span> — น่าทึ่ง\\n<span class='highlight'>worrying / worried</span> — กังวล" },
+
+  // ----- Ch 10 Conversation Patterns -----
+  { ch:10, q:"\"What's wrong?\" ตอบยังไง?", a:"<span class='highlight'>I'm so confused.</span> — ฉันสับสนมาก\\n<span class='highlight'>I'm worried about ...</span> — กังวลเรื่อง...\\n<span class='highlight'>I have a problem.</span> — มีปัญหา\\n<span class='highlight'>Nothing.</span> — ไม่มีอะไร" },
+  { ch:10, q:"\"Talk it over\" หมายว่าอะไร?", a:"<span class='highlight'>คุยกัน/ปรึกษากัน</span>\\nMy parents and I talked it over.\\n— พ่อแม่กับฉันคุยกัน\\nคล้ายกับ \"think it over\" = คิดดูก่อน" },
+  { ch:10, q:"\"You've got plenty of time\" แปลว่า?", a:"<span class='highlight'>คุณมีเวลามากมาย</span>\\nplenty of = มากมาย, เยอะแยะ\\nคล้าย: lots of, a lot of\\nYou don't have to make a choice today." },
+  { ch:10, q:"\"By next year\" หมายว่าอะไร?", a:"<span class='highlight'>ภายในปีหน้า</span>\\nMaybe by next year it won't be so confusing.\\n— อาจจะภายในปีหน้า มันจะไม่สับสนอย่างนี้แล้ว\\n💡 by = ภายใน (deadline)" },
+  { ch:10, q:"การถามเกี่ยวกับสาขาเรียน", a:"<span class='highlight'>What courses are you taking?</span> — เรียนวิชาอะไรอยู่?\\n<span class='highlight'>What field are you in?</span> — อยู่สาขาไหน?\\n<span class='highlight'>Are you going to be a doctor?</span> — จะเป็นหมอเหรอ?\\n<span class='highlight'>Will you get a degree?</span> — จะได้ปริญญาไหม?" },
+
+  // ----- Ch 11 — Armed Forces & Military Ranks (Book 14) -----
+  { ch:11, q:"4 เหล่าทัพของ U.S. Armed Forces", a:"<span class='highlight'>Army</span> = บก\n<span class='highlight'>Navy</span> = เรือ\n<span class='highlight'>Air Force</span> = อากาศ\n<span class='highlight'>Marine Corps</span> = นาวิกโยธิน (ฝึก 3 อย่าง: บก ทะเล อากาศ)" },
+  { ch:11, q:"Officer vs Enlisted", a:"<span class='highlight'>Officer</span> = นายทหารสัญญาบัตร\n<span class='highlight'>Enlisted</span> = นายทหารประทวน + พลทหาร\nUS military แบ่ง 2 กลุ่มใหญ่ — ถูกประเมินคนละแบบ" },
+  { ch:11, q:"Petty Officer 3 ชั้น (Navy)", a:"<span class='highlight'>PO1</span> = Petty Officer 1st Class (E-6)\n<span class='highlight'>PO2</span> = Petty Officer Second Class (E-5)\n<span class='highlight'>PO3</span> = Petty Officer 3rd Class (E-4)\n💡 ตรงกับ 'พันจ่า' ในกองทัพไทย" },
+  { ch:11, q:"คำว่า \"Insignia\" หมายถึงอะไร?", a:"<span class='highlight'>เครื่องหมายยศ / สัญลักษณ์</span>\nThe insignia on a military uniform shows a person's rank.\n— เครื่องหมายบนเครื่องแบบแสดงยศ" },
+  { ch:11, q:"\"Be promoted\" หมายว่าอะไร?", a:"<span class='highlight'>ได้รับการเลื่อนยศ/ขั้น</span>\nJim is going to be promoted to captain.\n— จิมจะได้รับการเลื่อนยศเป็นกัปตัน\n💡 promotion = การเลื่อนยศ" },
+  { ch:11, q:"\"Be stationed\" และ \"Be assigned\"", a:"<span class='highlight'>Be stationed</span> = ประจำการที่ (สถานที่)\nHe is stationed at Yuma Marine Corps.\n<span class='highlight'>Be assigned</span> = ได้รับมอบหมาย (ภารกิจ/ที่)\nHe was assigned to San Diego." },
+  { ch:11, q:"\"Retire / Retirement\"", a:"<span class='highlight'>Retire</span> = เกษียณ (กริยา)\n<span class='highlight'>Retirement</span> = การเกษียณ (นาม)\nWhen do you plan to retire?\n— วางแผนจะเกษียณเมื่อไร?" },
+  { ch:11, q:"\"Pay Grade\" คืออะไร?", a:"<span class='highlight'>ระดับเงินเดือน</span> ตามยศ\nE-1 = ต่ำสุด ถึง E-9 = สูงสุดของ Enlisted\nO-1 ถึง O-10 = สำหรับ Officer\n💡 PO1 = E-6, PO3 = E-4" },
+  { ch:11, q:"\"Recruit\" และ \"Basic Training\"", a:"<span class='highlight'>Recruit</span> = ทหารใหม่ (E-1)\n<span class='highlight'>Basic Training</span> = การฝึกพื้นฐาน\nที่ Camp Pendleton, California หรือ Parris Island" },
+  { ch:11, q:"\"NCO\" ย่อมาจากอะไร?", a:"<span class='highlight'>Non-Commissioned Officer</span>\nนายทหารชั้นประทวน — ระดับ Sergeant ขึ้นไป\n(แต่ยังไม่ใช่ commissioned officer)" },
+
+  // ----- Ch 12 — Comparatives & Superlatives -----
+  { ch:12, q:"กฎพื้นฐาน Comparative + Superlative", a:"<span class='highlight'>1 พยางค์</span>: -er / -est (tall→taller→tallest)\n<span class='highlight'>2 พยางค์ลงท้าย -y</span>: เปลี่ยน y→i+est (happy→happier→happiest)\n<span class='highlight'>≥2 พยางค์</span>: more/most (interesting→more→most)" },
+  { ch:12, q:"\"...than\" ใช้กับขั้นไหน?", a:"ใช้กับ <span class='highlight'>Comparative</span> (ขั้นกว่า)\nThis book is more interesting <span class='highlight'>than</span> that one.\nShe is taller <span class='highlight'>than</span> me." },
+  { ch:12, q:"คำเปรียบเทียบไม่ปกติ (Irregular)", a:"<span class='highlight'>good</span> → better → best\n<span class='highlight'>bad</span> → worse → worst\n<span class='highlight'>far</span> → farther/further → farthest/furthest\n<span class='highlight'>little</span> → less → least\n<span class='highlight'>much/many</span> → more → most" },
+  { ch:12, q:"\"as...as\" หมายว่าอะไร?", a:"<span class='highlight'>เท่ากับ / equal</span>\nShe is <span class='highlight'>as tall as</span> me. = เธอสูงเท่าฉัน\nIt's <span class='highlight'>not as expensive as</span> the other one. = ไม่แพงเท่า" },
+
+  // ----- Ch 13 — Phrasal Verbs -----
+  { ch:13, q:"Phrasal Verb คืออะไร?", a:"<span class='highlight'>กริยา + คำเสริม (preposition/adverb)</span>\nความหมายมักเปลี่ยนไปจากกริยาเดิม\n• <span class='highlight'>pick up</span> = หยิบขึ้น / รับ (คน)\n• <span class='highlight'>turn off</span> = ปิด (เครื่อง)\n• <span class='highlight'>put away</span> = เก็บ" },
+  { ch:13, q:"Separable vs Inseparable Phrasal Verb", a:"<span class='highlight'>Separable</span> — แยกได้ object คั่นตรงกลาง\n✓ Turn the light off / Turn off the light\n<span class='highlight'>กฎ</span>: ถ้าเป็น pronoun (it/him) ต้องคั่นเสมอ\n✓ Turn it off | ❌ Turn off it" },
+  { ch:13, q:"\"Pick up\" — ความหมายต่างๆ", a:"<span class='highlight'>1. ไปรับ (คน)</span> — His mother picked him up.\n<span class='highlight'>2. หยิบขึ้น</span> — Pick up the pen.\n<span class='highlight'>3. เรียน/รับเอา</span> — Pick up a language.\n<span class='highlight'>4. รับสาย</span> — Pick up the phone." },
+  { ch:13, q:"\"Get up / Get on / Get off / Get in\"", a:"<span class='highlight'>Get up</span> = ตื่นนอน / ยืนขึ้น\n<span class='highlight'>Get on</span> = ขึ้น (รถบัส รถไฟ เครื่องบิน)\n<span class='highlight'>Get off</span> = ลง (รถบัส)\n<span class='highlight'>Get in</span> = เข้า (รถยนต์)\n<span class='highlight'>Get out</span> = ออก (จากรถยนต์)" },
+
+  // ----- Ch 14 — Future Progressive -----
+  { ch:14, q:"Future Progressive โครงสร้าง", a:"<span class='highlight'>S + will be + V-ing</span>\nใช้กับเหตุการณ์ที่<span class='highlight'>กำลังดำเนินอยู่</span>ในช่วงเวลาในอนาคต\nตัวอย่าง: At 8 PM tomorrow, I <span class='highlight'>will be studying</span>.\n— พรุ่งนี้ 2 ทุ่ม ฉันจะกำลังอ่านหนังสืออยู่" },
+  { ch:14, q:"Future Progressive vs Future Simple", a:"<span class='highlight'>Future Simple</span> (will + V1) = จะเกิดในอนาคต\n<span class='highlight'>Future Progressive</span> (will be V-ing) = กำลังดำเนินในอนาคต ณ จุดเวลาหนึ่ง\nI will eat dinner. (จะกิน)\nI will be eating dinner at 7. (กำลังกินอยู่ตอน 7 โมง)" },
+  { ch:14, q:"คำเวลาที่ใช้กับ Future Progressive", a:"• <span class='highlight'>at this time tomorrow</span>\n• <span class='highlight'>at 8 PM tonight</span>\n• <span class='highlight'>this time next week</span>\n• <span class='highlight'>when you arrive</span>\nตัวอย่าง: When you arrive, I will be cooking." },
+
+  // ----- Ch 15 — Reported Speech -----
+  { ch:15, q:"Reported Speech คืออะไร?", a:"<span class='highlight'>การถ่ายทอดคำพูดของคนอื่น</span>\nDirect: He said, \"I am tired.\"\nReported: He said (that) <span class='highlight'>he was tired.</span>\n💡 ปรับ tense + pronoun + time" },
+  { ch:15, q:"Tense Backshift กฎ", a:"Direct → Reported:\n<span class='highlight'>Present → Past</span>\n<span class='highlight'>Past → Past Perfect</span>\n<span class='highlight'>will → would</span>\n<span class='highlight'>can → could</span>\n<span class='highlight'>may → might</span>\nตัวอย่าง: \"I will go\" → He said he <span class='highlight'>would go</span>." },
+  { ch:15, q:"Reported Questions โครงสร้าง", a:"Yes/No question → ใช้ <span class='highlight'>if/whether</span>\n\"Are you tired?\" → He asked <span class='highlight'>if I was</span> tired.\n\nWh-question → คงคำถามเดิม + เปลี่ยนเป็น statement order\n\"Where do you live?\" → He asked <span class='highlight'>where I lived</span>." },
+  { ch:15, q:"Time/Place Words เปลี่ยนยังไง?", a:"<span class='highlight'>now</span> → then\n<span class='highlight'>today</span> → that day\n<span class='highlight'>tomorrow</span> → the next day\n<span class='highlight'>yesterday</span> → the day before\n<span class='highlight'>here</span> → there\n<span class='highlight'>this</span> → that" },
+
+  // ----- Ch 16 — Reflexive & Indefinite Pronouns -----
+  { ch:16, q:"Reflexive Pronouns ครบทุกตัว", a:"<span class='highlight'>I → myself</span>\n<span class='highlight'>You → yourself / yourselves</span>\n<span class='highlight'>He → himself</span>\n<span class='highlight'>She → herself</span>\n<span class='highlight'>It → itself</span>\n<span class='highlight'>We → ourselves</span>\n<span class='highlight'>They → themselves</span>" },
+  { ch:16, q:"Reflexive ใช้กรณีใด?", a:"<span class='highlight'>1. กรรมเป็นคนเดียวกับประธาน</span>\nI hurt <span class='highlight'>myself</span>. (ผมทำเจ็บตัวเอง)\n<span class='highlight'>2. เน้นว่าทำเอง (Emphatic)</span>\nI did it <span class='highlight'>myself</span>. (ผมทำเอง)\n<span class='highlight'>3. By + reflexive = คนเดียว</span>\nShe lives by herself." },
+  { ch:16, q:"Indefinite Compounds: -one/-body/-thing/-where", a:"<span class='highlight'>some-</span> (บอกเล่า): someone, somebody, something, somewhere\n<span class='highlight'>any-</span> (คำถาม/ปฏิเสธ): anyone, anybody, anything, anywhere\n<span class='highlight'>every-</span> (ทุก): everyone, everybody, everything, everywhere\n<span class='highlight'>no-</span> (ไม่มี): no one, nobody, nothing, nowhere" },
+  { ch:16, q:"\"Else\" + Indefinite Compounds", a:"<span class='highlight'>= อื่น</span>\nสะกด: someone <span class='highlight'>else</span>, anywhere <span class='highlight'>else</span>, nothing <span class='highlight'>else</span>\nDo you want anything <span class='highlight'>else</span>?\n— ต้องการอะไรอื่นอีกไหม?" }
+
+];
+
+const quizData = [
+  // Ch 1 — Family
+  { ch:1, q:"\"My father's sister\" คือใคร?", opts:["Aunt","Niece","Cousin","Mother"], ans:0, exp:"Aunt = น้องสาว/พี่สาวของพ่อ (ป้า/อา) — Niece = หลานสาว, Cousin = ลูกพี่ลูกน้อง" },
+  { ch:1, q:"\"My brother's son\" คือใคร?", opts:["Niece","Nephew","Cousin","Uncle"], ans:1, exp:"Nephew = หลานชาย (ลูกชายของพี่/น้อง) | Niece = หลานสาว" },
+  { ch:1, q:"\"My single brother is a dentist; my married brother has two kids.\" — single ในบริบทนี้?", opts:["พี่ชายคนเดียว","พี่ชายโสด (unmarried)","พี่ชายที่แยกอยู่","พี่ชายที่ทำงานคนเดียว"], ans:1, exp:"เมื่อ single ปรากฏคู่กับ married เพื่อ contrast = ยังไม่แต่งงาน vs แต่งงานแล้ว (สถานะสมรส) | ถ้าไม่มี context married อาจตีความว่า \"คนเดียว\" ก็ได้" },
+  { ch:1, q:"\"It was a very pleasant dinner\" — pleasant แปลว่า?", opts:["น่าเบื่อ","น่ารื่นรมย์","อร่อย","แพง"], ans:1, exp:"pleasant = น่ารื่นรมย์ น่าพอใจ พึงพอใจ" },
+  { ch:1, q:"คำใดต่อไปนี้ไม่ใช่คำในครอบครัว?", opts:["Aunt","Nephew","Doctor","Grandmother"], ans:2, exp:"Doctor = หมอ (อาชีพ) ส่วนข้ออื่นเป็นคำในครอบครัว" },
+
+  // Ch 2 — Occupations
+  { ch:2, q:"Dentist คืออะไร?", opts:["พยาบาล","ทันตแพทย์/หมอฟัน","วิศวกร","ทนายความ"], ans:1, exp:"Dentist = ทันตแพทย์/หมอฟัน — Doctor=หมอ, Nurse=พยาบาล, Surgeon=ศัลยแพทย์" },
+  { ch:2, q:"Professional Field vs Technical Field — สาขาแพทย์อยู่กลุ่มใด?", opts:["Professional","Technical","ทั้งสอง","ไม่อยู่กลุ่มไหน"], ans:0, exp:"Medical (แพทย์), Law (กฎหมาย), Teaching (การสอน) = Professional Field — ส่วนช่าง วิศวกรเทคนิค = Technical Field" },
+  { ch:2, q:"\"I've got to make a decision\" — make a decision หมายว่า?", opts:["ขอความช่วยเหลือ","ตัดสินใจ","ยกเลิก","พูดคุย"], ans:1, exp:"make a decision = ตัดสินใจ (ใช้กริยา make ไม่ใช่ do)" },
+  { ch:2, q:"\"Take a course\" คือ?", opts:["ลงเรียนวิชา","สอบวิชา","สอนวิชา","เลิกเรียน"], ans:0, exp:"take a course = ลงเรียน/เข้าเรียนวิชา (take + class/course)" },
+  { ch:2, q:"\"Will you get a degree?\" — degree คืออะไร?", opts:["องศา","ปริญญา","ระดับชั้น","อุณหภูมิ"], ans:1, exp:"degree (ในบริบทการศึกษา) = ปริญญา/วุฒิ — A degree in nursing = ปริญญาด้านพยาบาล" },
+
+  // Ch 3 — Weather/Emotions
+  { ch:3, q:"\"I was very frightened\" — frightened หมายว่า?", opts:["เหนื่อย","กลัว/หวาดกลัว","หิว","ป่วย"], ans:1, exp:"frightened = กลัว/หวาดกลัว = scared, afraid" },
+  { ch:3, q:"\"The water was slippery\" — slippery แปลว่า?", opts:["ลึก","ลื่น","สกปรก","เย็น"], ans:1, exp:"slippery = ลื่น (ทำให้ลื่นล้มได้)" },
+  { ch:3, q:"\"Did it clear up?\" หมายว่า?", opts:["มันสะอาดไหม?","ฟ้าหายฝน/แจ่มใสไหม?","มันชัดเจนไหม?","มันหมดไปไหม?"], ans:1, exp:"clear up (สำหรับสภาพอากาศ) = ฟ้าใส หายฝน — เป็น phrasal verb" },
+  { ch:3, q:"\"Remain calm\" คือ?", opts:["รักษาความสงบ","วิ่งหนี","ตะโกน","เดินช้า"], ans:0, exp:"remain calm = คงความสงบ ไม่ตื่นตระหนก (remain = ยังคง, calm = สงบ)" },
+  { ch:3, q:"คำใดไม่ใช่อารมณ์?", opts:["happy","tired","sick","slippery"], ans:3, exp:"slippery = ลื่น (ลักษณะทางกายภาพ) — ส่วนอื่นเป็นอารมณ์/สภาวะ" },
+
+  // Ch 4 — Present Perfect
+  { ch:4, q:"โครงสร้าง Present Perfect Tense คือ?", opts:["S + V2","S + have/has + V3","S + is/am/are + V-ing","S + will + V1"], ans:1, exp:"Present Perfect = Subject + have/has + Past Participle (V3) เช่น I have eaten." },
+  { ch:4, q:"He/She/It ใช้กริยาช่วยตัวใดใน Present Perfect?", opts:["have","has","had","is"], ans:1, exp:"He/She/It → has + V3 | I/You/We/They → have + V3" },
+  { ch:4, q:"\"I've known him ___ five years\" — เติมคำใด?", opts:["since","for","from","at"], ans:1, exp:"for + ระยะเวลา (5 years) | since + จุดเริ่มต้น (2010)" },
+  { ch:4, q:"\"I've lived here ___ 2010\" — เติมคำใด?", opts:["since","for","from","ago"], ans:0, exp:"since + จุดเริ่มต้น (2010, last week, Monday) | for + ระยะเวลา" },
+  { ch:4, q:"ข้อใดเป็น Present Perfect ที่ถูกต้อง?", opts:["She have finished","She has finish","She has finished","She is finished"], ans:2, exp:"She has finished — has + V3 (finished คือ past participle ของ finish)" },
+  { ch:4, q:"\"He hasn't ___ since last Wednesday\" — เติม V อะไร?", opts:["exercise","exercises","exercising","exercised"], ans:3, exp:"haven't/hasn't + V3 — exercised คือ past participle ของ exercise" },
+
+  // Ch 5 — If Clauses
+  { ch:5, q:"\"If it rains, I ___ home.\" — เติมคำใด?", opts:["stay","stayed","will stay","will stayed"], ans:2, exp:"If + Present, will + V1 (Type 1 conditional) — If it rains, I will stay home." },
+  { ch:5, q:"\"If you ___ hard, you will pass.\" — เติมคำใด?", opts:["study","will study","studied","studying"], ans:0, exp:"ใน If clause ใช้ Present Simple ห้ามใช้ will — If you study hard, you will pass." },
+  { ch:5, q:"\"___ you hurry, you'll miss the bus\" — เติมคำใด?", opts:["If","Unless","When","Because"], ans:1, exp:"Unless = ถ้าไม่ (= if not) | Unless you hurry = If you don't hurry" },
+  { ch:5, q:"If clause Type 1 ใช้กับเหตุการณ์แบบใด?", opts:["เป็นไปได้จริงในอนาคต","เป็นไปไม่ได้","เกิดขึ้นในอดีต","สิ่งที่จินตนาการ"], ans:0, exp:"Type 1 = Present/Future Probability (Real Conditional) ใช้กับเหตุการณ์ที่เป็นไปได้จริง" },
+
+  // Ch 6 — Time Adverbs
+  { ch:6, q:"\"Already\" ใช้กับประโยคแบบใดมากที่สุด?", opts:["Negative","Question","Affirmative + Present Perfect","Future"], ans:2, exp:"Already (แล้ว) ใช้กับประโยคบอกเล่า + Present Perfect — I have already eaten." },
+  { ch:6, q:"\"Yet\" ใช้กับประโยคแบบใด?", opts:["Affirmative","Negative และ Question","Future เท่านั้น","Past เท่านั้น"], ans:1, exp:"Yet (ยัง) ใช้กับ Negative และ Question + วางท้ายประโยค — I haven't finished yet. / Have you finished yet?" },
+  { ch:6, q:"\"He doesn't live here ___\" — เติมคำใด?", opts:["already","yet","anymore","still"], ans:2, exp:"anymore/no longer = ไม่...อีกต่อไป — He doesn't live here anymore." },
+  { ch:6, q:"\"He ___ works here\" (= ยังทำงานที่นี่)", opts:["already","yet","anymore","still"], ans:3, exp:"still = ยังคง — He still works here. (วางหน้า main verb)" },
+  { ch:6, q:"\"It's nine-thirty, and I haven't eaten dinner ___\"", opts:["already","yet","still","anymore"], ans:1, exp:"yet ใช้ใน Negative + ท้ายประโยค — yet (ยัง...ยังไม่)" },
+
+  // Ch 7 — Conjunctions
+  { ch:7, q:"FANBOYS ประกอบด้วยคำใดบ้าง?", opts:["For-And-Nor-But-Or-Yet-So","First-And-No-Be-Of-Yes-So","Find-Ask-Need-Buy-Open-Yell-See","ไม่ใช่ตัวย่อจริง"], ans:0, exp:"FANBOYS = For, And, Nor, But, Or, Yet, So — Coordinate Conjunctions 7 ตัว" },
+  { ch:7, q:"\"It was raining, ___ we didn't go.\" — เติมคำใด?", opts:["and","but","or","so"], ans:3, exp:"so = ดังนั้น (แสดงผล) — ฝนตก เราจึงไม่ไป" },
+  { ch:7, q:"\"He can drive ___ he can take the bus.\" — เติมคำใด?", opts:["and","but","or","so"], ans:2, exp:"or = หรือ (แสดงทางเลือก) — เขาขับรถได้ หรือนั่งรถบัสก็ได้" },
+  { ch:7, q:"\"I was tired, ___ I kept working.\" — เติมคำใด?", opts:["and","but","or","so"], ans:1, exp:"but = แต่ (แสดงความขัดแย้ง) — เหนื่อยแล้ว แต่ยังทำงานต่อ" },
+
+  // Ch 8 — Modals
+  { ch:8, q:"\"Robert could be at Jim's house.\" — could หมายว่า?", opts:["สามารถ","อาจจะ (ความเป็นไปได้)","อยากจะ","ต้องจะ"], ans:1, exp:"could ในประโยคนี้ = อาจจะ (ความเป็นไปได้) — Robert อาจจะอยู่ที่บ้าน Jim" },
+  { ch:8, q:"\"___ you help me, please?\" (สุภาพ)", opts:["Will","Could","May","Should"], ans:1, exp:"Could you...? = ขออย่างสุภาพ — สุภาพกว่า Can you...?" },
+  { ch:8, q:"\"It ___ rain tomorrow.\" (อาจจะฝนตก)", opts:["will","may","must","should"], ans:1, exp:"may/might = อาจจะ (มีความแน่นอนน้อยกว่า will)" },
+  { ch:8, q:"การปฏิเสธ \"can\" ที่ถูกต้องคือ?", opts:["can not","cannot / can't","don't can","not can"], ans:1, exp:"cannot (เขียนติดกัน) หรือ can't = ปฏิเสธของ can" },
+
+  // Ch 9 — -ing/-ed
+  { ch:9, q:"\"The movie was ___\" (= หนังน่าสนใจ)", opts:["interest","interested","interesting","interestful"], ans:2, exp:"-ing adjective อธิบายลักษณะของสิ่งของ — The movie was interesting." },
+  { ch:9, q:"\"I am ___ in the book.\" (= ฉันสนใจหนังสือ)", opts:["interest","interested","interesting","interestly"], ans:1, exp:"-ed adjective อธิบายความรู้สึกของคน — I am interested in the book." },
+  { ch:9, q:"\"She was ___ by the noise.\" (= ตกใจกับเสียง)", opts:["frighten","frightening","frightened","frights"], ans:2, exp:"-ed = ความรู้สึกของคน — She was frightened (เธอตกใจ)" },
+  { ch:9, q:"\"It was a ___ day.\" (= วันที่น่าตื่นเต้น)", opts:["excite","excited","exciting","excitement"], ans:2, exp:"-ing = ลักษณะของสิ่งของ/วัน — exciting day (วันที่น่าตื่นเต้น)" },
+  { ch:9, q:"คู่ใดถูกต้อง?", opts:["I'm boring the movie","I'm bored with the movie","The movie is bored","The movie is boredom"], ans:1, exp:"คน → bored, สิ่ง → boring | I'm bored (เบื่อ), The movie is boring (น่าเบื่อ)" },
+
+  // Ch 10 — Conversation
+  { ch:10, q:"\"What's wrong?\" ใช้ถามอะไร?", opts:["ทิศทาง","สิ่งที่ผิดพลาด/มีปัญหา","ราคา","อาหาร"], ans:1, exp:"What's wrong? = มีอะไรผิดปกติ? / มีปัญหาอะไร?" },
+  { ch:10, q:"\"Talk it over\" หมายว่า?", opts:["พูดเสียงดัง","คุย/ปรึกษากัน","พูดซ้ำ","หยุดพูด"], ans:1, exp:"talk it over = คุย/ปรึกษากัน (พิจารณาเรื่องนั้น)" },
+  { ch:10, q:"\"You've got plenty of time\" — plenty of หมายว่า?", opts:["น้อย","พอดี","มากมาย","ไม่มีเลย"], ans:2, exp:"plenty of = มากมาย เพียงพอ (= a lot of, lots of)" },
+  { ch:10, q:"\"By next year\" หมายว่า?", opts:["ปีนี้","ปีก่อน","ภายในปีหน้า","หลังปีหน้า"], ans:2, exp:"by + เวลา = ภายใน (deadline) — By next year = ภายในปีหน้า" },
+  { ch:10, q:"\"It sounds like an interesting career.\" แปลว่า?", opts:["ฟังดูเป็นอาชีพที่น่าสนใจ","ได้ยินอาชีพที่น่าสนใจ","อาชีพดังมาก","อาชีพมีเสียง"], ans:0, exp:"It sounds like + N = ฟังดูเหมือน — It sounds like an interesting career = ฟังดูเป็นอาชีพที่น่าสนใจ" },
+  { ch:10, q:"\"Hey, Mike, what courses are you taking now?\" — taking ในที่นี้แปลว่า?", opts:["หยิบ","ลงเรียน","เอาไป","สอบ"], ans:1, exp:"take a course/class = ลงเรียน — What courses are you taking? = ตอนนี้เรียนวิชาอะไร?" },
+
+  // ===== Ch 11 — Armed Forces & Military =====
+  { ch:11, q:"4 เหล่าทัพของ U.S. Armed Forces ไม่รวมข้อใด?", opts:["Army","Navy","Coast Guard","Air Force"], ans:2, exp:"4 เหล่าหลัก = Army, Navy, Air Force, Marine Corps | Coast Guard เป็นกองกำลังแยก" },
+  { ch:11, q:"\"Petty Officer 1st Class\" อยู่ที่ Pay Grade ใด?", opts:["E-4","E-5","E-6","E-7"], ans:2, exp:"PO1 = E-6 | PO2 = E-5 | PO3 = E-4 — เรียงจากสูงไปต่ำ" },
+  { ch:11, q:"\"Be promoted\" หมายว่าอะไร?", opts:["ปลดประจำการ","ได้รับการเลื่อนยศ","ย้ายตำแหน่ง","เกษียณ"], ans:1, exp:"be promoted = ได้รับการเลื่อนยศ/ขั้น | promotion = การเลื่อนยศ" },
+  { ch:11, q:"\"He has been stationed at Yuma\" — be stationed หมายว่า?", opts:["ถูกย้าย","ประจำการที่","ถูกส่งไปฝึก","เกษียณ"], ans:1, exp:"be stationed = ประจำการที่ (สถานที่) | be assigned = ได้รับมอบหมาย (ภารกิจ)" },
+  { ch:11, q:"\"Insignia\" บนเครื่องแบบทหารแสดงอะไร?", opts:["ชื่อ","ยศ","หน่วย","หมายเลขประจำตัว"], ans:1, exp:"The insignia on a military uniform shows a person's rank — เครื่องหมายยศ" },
+  { ch:11, q:"\"NCO\" ย่อมาจากอะไร?", opts:["National Control Officer","Non-Commissioned Officer","Naval Corps Officer","New Cadet Officer"], ans:1, exp:"NCO = Non-Commissioned Officer = นายทหารชั้นประทวน (Sergeant ขึ้นไป)" },
+  { ch:11, q:"Marine Corps personnel ฝึกอะไรบ้าง?", opts:["เฉพาะทางบก","เฉพาะทะเล","เฉพาะอากาศ","ทั้ง 3 อย่าง: บก ทะเล อากาศ"], ans:3, exp:"Marine Corps personnel must train for all three kinds of work — ฝึกทั้งบก ทะเล อากาศ" },
+  { ch:11, q:"\"Their duty is to serve their country\" — duty หมายว่า?", opts:["ภาษี","หน้าที่/ภารกิจ","สิทธิ","ค่าจ้าง"], ans:1, exp:"duty = หน้าที่/ภารกิจ | serve = รับใช้" },
+  { ch:11, q:"\"He enlisted in the Marine Corps\" — enlisted หมายว่า?", opts:["สมัครเป็นทหาร","ลาออก","เกษียณ","สอบเลื่อน"], ans:0, exp:"enlist = สมัครเข้าเป็นทหาร | enlisted personnel = ทหารชั้นประทวน+พลทหาร" },
+  { ch:11, q:"Pay Grade E-1 คือ?", opts:["สูงสุด Officer","ต่ำสุด Enlisted (Recruit/Basic)","สูงสุด Enlisted","กลาง"], ans:1, exp:"E-1 = ต่ำสุดของ Enlisted (Recruit, Private, Airman Basic, Seaman Recruit)" },
+
+  // ===== Ch 12 — Comparatives & Superlatives =====
+  { ch:12, q:"คำเปรียบเทียบของ \"good\" คือ?", opts:["gooder/goodest","better/best","more good/most good","best/best"], ans:1, exp:"good = irregular adjective: good → better → best" },
+  { ch:12, q:"คำเปรียบเทียบของ \"bad\" คือ?", opts:["badder/baddest","worse/worst","more bad/most bad","badder/worst"], ans:1, exp:"bad = irregular: bad → worse → worst" },
+  { ch:12, q:"\"happy\" → comparative คือ?", opts:["happyer","more happy","happier","happiest"], ans:2, exp:"คำลงท้าย -y เปลี่ยน y→i+er → happier (comparative) | happiest (superlative)" },
+  { ch:12, q:"\"This book is ___ than that one.\"", opts:["interesting","more interesting","most interesting","interestinger"], ans:1, exp:"interesting มี 4 พยางค์ ใช้ more + คำเดิม + than" },
+  { ch:12, q:"\"He is ___ tall ___ his brother.\" (สูงเท่ากัน)", opts:["as / than","more / than","as / as","-er / than"], ans:2, exp:"as...as = เท่ากัน (equal comparison) — He is as tall as his brother." },
+  { ch:12, q:"คำเปรียบเทียบของ \"far\" คือ?", opts:["farer/farest","more far/most far","farther/farthest","further/furthest"], ans:2, exp:"far = irregular: farther/further → farthest/furthest" },
+
+  // ===== Ch 13 — Phrasal Verbs =====
+  { ch:13, q:"\"His mother picked him up\" — picked up หมายว่า?", opts:["หยิบขึ้น","ไปรับ (คน)","สอน","เลือก"], ans:1, exp:"pick up (someone) = ไปรับ (คน) | pick up (something) = หยิบ" },
+  { ch:13, q:"Separable Phrasal Verb — ถ้า object เป็น pronoun ต้องวางที่ไหน?", opts:["หลัง verb","คั่นกลาง","ที่ไหนก็ได้","ห้ามใช้ pronoun"], ans:1, exp:"ถ้าเป็น pronoun (it/him/them) ต้องคั่นกลางเสมอ — Turn it off ✓" },
+  { ch:13, q:"\"Look up the word\" หมายว่า?", opts:["มองคำขึ้น","ค้นหาคำ (ในพจนานุกรม)","ดูแลคำ","หาคำที่หาย"], ans:1, exp:"look up = ค้นหา (พจนานุกรม) | look after = ดูแล | look for = หา" },
+  { ch:13, q:"\"Get on the bus\" หมายว่า?", opts:["ลงจากบัส","ขึ้นบัส","อยู่บนบัส","ขับบัส"], ans:1, exp:"get on = ขึ้น (รถบัส รถไฟ เครื่องบิน) | get off = ลง" },
+
+  // ===== Ch 14 — Future Progressive =====
+  { ch:14, q:"Future Progressive โครงสร้างคือ?", opts:["will + V1","will + V-ing","will be + V-ing","will have + V3"], ans:2, exp:"Future Progressive = will be + V-ing — เน้นเหตุการณ์ที่กำลังดำเนินในอนาคต" },
+  { ch:14, q:"\"At 8 PM tomorrow, I ___ studying.\"", opts:["am","will","will be","will have"], ans:2, exp:"will be + studying — Future Progressive ใช้กับช่วงเวลาในอนาคต" },
+  { ch:14, q:"\"When you arrive, I ___ cooking.\"", opts:["cook","cooked","will cook","will be cooking"], ans:3, exp:"Future Progressive ใช้เมื่อเหตุการณ์อื่นเกิดในขณะที่เรากำลังทำอะไรอยู่" },
+
+  // ===== Ch 15 — Reported Speech =====
+  { ch:15, q:"\"I am tired\" → He said that he ___ tired.", opts:["am","is","was","will be"], ans:2, exp:"Reported Speech: Present → Past — am/is → was" },
+  { ch:15, q:"\"I will go\" → He said he ___ go.", opts:["will","would","is going","goes"], ans:1, exp:"will → would (tense backshift in reported speech)" },
+  { ch:15, q:"\"Can you swim?\" → She asked ___ I could swim.", opts:["that","if","when","why"], ans:1, exp:"Yes/No question → ใช้ if/whether — She asked if/whether I could swim" },
+  { ch:15, q:"\"now\" ใน reported speech เปลี่ยนเป็น?", opts:["now","then","tomorrow","today"], ans:1, exp:"now → then | today → that day | tomorrow → the next day" },
+
+  // ===== Ch 16 — Reflexive & Indefinite Pronouns =====
+  { ch:16, q:"Reflexive Pronoun ของ \"He\" คือ?", opts:["hisself","him","himself","his"], ans:2, exp:"He → himself" },
+  { ch:16, q:"\"I did it ___\" (ทำเอง)", opts:["I","me","my","myself"], ans:3, exp:"Emphatic reflexive — เน้นว่าทำเอง: I did it myself" },
+  { ch:16, q:"\"She lives by ___\" (อยู่คนเดียว)", opts:["her","herself","she","hers"], ans:1, exp:"by + reflexive = คนเดียว — by herself = อยู่คนเดียว" },
+  { ch:16, q:"คำใดใช้กับประโยคปฏิเสธ?", opts:["someone","anyone","everyone","no one"], ans:1, exp:"any- (anyone, anything, anywhere) ใช้กับ negative และ question" },
+  { ch:16, q:"\"Do you want anything ___?\" (อย่างอื่น)", opts:["else","more","other","another"], ans:0, exp:"anything else = อะไรอื่นอีก | else = อื่น"
+ },
+
+  // ====================================================================
+  // ===== 📕 BOOK 12 — Lesson by Lesson =====
+  // ====================================================================
+
+  // ===== Ch 17 — BOOK 12 Lesson 1 =====
+  { ch:17, q:"\"Sara had a big dinner. Her aunt, uncle, niece, and nephews came.\" — niece หมายถึง?", opts:["หลานชาย","หลานสาว","ป้า","น้า"], ans:1, exp:"niece = หลานสาว (ลูกของพี่/น้อง) | nephew = หลานชาย" },
+  { ch:17, q:"BOOK 12: \"Her single brother, the dentist, came with his parents. Her married brother came with his wife and their new baby.\" — single ในบริบทนี้?", opts:["พี่ชายคนเดียว (only one)","พี่ชายโสด (unmarried)","ตัวคนเดียว","จากไป"], ans:1, exp:"ในบริบท BOOK 12 ตำราใช้คู่ contrast single vs married เพื่อสอนสถานะสมรส — single = ยังไม่แต่งงาน, married = แต่งงานแล้ว | หมายเหตุ: ในประโยคเดี่ยวๆ \"her single brother\" สามารถหมายถึง \"พี่ชายคนเดียว\" ได้เช่นกัน (ขึ้นกับ context)" },
+  { ch:17, q:"\"It was a very pleasant dinner.\" — pleasant หมายว่า?", opts:["น่ารำคาญ","น่ารื่นรมย์","น่าเบื่อ","อร่อย"], ans:1, exp:"pleasant = น่ารื่นรมย์ น่าพอใจ" },
+  { ch:17, q:"\"My grandfather will be able to fly his plane today, ___ the weather is good.\"", opts:["because","if","unless","but"], ans:1, exp:"If clause Type 1 — If + Present, will + V1" },
+  { ch:17, q:"\"___ you drive in Texas, you need a driver license.\"", opts:["Because","If","So","But"], ans:1, exp:"If clause Type 1 — If + Present, main clause uses present/future" },
+  { ch:17, q:"\"I have known Captain Jackson ___ five years.\"", opts:["since","for","from","at"], ans:1, exp:"for + ระยะเวลา (5 years)" },
+  { ch:17, q:"\"He has not exercised ___ last Wednesday.\"", opts:["since","for","from","at"], ans:0, exp:"since + จุดเริ่มต้น (last Wednesday)" },
+  { ch:17, q:"\"I have been listening to the tape ___ it started.\"", opts:["for","since","from","while"], ans:1, exp:"since + จุดเริ่มต้น (started = จุดที่เริ่ม)" },
+  { ch:17, q:"\"He has not ___ since last Wednesday.\"", opts:["exercise","exercises","exercising","exercised"], ans:3, exp:"hasn\'t/haven\'t + V3 (Past Participle)" },
+  { ch:17, q:"\"Were you ever in a bad storm before?\" — ever ในประโยคนี้?", opts:["บางครั้ง","ตลอดไป","เคย (ใช้ใน Present Perfect/คำถาม)","ไม่เคย"], ans:2, exp:"ever = เคย — ใช้ในคำถาม Have you ever...?" },
+
+  // ===== Ch 18 — BOOK 12 Lesson 2 =====
+  { ch:18, q:"\"I have to make a decision about college.\" — make a decision = ?", opts:["ตัดสินใจ","ทำการสอบ","วางแผน","เตรียม"], ans:0, exp:"make a decision = ตัดสินใจ" },
+  { ch:18, q:"\"I am taking medical courses.\" — taking ในบริบทนี้?", opts:["หยิบ","ลงเรียน","ขนส่ง","นำไป"], ans:1, exp:"take a course = ลงเรียนวิชา" },
+  { ch:18, q:"\"Will you get a degree?\" — degree หมายถึง?", opts:["องศา","ปริญญา","ระดับชั้น","อุณหภูมิ"], ans:1, exp:"degree (บริบทการศึกษา) = ปริญญา/วุฒิ" },
+  { ch:18, q:"\"Frank studied French for 3 years. He ___ knows how to speak.\"", opts:["already","yet","still","anymore"], ans:2, exp:"still = ยังคง (วาง still หน้า main verb)" },
+  { ch:18, q:"\"Major Gunther moved last month. He ___ lives here.\"", opts:["still","already","no longer","yet"], ans:2, exp:"no longer = ไม่...อีกต่อไป (วางหน้า main verb)" },
+  { ch:18, q:"\"It is nine-thirty, and I have not eaten dinner ___\"", opts:["already","yet","still","anymore"], ans:1, exp:"yet = ยัง (Negative + ท้ายประโยค)" },
+  { ch:18, q:"\"My daughter got married. She does not live here ___\"", opts:["already","yet","still","anymore"], ans:3, exp:"anymore = ไม่...อีกต่อไป (ท้ายประโยค)" },
+  { ch:18, q:"\"Ms. Smith has not come yet. The doctor is ___ waiting.\"", opts:["yet","already","no longer","still"], ans:3, exp:"still + Continuous (is still waiting)" },
+  { ch:18, q:"\"It was raining, ___ we did not go to the lake.\"", opts:["and","but","or","so"], ans:3, exp:"so = ดังนั้น (แสดงผล)" },
+  { ch:18, q:"\"He can drive his car ___ he can take the bus.\"", opts:["and","but","or","so"], ans:2, exp:"or = หรือ (แสดงทางเลือก)" },
+
+  // ===== Ch 19 — BOOK 12 Lesson 3 =====
+  { ch:19, q:"\"She is going to add on another bedroom.\" — add on = ?", opts:["รื้อ","ต่อเติม","ทาสี","ขาย"], ans:1, exp:"add on = ต่อเติม | enlarge = ขยาย" },
+  { ch:19, q:"\"He is the biggest builder in Dallas.\" — biggest เป็นคำขั้นใด?", opts:["Comparative","Superlative","Positive","Past tense"], ans:1, exp:"biggest = Superlative | big → bigger → biggest" },
+  { ch:19, q:"\"She lives in a new suburb outside of the city.\" — suburb = ?", opts:["ใจกลางเมือง","ชานเมือง","ชนบท","เมืองหลวง"], ans:1, exp:"suburb = ชานเมือง | country = ชนบท" },
+  { ch:19, q:"\"The movie was ___\" (= หนังน่าสนใจ)", opts:["interest","interested","interesting","interestful"], ans:2, exp:"-ing adjective อธิบายลักษณะของสิ่ง" },
+  { ch:19, q:"\"He was ___ about going to the party.\" (= ตื่นเต้น)", opts:["excite","exciting","excited","excitement"], ans:2, exp:"-ed = ความรู้สึกของคน" },
+  { ch:19, q:"\"She felt ___ when she watched the long movie.\" (= เบื่อ)", opts:["bore","bored","boring","boredom"], ans:1, exp:"bored (-ed) = เบื่อ | boring (-ing) = น่าเบื่อ" },
+  { ch:19, q:"\"The math problem was ___\" (= สับสน/น่างง)", opts:["confuse","confused","confusing","confusion"], ans:2, exp:"-ing = ลักษณะของสิ่ง (problem confusing)" },
+  { ch:19, q:"\"She was ___ by the loud noise.\" (= ตกใจ)", opts:["frighten","frightening","frightened","fright"], ans:2, exp:"-ed = ความรู้สึก/ถูกกระทำ" },
+  { ch:19, q:"\"It was a ___ day.\" (= วันที่เหนื่อย)", opts:["tire","tiring","tired","tireness"], ans:1, exp:"tiring = ลักษณะของวัน | tired = ความรู้สึก" },
+  { ch:19, q:"\"The fire gives ___ a lot of heat.\"", opts:["off","on","up","at"], ans:0, exp:"give off = แผ่ (ความร้อน/แสง/กลิ่น)" },
+
+  // ===== Ch 20 — BOOK 12 Lesson 4-6 =====
+  { ch:20, q:"\"Robert could be at Jim house.\" — could ในที่นี้?", opts:["สามารถ","อาจจะ (ความเป็นไปได้)","อยากจะ","ต้องการ"], ans:1, exp:"could = อาจจะ (การคาดเดา)" },
+  { ch:20, q:"\"He may be in the Colonel office.\" — may = ?", opts:["จะต้อง","ได้รับอนุญาต","อาจจะอยู่","กำลังจะ"], ans:2, exp:"may = อาจจะ (ความเป็นไปได้)" },
+  { ch:20, q:"\"She might be in the mail room.\" — might = ?", opts:["จะ (อนาคต)","อาจจะ (ไม่แน่ใจ)","ต้องการ","สามารถ"], ans:1, exp:"might = อาจจะ (ความแน่นอนน้อยกว่า may)" },
+  { ch:20, q:"\"Look at the sky. It ___ rain today.\" (อาจจะฝนตก)", opts:["will","might","must","should"], ans:1, exp:"might = อาจจะ" },
+  { ch:20, q:"\"Could you give me a ride?\" — Could you...?", opts:["คุณสามารถ?","ขออย่างสุภาพ","คุณเคย?","คุณจะ?"], ans:1, exp:"Could you...? = ขออย่างสุภาพ" },
+  { ch:20, q:"\"Did Stan say that he ___ French or Spanish?\"", opts:["speak","speaks","spoke","spoken"], ans:2, exp:"Reported speech: present → past" },
+  { ch:20, q:"\"Randy made up his mind to go to college.\" — make up one mind = ?", opts:["ลังเล","ตัดสินใจ","เปลี่ยนใจ","หลอกตัวเอง"], ans:1, exp:"make up one mind = ตัดสินใจ" },
+  { ch:20, q:"\"He has time to think it over.\" — think it over = ?", opts:["คิดซ้ำ","คิดให้รอบคอบก่อนตัดสินใจ","ลืมไป","คิดผิด"], ans:1, exp:"think it over = คิดให้รอบคอบ" },
+
+  // ====================================================================
+  // ===== 📗 BOOK 13 — Lesson by Lesson =====
+  // ====================================================================
+
+  // ===== Ch 21 — BOOK 13 Lesson 1 =====
+  { ch:21, q:"\"Joe is going to ___ his brother to see who can run the fastest.\"", opts:["beat","race","tie","win"], ans:1, exp:"race = แข่งขัน (วิ่งแข่ง)" },
+  { ch:21, q:"\"I suppose I could try to play.\" — suppose = ?", opts:["มั่นใจ","คิดว่า/เดาว่า","ปฏิเสธ","กลัว"], ans:1, exp:"suppose = คิดว่า/เดาว่า" },
+  { ch:21, q:"\"He is sure that he will win.\" — sure = ?", opts:["ไม่แน่ใจ","แน่ใจ","สงสัย","กลัว"], ans:1, exp:"sure = แน่ใจ (= certain, positive)" },
+  { ch:21, q:"\"I doubt it.\" หมายว่า?", opts:["ฉันแน่ใจ","ฉันสงสัย/ไม่คิดว่า","ฉันมั่นใจ","ฉันรู้"], ans:1, exp:"doubt = สงสัย / ไม่เชื่อ" },
+  { ch:21, q:"\"You score about six or seven points.\" — score = ?", opts:["พ่ายแพ้","ทำคะแนน","สอบ","วิ่ง"], ans:1, exp:"score = ทำคะแนน/ได้คะแนน" },
+  { ch:21, q:"\"Surely, his older brother will not be able to run as far as he can.\" — Surely = ?", opts:["บางที","แน่นอน/มั่นใจ","อาจจะ","อย่างน้อย"], ans:1, exp:"surely = แน่นอน อย่างมั่นใจ" },
+  { ch:21, q:"\"He believes that the stadium will bring professional football.\" — believe = ?", opts:["สงสัย","เชื่อ/คิดว่า","กลัว","ลังเล"], ans:1, exp:"believe = เชื่อ คิดว่า" },
+  { ch:21, q:"\"Yes, I guess so.\" — guess so = ?", opts:["แน่นอนใช่","คิดว่าใช่","ไม่รู้","แน่ใจว่าไม่"], ans:1, exp:"guess so = คิดว่าใช่ (ไม่แน่ใจ 100%)" },
+  { ch:21, q:"\"Joe will run the ___ and the fastest.\"", opts:["far","farer","farthest","more far"], ans:2, exp:"farthest = superlative ของ far (irregular)" },
+  { ch:21, q:"\"Harry is a ___ for the local TV station.\"", opts:["mayor","reporter","football","stadium"], ans:1, exp:"reporter = นักข่าว | mayor = นายกเทศมนตรี" },
+
+  // ===== Ch 22 — BOOK 13 Lesson 2 =====
+  { ch:22, q:"\"Could I borrow your dictionary tonight?\" — Could I...? ใช้เพื่อ?", opts:["ขอความช่วยเหลือ","ขออนุญาต","แสดงความสามารถ","ปฏิเสธ"], ans:1, exp:"Could I...? = ขออนุญาต (สุภาพ)" },
+  { ch:22, q:"\"Do you mind if I borrow your pen?\" — การตอบ ตกลง ที่ถูก?", opts:["Yes, I mind","No, I do not mind","Yes, please","No, thank you"], ans:1, exp:"Do you mind if...? — ตอบ NO เพื่ออนุญาต" },
+  { ch:22, q:"\"Wake up\" หมายว่าอะไร?", opts:["นอนต่อ","ตื่นนอน","ไปนอน","กลับมา"], ans:1, exp:"wake up = ตื่นนอน | get up = ลุกจากเตียง" },
+  { ch:22, q:"\"Throw away\" หมายว่าอะไร?", opts:["ขว้างไกล","ทิ้ง/โยนทิ้ง","หยิบขึ้น","เก็บ"], ans:1, exp:"throw away = ทิ้ง | คล้าย throw out" },
+  { ch:22, q:"\"Put out the cigarette.\" — put out = ?", opts:["จุดบุหรี่","ดับ (บุหรี่/ไฟ)","ขว้าง","หยิบ"], ans:1, exp:"put out = ดับ (ไฟ บุหรี่)" },
+  { ch:22, q:"\"I owe you 100 baht. I will pay you ___ tomorrow.\"", opts:["off","up","back","out"], ans:2, exp:"pay back = จ่ายคืน (เงิน)" },
+  { ch:22, q:"\"I appreciate your help.\" — appreciate = ?", opts:["ปฏิเสธ","ขอบคุณ/ซาบซึ้ง","สงสัย","ขออภัย"], ans:1, exp:"appreciate = ซาบซึ้ง/ขอบคุณ" },
+  { ch:22, q:"\"Do over\" หมายว่าอะไร?", opts:["ทำจบ","ทำใหม่อีกครั้ง","สิ้นสุด","หยุดทำ"], ans:1, exp:"do over = ทำใหม่" },
+  { ch:22, q:"\"You can not borrow it tonight, but you can borrow it tomorrow.\" — การตอบนี้คือ?", opts:["อนุญาตทันที","ปฏิเสธบางส่วน (พรุ่งนี้ได้)","ปฏิเสธทั้งหมด","ไม่ตอบ"], ans:1, exp:"ปฏิเสธวันนี้ แต่อนุญาตให้ยืมพรุ่งนี้แทน" },
+
+  // ===== Ch 23 — BOOK 13 Lesson 3 =====
+  { ch:23, q:"\"Are you looking for something special?\" — เป็นคำถามแบบใด?", opts:["พนักงานขายถามลูกค้า","ลูกค้าถามพนักงาน","แม่ถามลูก","หมอถามคนไข้"], ans:0, exp:"คำถามนี้พนักงานขายถามลูกค้าในร้าน" },
+  { ch:23, q:"\"What size does she wear?\" — wear = ?", opts:["สวมใส่","ซื้อ","ขาย","วาง"], ans:0, exp:"wear = สวมใส่" },
+  { ch:23, q:"\"They are twenty percent off.\" — percent off = ?", opts:["ลดราคา 20%","แพงขึ้น 20%","ขายหมดแล้ว","ฟรี"], ans:0, exp:"20% off = ลดราคา 20% | on sale = ลดราคา" },
+  { ch:23, q:"\"Mr. Jackson tells entertaining stories.\" — entertaining = ?", opts:["น่าเบื่อ","สนุก/น่าสนใจ","เศร้า","น่ากลัว"], ans:1, exp:"entertaining = สนุก/น่าฟัง" },
+  { ch:23, q:"\"Lt Andrews intends to recommend Captain Taylor.\" — intend = ?", opts:["บังคับ","ตั้งใจ/วางแผน","ปฏิเสธ","ลืม"], ans:1, exp:"intend = ตั้งใจ/วางแผน | recommend = แนะนำ" },
+  { ch:23, q:"\"His speech was boring, so everyone fell asleep.\" — boring = ?", opts:["น่าเบื่อ","สนุก","น่าตื่นเต้น","ตลก"], ans:0, exp:"boring (-ing) = น่าเบื่อ" },
+  { ch:23, q:"\"He enjoys living by the sea because he loves fishing.\" — fishing = ?", opts:["จับปลา","ตกปลา","ขายปลา","กินปลา"], ans:1, exp:"fishing = ตกปลา" },
+  { ch:23, q:"\"Sandy ___ to swim on hot summer days.\" เลือก verb ให้ถูก", opts:["love","loves","is love","loving"], ans:1, exp:"Subject 3rd person singular → V + s/es" },
+
+  // ===== Ch 24 — BOOK 13 Lesson 4 =====
+  { ch:24, q:"\"Mom: Can I go outside?\" → \"She told me that I ___ go outside.\"", opts:["can","could","may","might"], ans:1, exp:"Reported Speech: can → could" },
+  { ch:24, q:"\"What did Mom tell you? She told me that I could not go.\" — รูปแบบใด?", opts:["Direct speech","Reported speech","Question","Command"], ans:1, exp:"Reported speech (Indirect speech)" },
+  { ch:24, q:"\"There are 10 ___ in a centimeter.\"", opts:["meters","millimeters","kilometers","feet"], ans:1, exp:"10 mm = 1 cm" },
+  { ch:24, q:"\"One ___ is equal to 12 inches.\"", opts:["meter","yard","foot","mile"], ans:2, exp:"1 foot = 12 inches" },
+  { ch:24, q:"\"There are 3 feet in a ___\"", opts:["centimeter","meter","yard","mile"], ans:2, exp:"1 yard = 3 feet" },
+  { ch:24, q:"\"A meter and a ___ are almost the same length.\"", opts:["centimeter","yard","mile","foot"], ans:1, exp:"1 meter ≈ 1 yard" },
+  { ch:24, q:"\"There are 100 ___ in a meter.\"", opts:["millimeters","centimeters","kilometers","yards"], ans:1, exp:"1 m = 100 cm | 1 km = 1000 m" },
+  { ch:24, q:"\"What is the depth of the snow?\" — depth = ?", opts:["ความกว้าง","ความยาว","ความลึก","ความสูง"], ans:2, exp:"depth = ความลึก | width = กว้าง | length = ยาว | height = สูง" },
+  { ch:24, q:"\"Mt. Everest is ___ high.\" (ตามตำรา)", opts:["6,296 m","8,848 m","2,500 m","10,000 m"], ans:1, exp:"Mt. Everest = 8,848 meters high" },
+  { ch:24, q:"\"The Amazon is 6,296 ___ long.\"", opts:["miles","feet","kilometers","yards"], ans:2, exp:"Amazon River = 6,296 kilometers long"
+ }
+
+];
+
+const referenceData = [
+  { title:"👨‍👩‍👧 คำศัพท์ครอบครัว (Family)", rows:[
+    ["Father / Mother","พ่อ / แม่"],
+    ["Parents","บิดามารดา"],
+    ["Grandfather / Grandmother","ปู่/ตา / ย่า/ยาย"],
+    ["Brother / Sister","พี่ชาย/น้องชาย / พี่สาว/น้องสาว"],
+    ["Uncle / Aunt","ลุง/น้า/อา / ป้า/น้า/อา"],
+    ["Nephew / Niece","หลานชาย / หลานสาว"],
+    ["Cousin","ลูกพี่ลูกน้อง"],
+    ["Single / Married","โสด / แต่งงานแล้ว"]
+  ]},
+  { title:"💼 อาชีพ & การศึกษา", rows:[
+    ["Doctor","หมอ"],
+    ["Dentist","ทันตแพทย์"],
+    ["Nurse","พยาบาล"],
+    ["Surgeon","ศัลยแพทย์"],
+    ["Engineer","วิศวกร"],
+    ["Teacher","ครู"],
+    ["Career","อาชีพ"],
+    ["Course / Class","วิชาเรียน"],
+    ["Degree","ปริญญา"],
+    ["Professional Field","สาขาวิชาชีพ"],
+    ["Technical Field","สาขาเทคนิค"]
+  ]},
+  { title:"🌧️ สภาพอากาศ & อารมณ์", rows:[
+    ["Storm","พายุ"],
+    ["Frightened","กลัว"],
+    ["Slippery","ลื่น"],
+    ["Clear up","ฟ้าใส (phrasal verb)"],
+    ["Remain calm","คงความสงบ"],
+    ["Tired","เหนื่อย"],
+    ["Pleased","พอใจ"],
+    ["Excited","ตื่นเต้น"],
+    ["Confused","สับสน"],
+    ["Hurt","บาดเจ็บ"]
+  ]},
+  { title:"⏰ Present Perfect Tense", rows:[
+    ["โครงสร้าง","S + have/has + V3"],
+    ["I/You/We/They","have + V3"],
+    ["He/She/It","has + V3"],
+    ["For ⭐","+ ระยะเวลา (5 years)"],
+    ["Since ⭐","+ จุดเริ่มต้น (2010, Mon)"],
+    ["ใช้กับ","ประสบการณ์ / ต่อเนื่องถึงปัจจุบัน"],
+    ["ตัวอย่าง","I have known him for 5 years."],
+    ["ตัวอย่าง","I've lived here since 2010."]
+  ]},
+  { title:"🎯 If Clauses Type 1", rows:[
+    ["รูปแบบ ⭐","If + Present, will + V1"],
+    ["ใช้กับ","เหตุการณ์เป็นไปได้จริง"],
+    ["If clause","ห้ามใช้ will"],
+    ["Result clause","will / can / should + V1"],
+    ["ตัวอย่าง","If it rains, I will stay home."],
+    ["Unless","= if not"],
+    ["Unless ตัวอย่าง","Unless you hurry = If you don't hurry"]
+  ]},
+  { title:"🕐 Time Adverbs", rows:[
+    ["already ⭐","แล้ว — Affirmative + Present Perfect"],
+    ["ตำแหน่ง","หลัง have/has หรือท้ายประโยค"],
+    ["yet ⭐","ยัง — Negative & Question + ท้าย"],
+    ["still","ยังคง — หน้า main verb / หลัง be"],
+    ["anymore","ไม่...อีก — ท้ายประโยค (negative)"],
+    ["no longer","ไม่...อีก — หน้า main verb"],
+    ["any longer","= anymore"]
+  ]},
+  { title:"🔗 Coordinate Conjunctions (FANBOYS)", rows:[
+    ["F","For — เพราะ"],
+    ["A","And — และ"],
+    ["N","Nor — และไม่"],
+    ["B","But — แต่"],
+    ["O","Or — หรือ"],
+    ["Y","Yet — แต่กระนั้น"],
+    ["S","So — ดังนั้น"]
+  ]},
+  { title:"🎲 Modal Verbs", rows:[
+    ["can","สามารถ (ปัจจุบัน)"],
+    ["could","สามารถ (อดีต) / สุภาพ / อาจจะ"],
+    ["will","จะ (อนาคต ค่อนข้างแน่นอน)"],
+    ["may","อาจจะ (ความเป็นไปได้)"],
+    ["might","อาจจะ (น้อยกว่า may)"],
+    ["should","ควรจะ"],
+    ["must","ต้อง (จำเป็นมาก)"],
+    ["💡 Negative","modal + not + V1"]
+  ]},
+  { title:"✨ -ing / -ed Adjectives", rows:[
+    ["-ing ⭐","ลักษณะของสิ่ง/สถานการณ์"],
+    ["-ed ⭐","ความรู้สึกของคน"],
+    ["interesting","น่าสนใจ"],
+    ["interested","สนใจ"],
+    ["boring","น่าเบื่อ"],
+    ["bored","เบื่อ"],
+    ["exciting","น่าตื่นเต้น"],
+    ["excited","ตื่นเต้น"],
+    ["frightening","น่ากลัว"],
+    ["frightened","กลัว"],
+    ["confusing","น่าสับสน"],
+    ["confused","สับสน"]
+  ]},
+  { title:"💬 วลีสนทนาที่ใช้บ่อย", rows:[
+    ["What's wrong?","มีอะไรผิดปกติ?"],
+    ["Talk it over","คุย/ปรึกษากัน"],
+    ["Think it over","คิดดูก่อน"],
+    ["Make a decision","ตัดสินใจ"],
+    ["Plenty of","มากมาย (= a lot of)"],
+    ["By next year","ภายในปีหน้า"],
+    ["Take a course","ลงเรียน"],
+    ["It sounds like...","ฟังดูเหมือน..."],
+    ["You've got time","คุณมีเวลา"]
+  ]},
+  { title:"📋 ALC Levels (American Language Course)", rows:[
+    ["Level I","Books 1 - 6"],
+    ["Level II ⭐","Books 7 - 12 (มีในระบบ)"],
+    ["Level III ⭐","Books 13 - 18 (มี 13-15)"],
+    ["Level IV","Books 19 - 24"],
+    ["Level V","Books 25 - 30"],
+    ["Level VI","Books 31 - 34"],
+    ["💡","Books 12-15 ครอบคลุม Level II ปลาย-Level III"]
+  ]},
+
+  { title:"⚓ U.S. Armed Forces — 4 เหล่า", rows:[
+    ["Army","กองทัพบก"],
+    ["Navy","กองทัพเรือ"],
+    ["Air Force","กองทัพอากาศ"],
+    ["Marine Corps","นาวิกโยธิน (ฝึก 3 ทาง)"],
+    ["💡","Officer = สัญญาบัตร, Enlisted = ประทวน+พลทหาร"]
+  ]},
+  { title:"🎖️ U.S. Navy Enlisted Ranks (E-1 to E-9)", rows:[
+    ["E-1","Seaman Recruit (SR)"],
+    ["E-2","Seaman Apprentice (SA)"],
+    ["E-3","Seaman"],
+    ["E-4","Petty Officer 3rd Class (PO3) ⭐"],
+    ["E-5","Petty Officer 2nd Class (PO2) ⭐"],
+    ["E-6","Petty Officer 1st Class (PO1) ⭐"],
+    ["E-7","Chief Petty Officer (CPO)"],
+    ["E-8","Senior Chief Petty Officer"],
+    ["E-9","Master Chief Petty Officer"]
+  ]},
+  { title:"📝 ศัพท์ทหารที่ใช้บ่อย (Book 14)", rows:[
+    ["enlist","สมัครเป็นทหาร"],
+    ["enlisted","ทหารชั้นประทวน+พลทหาร"],
+    ["officer","นายทหารสัญญาบัตร"],
+    ["promote / promotion","เลื่อนยศ"],
+    ["assign / assignment","มอบหมาย/ภารกิจ"],
+    ["station","ประจำการที่"],
+    ["retire / retirement","เกษียณ"],
+    ["insignia","เครื่องหมายยศ"],
+    ["rank / grade","ยศ/ระดับ"],
+    ["NCO","Non-Commissioned Officer"],
+    ["serve","รับใช้"],
+    ["duty","หน้าที่/ภารกิจ"],
+    ["uniform","เครื่องแบบ"],
+    ["recruit","ทหารใหม่"],
+    ["basic training","ฝึกพื้นฐาน"]
+  ]},
+  { title:"📊 Comparative & Superlative Patterns", rows:[
+    ["1 พยางค์","-er / -est (tall→taller→tallest)"],
+    ["2 พยางค์ ลงท้าย -y","y→i+er/est (happy→happier→happiest)"],
+    ["≥2 พยางค์","more/most + คำเดิม"],
+    ["good ⭐","better → best"],
+    ["bad ⭐","worse → worst"],
+    ["far","farther/further → farthest/furthest"],
+    ["little","less → least"],
+    ["much/many","more → most"],
+    ["as...as","เท่ากัน (equal)"],
+    ["...than","ใช้กับ comparative"]
+  ]},
+  { title:"🔄 Phrasal Verbs (ใช้บ่อย)", rows:[
+    ["pick up","หยิบขึ้น / ไปรับ (คน)"],
+    ["turn on/off","เปิด/ปิด (เครื่อง)"],
+    ["put away","เก็บ"],
+    ["look up","ค้นหา (พจนานุกรม)"],
+    ["look after","ดูแล"],
+    ["look for","หา (มองหา)"],
+    ["get up","ตื่นนอน / ยืนขึ้น"],
+    ["get on / off","ขึ้น/ลง (รถบัส รถไฟ)"],
+    ["get in / out","เข้า/ออก (รถยนต์)"],
+    ["take off","ถอด (เสื้อผ้า) / เครื่องบินขึ้น"],
+    ["💡 Separable","Turn it off ✓ | Turn off it ✗ (pronoun ต้องคั่น)"]
+  ]},
+  { title:"🔮 Future Progressive", rows:[
+    ["โครงสร้าง ⭐","S + will be + V-ing"],
+    ["ใช้กับ","กำลังดำเนินในอนาคต ณ จุดเวลา"],
+    ["at 8 PM tomorrow","พรุ่งนี้ 2 ทุ่ม"],
+    ["at this time tomorrow","เวลานี้พรุ่งนี้"],
+    ["this time next week","เวลานี้สัปดาห์หน้า"],
+    ["when you arrive","เมื่อคุณมาถึง"],
+    ["💡 ตัวอย่าง","I will be studying at 8 PM."]
+  ]},
+  { title:"💬 Reported Speech — Tense Backshift", rows:[
+    ["Present Simple → ","Past Simple"],
+    ["Present Continuous → ","Past Continuous"],
+    ["Past Simple → ","Past Perfect"],
+    ["will → ","would"],
+    ["can → ","could"],
+    ["may → ","might"],
+    ["must → ","had to"],
+    ["── เวลา/สถานที่ ──",""],
+    ["now → ","then"],
+    ["today → ","that day"],
+    ["tomorrow → ","the next day"],
+    ["yesterday → ","the day before"],
+    ["here → ","there"],
+    ["this → ","that"]
+  ]},
+  { title:"👥 Reflexive Pronouns", rows:[
+    ["I → ","myself"],
+    ["You (sg) → ","yourself"],
+    ["You (pl) → ","yourselves"],
+    ["He → ","himself"],
+    ["She → ","herself"],
+    ["It → ","itself"],
+    ["We → ","ourselves"],
+    ["They → ","themselves"],
+    ["💡 by + reflexive","= คนเดียว (by myself)"]
+  ]},
+  { title:"🔢 Indefinite Compounds", rows:[
+    ["── some- (บอกเล่า) ──",""],
+    ["someone, somebody","ใครบางคน"],
+    ["something","สิ่งบางสิ่ง"],
+    ["somewhere","ที่ไหนสักแห่ง"],
+    ["── any- (?/ปฏิเสธ) ──",""],
+    ["anyone, anybody","ใครก็ได้/ใคร"],
+    ["anything","อะไรก็ได้"],
+    ["anywhere","ที่ไหนก็ได้"],
+    ["── every- (ทุก) ──",""],
+    ["everyone, everything","ทุกคน, ทุกสิ่ง"],
+    ["── no- (ไม่มี) ──",""],
+    ["no one, nothing","ไม่มีใคร, ไม่มีอะไร"],
+    ["💡 + else","= อื่น (something else)"]
+  ]}
+
+];
+
+// ===== STATE =====
+let fcCards = [], fcIndex = 0, fcFlipped = false;
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+
+// ===== INIT =====
+function init() {
+  document.getElementById('subjectIcon').textContent = '🇬🇧';
+  document.getElementById('subjectName').textContent = 'ภาษาอังกฤษ';
+  document.getElementById('overviewLabel').textContent = 'เนื้อหา ' + chapters.length + ' บท — คลิกการ์ดเพื่อดูรายละเอียด';
+
+  // Build chapter filters
+  const chNums = [...new Set(flashcards.map(c => c.ch))].sort((a,b)=>a-b);
+  const fcSel = document.getElementById('fcChapterFilter');
+  const qzSel = document.getElementById('quizChapterFilter');
+  chNums.forEach(n => {
+    const ch = chapters.find(c => c.num === n);
+    const label = ch ? `บทที่ ${n} — ${ch.title}` : `บทที่ ${n}`;
+    fcSel.innerHTML += `<option value="${n}">${label}</option>`;
+    qzSel.innerHTML += `<option value="${n}">${label}</option>`;
+  });
+
+  renderChapters();
+  renderReference();
+  initFlashcards();
+}
+
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===== CHAPTERS =====
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = chapters.map(c => {
+    const detailHTML = (c.detail||[]).map(d => `
+      <div style="margin-top:10px">
+        <div style="font-size:10px;font-weight:600;color:#FDBA74;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:4px">${d.h}</div>
+        <div style="font-size:12px;color:var(--white);line-height:1.7;opacity:.85">${(d.b||'').split('|').map(s=>`<p style="margin-bottom:3px">• ${s.trim()}</p>`).join('')}</div>
+      </div>
+    `).join('');
+    const topicsHTML = (c.topics||[]).map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const summaryHTML = c.summary ? `<div style="font-size:12px;color:#FDBA74;margin-bottom:10px;line-height:1.5;font-style:italic;opacity:.85">${c.summary}</div>` : '';
+    return `
+      <div class="chapter-card" onclick="this.querySelector('.ch-detail').style.display=this.querySelector('.ch-detail').style.display==='none'?'block':'none'; this.querySelector('.ch-toggle').textContent=this.querySelector('.ch-detail').style.display==='none'?'▼ คลิกดูรายละเอียด':'▲ ซ่อน'">
+        <div class="ch-num">บทที่ ${c.num}</div>
+        <div class="ch-title">${c.title}</div>
+        ${summaryHTML}
+        <div class="ch-topics">${topicsHTML}</div>
+        ${detailHTML ? `<div class="ch-detail" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${detailHTML}</div><div class="ch-toggle" style="font-size:10px;color:var(--muted);margin-top:8px">▼ คลิกดูรายละเอียด</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+function initFlashcards(filter='all') {
+  fcCards = filter === 'all' ? [...flashcards] : flashcards.filter(c => String(c.ch) === String(filter));
+  fcIndex = 0;
+  renderCard();
+}
+function filterFlashcards() {
+  initFlashcards(document.getElementById('fcChapterFilter').value);
+}
+function shuffleCards() {
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIndex=0; renderCard();
+}
+function resetCards() { fcIndex=0; renderCard(); }
+function renderCard() {
+  if(!fcCards.length) return;
+  const card = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardChapterLabel').textContent = `บทที่ ${card.ch}`;
+  document.getElementById('cardChapterLabel2').textContent = `บทที่ ${card.ch} — คำตอบ`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${fcCards.length}`;
+  document.getElementById('cardProgressFill').style.width = ((fcIndex+1)/fcCards.length*100).toFixed(0)+'%';
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('cardInner').classList.toggle('flipped',fcFlipped); }
+function nextCard() { if(fcIndex<fcCards.length-1){ fcIndex++; renderCard(); } }
+function prevCard() { if(fcIndex>0){ fcIndex--; renderCard(); } }
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterFilter').value;
+  const count = parseInt(document.getElementById('quizCount').value);
+  let pool = chFilter==='all' ? [...quizData] : quizData.filter(q => String(q.ch)===String(chFilter));
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(count,pool.length));
+  quizQuestions=pool; quizIndex=0; quizScore=0;
+  document.getElementById('quizStartScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='none';
+  document.getElementById('quizActiveScreen').style.display='block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if(quizIndex>=quizQuestions.length){ showResult(); return; }
+  quizAnswered=false;
+  const q=quizQuestions[quizIndex];
+  const total=quizQuestions.length;
+  document.getElementById('quizQLabel').textContent=`${quizIndex+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width=(quizIndex/total*100).toFixed(0)+'%';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+  document.getElementById('quizChapterTag').textContent=`บทที่ ${q.ch}`;
+  document.getElementById('quizQText').textContent=q.q;
+  document.getElementById('quizExplanation').classList.remove('visible');
+  document.getElementById('quizNextBtn').style.display='none';
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-option" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span>
+    </div>`).join('');
+}
+function answerQuiz(idx) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizQuestions[quizIndex];
+  if(idx===q.ans) quizScore++;
+  document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) el.classList.add('wrong');
+  });
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<strong>${idx===q.ans?'✓ ถูกต้อง':'✗ ไม่ถูกต้อง'}</strong> — ${q.exp}`;
+  exp.classList.add('visible');
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function showResult() {
+  document.getElementById('quizActiveScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='block';
+  const total=quizQuestions.length;
+  const pct=Math.round(quizScore/total*100);
+  document.getElementById('resultScore').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=quizScore;
+  document.getElementById('resWrong').textContent=total-quizScore;
+  document.getElementById('resTotal').textContent=total;
+  let grade,color;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม — พร้อมสอบ!';color='var(--green)';}
+  else if(pct>=60){grade='📘 ผ่าน — ทบทวนเพิ่มเติม';color='var(--gold)';}
+  else{grade='📖 ต้องทบทวน — ศึกษาเนื้อหาอีกครั้ง';color='var(--red)';}
+  const el=document.getElementById('resultGrade');
+  el.textContent=grade; el.style.color=color;
+}
+
+// ===== REFERENCE =====
+function renderReference() {
+  const grid=document.getElementById('refGrid');
+  if(!referenceData||!referenceData.length){ grid.innerHTML='<p style="color:var(--muted)">ยังไม่มีตารางอ้างอิง</p>'; return; }
+  grid.innerHTML=referenceData.map(sec=>`
+    <div class="ref-card">
+      <div class="ref-title">${sec.title||sec.t}</div>
+      <table class="ref-table">
+        ${(sec.rows||[]).map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td></tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+
+init();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>อิเล็กทรอนิกส์และคอมพิวเตอร์ — สสท.ทร. พ.ศ.2568</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    /* ===== Memory-Optimized Color Palette =====
+       งานวิจัยทางจิตวิทยาสีสำหรับการเรียนรู้:
+       - Teal/Cyan = สีเย็น ช่วยสมาธิและความจำระยะยาว
+       - Amber/Gold = สีอุ่น เป็นจุดเน้น (von Restorff effect — ช่วยจำสิ่งที่แตกต่าง)
+       - Sage Green = สีบวก ลดความเครียด ใช้สำหรับคำตอบถูก
+       - Soft Coral = สีแดงนุ่ม ไม่กระตุ้นความเครียด ใช้สำหรับคำตอบผิด
+       - Off-white บน Warm Navy = ลดอาการตาล้าจากการอ่านนาน */
+
+    --navy: #0F1B2E;        /* warm dark navy - ลดความเย็นเกินไป สบายตา */
+    --navy2: #1A2942;       /* card background, slightly elevated */
+    --blue: #1E3A6E;        /* deep blue - secondary surfaces */
+    --blue2: #14B8A6;       /* teal - main interactive (button) — ช่วยสมาธิ */
+    --cyan: #5EEAD4;        /* soft teal - primary accent — สบายตา ตื่นตัวอ่อน */
+    --cyan2: #A7F3D0;       /* very soft teal - subtitles/labels */
+    --gold: #FCD34D;        /* warm amber - memory cue ⭐ */
+    --gold2: #FEF3C7;       /* soft amber - highlight text */
+    --green: #86EFAC;       /* sage green - success, calm reinforcement */
+    --red: #FCA5A5;         /* soft coral - error, gentle */
+    --orange: #FDBA74;      /* soft orange - warning */
+    --white: #F1F5F9;       /* off-white - main text (ไม่ขาวจัด ลดตาล้า) */
+    --muted: #94A3B8;       /* cool gray - secondary text */
+    --card: rgba(167,243,208,0.04);  /* very subtle teal tint on cards */
+    --border: rgba(94,234,212,0.18); /* soft teal border */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px -2px rgba(94,234,212,0.4);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+  .nav-tab:hover { background: var(--card); color: var(--white); }
+  .nav-tab.active { background: rgba(94,234,212,0.15); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== CHAPTER OVERVIEW ===== */
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .chapter-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(94,234,212,0.25); }
+  .chapter-card:hover::before { opacity: 1; }
+  .ch-num { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ch-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .topic-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+    color: var(--cyan2);
+  }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-controls {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .fc-filter {
+    padding: 7px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--white); cursor: pointer; font-family: 'Sarabun', sans-serif;
+  }
+  .fc-filter option { background: var(--navy2); }
+  .btn {
+    padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+  }
+  .btn-primary { background: var(--blue2); color: var(--navy); font-weight: 700; }
+  .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--cyan); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-red { background: var(--red); color: white; }
+
+  .card-stage {
+    perspective: 1200px;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, var(--navy2), #1E3A6E);
+    border: 1px solid var(--border);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0E2620, #1A4D3D);
+    border: 1px solid rgba(134,239,172,0.3);
+    transform: rotateY(180deg);
+  }
+  .card-chapter-label {
+    font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8;
+  }
+  .card-question { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 1.5rem; }
+  .card-answer { font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .card-answer .highlight { color: var(--gold); font-weight: 700; text-shadow: 0 0 12px rgba(252,211,77,0.25); }
+  .card-answer .code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--cyan2); }
+
+  .card-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-progress {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+  }
+  .card-progress-fill { height: 100%; background: var(--cyan); border-radius: 4px; transition: width 0.3s; }
+  .card-counter { font-size: 12px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue2)); transition: width 0.4s; }
+  .quiz-q-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .quiz-score-badge {
+    background: rgba(244,161,0,0.15); border: 1px solid rgba(244,161,0,0.3);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gold2);
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, rgba(94,234,212,0.04), rgba(20,184,166,0.06));
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem 2rem; margin-bottom: 1.2rem;
+  }
+  .quiz-chapter-tag {
+    font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .quiz-q-text { font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; line-height: 1.5; transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: var(--cyan); background: rgba(94,234,212,0.08); transform: translateX(2px); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(134,239,172,0.14); color: var(--green); box-shadow: 0 0 0 1px rgba(134,239,172,0.3); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(252,165,165,0.10); color: var(--red); }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  }
+
+  .quiz-explanation {
+    background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px; padding: 1rem 1.2rem; font-size: 13px; line-height: 1.7;
+    margin-bottom: 1.2rem; display: none;
+  }
+  .quiz-explanation.visible { display: block; }
+  .quiz-explanation strong { color: var(--cyan2); }
+
+  .quiz-result {
+    text-align: center; padding: 3rem 2rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .result-score { font-size: 64px; font-weight: 700; color: var(--gold2); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+  .result-grade { font-size: 24px; font-weight: 600; margin-bottom: 2rem; }
+  .result-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .green-text { color: var(--green); }
+  .red-text { color: var(--red); }
+  .gold-text { color: var(--gold2); }
+
+  /* ===== REFERENCE ===== */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ref-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem;
+  }
+  .ref-title { font-size: 13px; font-weight: 600; color: var(--cyan2); margin-bottom: 10px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ref-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .ref-table td:first-child { color: var(--muted); width: 40%; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table .val { color: var(--white); font-weight: 500; }
+  .ref-table .mono { font-family: 'IBM Plex Mono', monospace; color: var(--cyan2); font-size: 11px; }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: radial-gradient(ellipse at top, rgba(0,180,216,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+    margin: -2rem -2rem 2.5rem;
+  }
+  .home-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .home-subtitle { color: var(--muted); font-size: 14px; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+  .home-badge {
+    display: inline-block;
+    background: rgba(244,161,0,0.15);
+    border: 1px solid rgba(244,161,0,0.3);
+    color: var(--gold2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .subject-card {
+    background: linear-gradient(145deg, var(--navy2), rgba(26,74,138,0.3));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .subject-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--card);
+  }
+  .subject-card:not(.disabled):hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(94,234,212,0.5);
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .subject-card:not(.disabled):hover::after { opacity: 1; }
+  .subj-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .subject-card.disabled .subj-icon {
+    background: var(--card);
+    border: 1px dashed var(--border);
+  }
+  .subj-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .subj-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--cyan2);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .subj-meta span { display: flex; align-items: center; gap: 5px; }
+  .subj-status-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .status-active { background: rgba(6,214,160,0.18); color: var(--green); border: 1px solid rgba(6,214,160,0.4); }
+  .status-coming { background: rgba(136,153,187,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .home-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .home-stat-num { font-size: 26px; font-weight: 700; color: var(--cyan); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  .home-stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ===== SUBJECT HERO / BREADCRUMB ===== */
+  .subject-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .breadcrumb-back:hover { color: var(--cyan); border-color: var(--cyan); }
+  .subject-hero-info { flex: 1; }
+  .subject-hero-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .subject-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .home-view, .subject-view { display: none; }
+  .home-view.active, .subject-view.active { display: block; }
+
+  /* ===== CHAPTER DETAIL MODAL ===== */
+  .chapter-card {
+    position: relative;
+  }
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px;
+  }
+  .chapter-card:hover::after {
+    content: '👁 คลิกดูรายละเอียด';
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 46, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--navy2);
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px -10px rgba(94,234,212,0.4);
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-header {
+    padding: 1.5rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(20,184,166,0.05));
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+  .modal-ch-num { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-ch-title { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--white); }
+  .modal-ch-summary { font-size: 13px; color: var(--cyan2); line-height: 1.7; margin-bottom: 8px; }
+  .modal-ch-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-ch-topics .topic-tag { font-size: 10px; }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+  .modal-body { padding: 1.5rem 1.8rem 2rem; }
+  .modal-section {
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    background: rgba(94,234,212,0.04);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+  }
+  .modal-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-section-body {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.8;
+  }
+  .modal-section-body .highlight-key {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .modal-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .app-header { padding: 0 1rem; }
+    .card-question { font-size: 15px; }
+    .quiz-q-text { font-size: 15px; }
+    .result-score { font-size: 48px; }
+    .home-hero { margin: -1rem -1rem 1.5rem; padding: 2rem 1rem; }
+    .home-title { font-size: 24px; }
+    .subject-hero { flex-wrap: wrap; }
+  }
+</style>
+<style>
+  :root { --subject-accent: #FDBA74; --subject-dim: rgba(253,186,116,0.15); --subject-border: rgba(253,186,116,0.3); }
+  .nav-tab.active { background:rgba(253,186,116,0.15);border-color:#FDBA74;color:#FDBA74;font-weight:600; }
+  .btn-primary { background:#FDBA74;color:var(--navy);font-weight:700; }
+  .btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px); }
+  .card-chapter-label { color:#FDBA74; }
+  .quiz-score-badge { color:#FDBA74;background:rgba(253,186,116,0.15);border-color:rgba(253,186,116,0.3); }
+  .ref-title { color:#FDBA74; }
+  .back-btn { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:16px;transition:all .15s;flex-shrink:0; }
+  .back-btn:hover { color:var(--white);border-color:#FDBA74; }
+  .topic-tag { background:rgba(253,186,116,0.15);border-color:rgba(253,186,116,0.3);color:#FDBA74; }
+  .chapter-card:hover { border-color:#FDBA74;box-shadow:0 8px 24px -8px rgba(0,0,0,.35); }
+  .card-front { border-color:rgba(253,186,116,0.3); }
+  .quiz-progress-fill { background:linear-gradient(90deg,#FDBA74,#FDBA7488); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <a href="home.html" class="back-btn" title="กลับหน้าหลัก">←</a>
+    <div class="logo-icon" id="subjectIcon">📡</div>
+    <div>
+      <div class="logo-text" id="subjectName">วิชา</div>
+      <div class="logo-sub">สสท.ทร. พ.ศ.2568</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('overview',this)">📚 ภาพรวมบท</button>
+    <button class="nav-tab" onclick="showScreen('flashcard',this)">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showScreen('quiz',this)">📝 ข้อสอบฝึกหัด</button>
+    <button class="nav-tab" onclick="showScreen('reference',this)">📋 ตารางอ้างอิง</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<section id="screen-overview" class="screen active">
+  <p class="section-title" id="overviewLabel">เนื้อหา — คลิกเพื่อดูรายละเอียด</p>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+</section>
+
+<section id="screen-flashcard" class="screen">
+  <p class="section-title">ท่องจำแนวคิดสำคัญ</p>
+  <div class="flashcard-controls">
+    <select class="fc-filter" id="fcChapterFilter" onchange="filterFlashcards()">
+      <option value="all">ทุกบท</option>
+    </select>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-primary" onclick="resetCards()">↺ เริ่มใหม่</button>
+    <span class="card-counter" id="fcCounter">1 / 1</span>
+  </div>
+  <div class="card-stage" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-chapter-label" id="cardChapterLabel"></div>
+        <div class="card-question" id="cardQuestion"></div>
+        <div class="card-hint">คลิกเพื่อดูคำตอบ</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-chapter-label" id="cardChapterLabel2"></div>
+        <div class="card-answer" id="cardAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← ก่อนหน้า</button>
+    <div class="card-progress"><div class="card-progress-fill" id="cardProgressFill"></div></div>
+    <button class="btn btn-primary" onclick="nextCard()">ถัดไป →</button>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <p class="section-title">ข้อสอบฝึกหัด</p>
+  <div id="quizStartScreen">
+    <div style="max-width:560px;margin:0 auto;text-align:center;padding:3rem 1rem">
+      <div style="font-size:56px;margin-bottom:1rem">📝</div>
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:.5rem">เริ่มทำข้อสอบ</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7">เลือกบทและจำนวนข้อที่ต้องการ</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="fc-filter" id="quizChapterFilter">
+          <option value="all">ทุกบท (สุ่มผสม)</option>
+        </select>
+        <select class="fc-filter" id="quizCount">
+          <option value="10">10 ข้อ</option>
+          <option value="20" selected>20 ข้อ</option>
+          <option value="30">30 ข้อ</option>
+          <option value="999">ทั้งหมด</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+    </div>
+  </div>
+  <div id="quizActiveScreen" style="display:none">
+    <div class="quiz-header">
+      <span class="quiz-q-label" id="quizQLabel">1 / 20</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <span class="quiz-score-badge" id="quizScoreBadge">0 คะแนน</span>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-chapter-tag" id="quizChapterTag"></div>
+      <div class="quiz-q-text" id="quizQText"></div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none">ข้อถัดไป →</button>
+    </div>
+  </div>
+  <div id="quizResultScreen" style="display:none">
+    <div class="quiz-result">
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-label">คะแนนรวม</div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-num green-text" id="resCorrect">0</div><div class="stat-lbl">ถูก</div></div>
+        <div class="stat-item"><div class="stat-num red-text" id="resWrong">0</div><div class="stat-lbl">ผิด</div></div>
+        <div class="stat-item"><div class="stat-num gold-text" id="resTotal">0</div><div class="stat-lbl">ทั้งหมด</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startQuiz()">ทำอีกครั้ง</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('quizStartScreen').style.display='block';document.getElementById('quizResultScreen').style.display='none'">เปลี่ยนชุดข้อสอบ</button>
+        <a href="home.html" class="btn btn-ghost">← กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-reference" class="screen">
+  <p class="section-title">ตารางอ้างอิงด่วน</p>
+  <div class="ref-grid" id="refGrid"></div>
+</section>
+
+</main>
+
+<script>
+
+// ===== DATA =====
+const chapters = [
+  // Part 1 — Electronics
+  { num:1, title:"หน่วยและสัญลักษณ์ทางไฟฟ้า",
+    summary:"หน่วย SI ของปริมาณทางไฟฟ้า — แรงดัน (V), กระแส (A), ความต้านทาน (Ω), กำลัง (W), ความถี่ (Hz)",
+    topics:["V/A/Ω/W","SI Unit","Prefix"] },
+  { num:2, title:"กฎของโอห์ม (Ohm's Law) ⭐",
+    summary:"V = IR — แรงดัน = กระแส × ความต้านทาน + กำลังไฟฟ้า P = VI = I²R = V²/R",
+    topics:["V=IR","P=VI","กำลังไฟฟ้า"] },
+  { num:3, title:"วงจรไฟฟ้าพื้นฐาน",
+    summary:"วงจรอนุกรม (Series) / วงจรขนาน (Parallel) / วงจรผสม — กฎของ Kirchhoff (KVL/KCL)",
+    topics:["Series","Parallel","Kirchhoff"] },
+  { num:4, title:"ตัวต้านทาน (Resistor)",
+    summary:"แบบ Fixed/Variable — รหัสสี 4 แถบ + 5 แถบ — กำลัง watt rating — Pull-up/Pull-down",
+    topics:["Color Code","Fixed/Variable","Wattage"] },
+  { num:5, title:"ตัวเก็บประจุ (Capacitor) & ตัวเหนี่ยวนำ (Inductor)",
+    summary:"Capacitor: เก็บประจุไฟฟ้า (Farad) | Inductor: เก็บพลังงานสนามแม่เหล็ก (Henry) | XC/XL ใน AC",
+    topics:["Farad","Henry","Reactance"] },
+  { num:6, title:"อุปกรณ์สารกึ่งตัวนำ — Diode/Transistor/IC",
+    summary:"Diode: PN junction — Transistor: NPN/PNP, MOSFET — IC (Integrated Circuit) ฟังก์ชันรวม",
+    topics:["Diode","BJT","MOSFET","IC"] },
+  { num:7, title:"ไฟฟ้ากระแสสลับ (AC) vs กระแสตรง (DC)",
+    summary:"DC: ทิศทางเดียว (แบตเตอรี่) | AC: สลับทิศ (50 Hz ในไทย) — Sine wave, RMS, Peak, Frequency",
+    topics:["AC/DC","RMS","50 Hz"] },
+  { num:8, title:"เครื่องมือวัดทางไฟฟ้า",
+    summary:"Voltmeter (ขนาน), Ammeter (อนุกรม), Ohmmeter, Multimeter, Oscilloscope",
+    topics:["Multimeter","Oscilloscope","วัดแบบขนาน/อนุกรม"] },
+
+  // Part 2 — Computer
+  { num:9, title:"ส่วนประกอบคอมพิวเตอร์ — Hardware",
+    summary:"CPU (สมอง), RAM (หน่วยความจำชั่วคราว), HDD/SSD (เก็บถาวร), Mainboard, GPU, PSU",
+    topics:["CPU","RAM","HDD/SSD","Mainboard"] },
+  { num:10, title:"Input / Output Devices",
+    summary:"Input: Keyboard, Mouse, Scanner, Mic | Output: Monitor, Printer, Speaker | I/O: Touchscreen, USB",
+    topics:["Input","Output","Peripheral"] },
+  { num:11, title:"Operating System (OS)",
+    summary:"Windows / macOS / Linux / iOS / Android — หน้าที่: จัดการ hardware, รัน applications, file system",
+    topics:["Windows","File System","Multitasking"] },
+  { num:12, title:"ซอฟต์แวร์สำนักงาน — MS Office",
+    summary:"Word (เอกสาร), Excel (ตาราง/สูตร), PowerPoint (นำเสนอ), Outlook (อีเมล)",
+    topics:["Word","Excel","PowerPoint"] },
+  { num:13, title:"Internet & Web",
+    summary:"Browser (Chrome/Firefox/Edge) — URL, HTTP/HTTPS, Email, Social Media, Cloud Storage",
+    topics:["Browser","URL","HTTPS","Email"] },
+  { num:14, title:"การดูแลรักษาคอมพิวเตอร์",
+    summary:"Antivirus, Windows Update, Backup, Disk Cleanup, Defragment, Format, Driver Update",
+    topics:["Antivirus","Backup","Update"] }
+];
+
+const flashcards = [
+  // ----- Ch 1 หน่วยไฟฟ้า -----
+  { ch:1, q:"หน่วยของแรงดันไฟฟ้า (Voltage) คือ?", a:"<span class='highlight'>Volt (V)</span>\nสัญลักษณ์: V หรือ E (EMF)\nตั้งชื่อตาม Alessandro Volta\nแรงดัน 220 V = ไฟบ้านไทย" },
+  { ch:1, q:"หน่วยของกระแสไฟฟ้า (Current) คือ?", a:"<span class='highlight'>Ampere (A)</span>\nสัญลักษณ์: I (Intensity)\nตั้งชื่อตาม André-Marie Ampère\n1A = 1 Coulomb/วินาที" },
+  { ch:1, q:"หน่วยของความต้านทาน (Resistance) คือ?", a:"<span class='highlight'>Ohm (Ω)</span>\nสัญลักษณ์: R\nตั้งชื่อตาม Georg Ohm\n1Ω = ต้านทานที่กระแส 1A เมื่อแรงดัน 1V" },
+  { ch:1, q:"หน่วยของกำลังไฟฟ้า (Power) คือ?", a:"<span class='highlight'>Watt (W)</span>\nสัญลักษณ์: P\nตั้งชื่อตาม James Watt\n1W = 1 V × 1 A" },
+  { ch:1, q:"คำนำหน้า SI ที่ใช้บ่อย", a:"<span class='highlight'>k (kilo) = 1,000</span> (10³)\n<span class='highlight'>M (mega) = 1,000,000</span> (10⁶)\n<span class='highlight'>m (milli) = 0.001</span> (10⁻³)\n<span class='highlight'>μ (micro) = 0.000,001</span> (10⁻⁶)" },
+
+  // ----- Ch 2 กฎของโอห์ม -----
+  { ch:2, q:"กฎของโอห์มเขียนสมการอย่างไร?", a:"<span class='highlight'>V = I × R</span>\nV = แรงดัน (V), I = กระแส (A), R = ความต้านทาน (Ω)\nหรือ: I = V/R | R = V/I" },
+  { ch:2, q:"กำลังไฟฟ้า — สูตรคำนวณ", a:"<span class='highlight'>P = V × I</span>\n<span class='highlight'>P = I² × R</span>\n<span class='highlight'>P = V² / R</span>\nP = กำลังไฟฟ้า (Watt)" },
+  { ch:2, q:"ตัวอย่าง: V=12V, R=4Ω → I=?", a:"<span class='highlight'>I = V/R = 12/4 = 3 A</span>\nกระแสที่ไหลผ่านวงจร = 3 แอมแปร์\nและกำลังไฟฟ้า P = V×I = 12×3 = 36 W" },
+  { ch:2, q:"ตัวอย่าง: I=2A, R=10Ω → V=? P=?", a:"<span class='highlight'>V = IR = 2×10 = 20 V</span>\n<span class='highlight'>P = I²R = 4×10 = 40 W</span>\nหรือ P = VI = 20×2 = 40 W" },
+
+  // ----- Ch 3 วงจรไฟฟ้า -----
+  { ch:3, q:"วงจรอนุกรม (Series) — สูตรรวมความต้านทาน", a:"<span class='highlight'>R_total = R1 + R2 + R3 + ...</span>\nกระแส I เท่ากันทุกตัว\nแรงดันรวมกัน V_total = V1 + V2 + V3" },
+  { ch:3, q:"วงจรขนาน (Parallel) — สูตรรวมความต้านทาน", a:"<span class='highlight'>1/R_total = 1/R1 + 1/R2 + 1/R3 + ...</span>\nแรงดัน V เท่ากันทุกตัว\nกระแสรวมกัน I_total = I1 + I2 + I3\n💡 ขนาน 2 ตัวเท่ากัน R = R/2" },
+  { ch:3, q:"กฎของ Kirchhoff (KVL & KCL)", a:"<span class='highlight'>KVL (Voltage Law)</span> — ผลรวมแรงดันรอบวงจรปิด = 0\n<span class='highlight'>KCL (Current Law)</span> — กระแสเข้าจุด = กระแสออกจากจุด" },
+  { ch:3, q:"วงจรอนุกรม R1=10Ω + R2=20Ω ต่อ V=30V", a:"<span class='highlight'>R_total = 30Ω</span>\n<span class='highlight'>I = V/R = 30/30 = 1 A</span>\nV1 = IR1 = 10V, V2 = IR2 = 20V" },
+
+  // ----- Ch 4 ตัวต้านทาน -----
+  { ch:4, q:"รหัสสีตัวต้านทาน 4 แถบ", a:"แถบ 1-2 = <span class='highlight'>ตัวเลขสองหลัก</span>\nแถบ 3 = <span class='highlight'>ตัวคูณ (10^n)</span>\nแถบ 4 = <span class='highlight'>ความคลาดเคลื่อน (Tolerance)</span>\nสีทอง=±5%, สีเงิน=±10%" },
+  { ch:4, q:"รหัสสีตัวเลข 0-9", a:"<span class='highlight'>ดำ=0, น้ำตาล=1, แดง=2, ส้ม=3, เหลือง=4</span>\n<span class='highlight'>เขียว=5, น้ำเงิน=6, ม่วง=7, เทา=8, ขาว=9</span>\n💡 จำ: ดำ-น้ำ-แดง-ส้ม-เหลือง-เขียว-น้ำ-ม่วง-เทา-ขาว" },
+  { ch:4, q:"ตัวอย่าง: น้ำตาล-ดำ-แดง-ทอง = ?", a:"แถบ 1: น้ำตาล = 1\nแถบ 2: ดำ = 0\nแถบ 3: แดง = ×100\nแถบ 4: ทอง = ±5%\n<span class='highlight'>= 10 × 100 = 1,000 Ω = 1 kΩ ±5%</span>" },
+  { ch:4, q:"ตัวต้านทานปรับค่าได้ เรียกว่า?", a:"<span class='highlight'>Variable Resistor</span> (Potentiometer / Rheostat)\n<span class='highlight'>VR (Volume control)</span> — ปรับเสียง\n<span class='highlight'>LDR</span> — Light Dependent Resistor (ไวต่อแสง)\n<span class='highlight'>Thermistor</span> — ไวต่ออุณหภูมิ" },
+
+  // ----- Ch 5 Capacitor & Inductor -----
+  { ch:5, q:"ตัวเก็บประจุ (Capacitor) มีหน่วยอะไร?", a:"<span class='highlight'>Farad (F)</span>\nสัญลักษณ์: C\nนิยมใช้: μF (ไมโครฟารัด), nF, pF\nC = Q/V (ประจุ/แรงดัน)" },
+  { ch:5, q:"ตัวเหนี่ยวนำ (Inductor) มีหน่วยอะไร?", a:"<span class='highlight'>Henry (H)</span>\nสัญลักษณ์: L\nนิยมใช้: mH, μH\nต้านการเปลี่ยนแปลงของกระแส" },
+  { ch:5, q:"Capacitor vs Battery", a:"<span class='highlight'>Battery</span>: เก็บพลังงานทางเคมี — ใช้นาน คายช้า\n<span class='highlight'>Capacitor</span>: เก็บพลังงานทางไฟฟ้า — คายเร็วมาก ใช้กรองสัญญาณ filter" },
+
+  // ----- Ch 6 Diode/Transistor -----
+  { ch:6, q:"Diode คืออะไร? ขั้วของมัน", a:"<span class='highlight'>อุปกรณ์ PN junction</span>\nให้กระแสผ่านได้ทางเดียว (Forward bias)\n2 ขั้ว: <span class='highlight'>Anode (+)</span> และ <span class='highlight'>Cathode (-)</span>\nกระแสไหลจาก A→K (ไม่ใช่ K→A)" },
+  { ch:6, q:"Transistor BJT มีกี่ขา?", a:"<span class='highlight'>3 ขา</span>:\n• <span class='highlight'>Base (B)</span> ฐาน\n• <span class='highlight'>Collector (C)</span> สะสม\n• <span class='highlight'>Emitter (E)</span> ปล่อย\nแบบ <span class='highlight'>NPN</span> และ <span class='highlight'>PNP</span>" },
+  { ch:6, q:"LED ย่อมาจากอะไร?", a:"<span class='highlight'>Light-Emitting Diode</span>\nไดโอดเปล่งแสง — เมื่อ Forward bias มีกระแสไหล จะปล่อยแสง\nต้องต่อ Resistor จำกัดกระแส" },
+  { ch:6, q:"IC ย่อมาจากอะไร?", a:"<span class='highlight'>Integrated Circuit</span>\nวงจรรวม — รวมทรานซิสเตอร์/ตัวต้านทาน/ตัวเก็บประจุ จำนวนมากในชิปเดียว\nเช่น 555 timer, op-amp, microcontroller" },
+
+  // ----- Ch 7 AC vs DC -----
+  { ch:7, q:"AC vs DC — แตกต่างกันอย่างไร?", a:"<span class='highlight'>DC</span> (Direct Current) — ทิศทางเดียว เช่น แบตเตอรี่ ถ่านไฟฉาย\n<span class='highlight'>AC</span> (Alternating Current) — สลับทิศตามเวลา (Sine wave) เช่น ไฟบ้าน" },
+  { ch:7, q:"ความถี่ไฟบ้านในไทยเท่าไร?", a:"<span class='highlight'>50 Hz</span> (50 รอบ/วินาที)\nแรงดันไฟบ้าน 220V (RMS)\nสหรัฐอเมริกาใช้ 60 Hz / 110V" },
+  { ch:7, q:"ค่า RMS ของ AC คืออะไร?", a:"<span class='highlight'>Root Mean Square</span>\nค่ารากที่สองของค่ายกกำลังสองเฉลี่ย\nเทียบได้กับค่า DC ที่ให้พลังงานเท่ากัน\nVrms = Vpeak / √2 ≈ 0.707 × Vpeak" },
+  { ch:7, q:"ไฟ 220V ที่บ้าน — ค่า Peak เท่าไร?", a:"<span class='highlight'>Vpeak = √2 × 220 ≈ 311 V</span>\n(220V คือ RMS)\nคนสัมผัสจะเจอ peak 311V ทำอันตรายได้" },
+
+  // ----- Ch 8 เครื่องมือวัด -----
+  { ch:8, q:"Voltmeter ต่ออย่างไร?", a:"<span class='highlight'>ต่อขนาน (Parallel)</span>\nกับอุปกรณ์ที่ต้องการวัดแรงดัน\nVoltmeter มีความต้านทานสูงมาก ไม่ดึงกระแส" },
+  { ch:8, q:"Ammeter ต่ออย่างไร?", a:"<span class='highlight'>ต่ออนุกรม (Series)</span>\nกับวงจรที่ต้องการวัดกระแส\nAmmeter มีความต้านทานต่ำมาก ไม่กั้นกระแส" },
+  { ch:8, q:"Multimeter วัดอะไรได้บ้าง?", a:"เครื่องมือวัดอเนกประสงค์:\n• <span class='highlight'>V (Voltage)</span> — DC/AC\n• <span class='highlight'>A (Current)</span> — DC/AC\n• <span class='highlight'>Ω (Resistance)</span>\n• Continuity, Diode, Capacitance" },
+
+  // ----- Ch 9 Hardware -----
+  { ch:9, q:"CPU ทำหน้าที่อะไร?", a:"<span class='highlight'>Central Processing Unit</span>\n— สมองของคอมพิวเตอร์\nประมวลผลคำสั่ง คำนวณ ตัดสินใจ\nหน่วยวัด: <span class='highlight'>GHz</span> (ความเร็ว), Cores (จำนวนแกน)" },
+  { ch:9, q:"RAM ต่างจาก HDD/SSD อย่างไร?", a:"<span class='highlight'>RAM</span> = หน่วยความจำชั่วคราว — เร็วมาก แต่ดับไฟแล้วข้อมูลหาย (Volatile)\n<span class='highlight'>HDD/SSD</span> = หน่วยเก็บข้อมูลถาวร — ช้ากว่า แต่ข้อมูลคงอยู่ (Non-volatile)" },
+  { ch:9, q:"HDD vs SSD ต่างกันอย่างไร?", a:"<span class='highlight'>HDD</span> = Hard Disk Drive — ใช้จานหมุน + หัวอ่าน — ช้า ราคาถูก ความจุสูง\n<span class='highlight'>SSD</span> = Solid State Drive — ใช้ Flash memory — เร็วมาก ทนทาน ไม่มีส่วนเคลื่อนไหว" },
+  { ch:9, q:"GPU ทำหน้าที่อะไร?", a:"<span class='highlight'>Graphics Processing Unit</span>\n— ประมวลผลกราฟิก/ภาพ\nสำคัญสำหรับ: เกม, วิดีโอ, AI, ตัดต่อ\nแยกจาก CPU เพื่อประสิทธิภาพ" },
+  { ch:9, q:"Mainboard / Motherboard คืออะไร?", a:"<span class='highlight'>แผงวงจรหลัก</span>\nเชื่อมต่อทุกชิ้นส่วน: CPU, RAM, GPU, HDD/SSD, PSU\nมี <span class='highlight'>Chipset</span>, BIOS/UEFI, port USB/HDMI/Audio" },
+  { ch:9, q:"PSU ทำหน้าที่อะไร?", a:"<span class='highlight'>Power Supply Unit</span>\n— แปลงไฟ AC จากผนัง (220V) เป็น DC สำหรับคอม\nจ่ายไฟ 12V, 5V, 3.3V\nมีหน่วยวัด Watt (เช่น 500W, 750W)" },
+
+  // ----- Ch 10 I/O -----
+  { ch:10, q:"Input devices มีอะไรบ้าง?", a:"<span class='highlight'>Keyboard</span> คีย์บอร์ด\n<span class='highlight'>Mouse</span> เมาส์\n<span class='highlight'>Scanner</span> สแกนเนอร์\n<span class='highlight'>Microphone</span> ไมค์\n<span class='highlight'>Webcam</span> กล้อง" },
+  { ch:10, q:"Output devices มีอะไรบ้าง?", a:"<span class='highlight'>Monitor</span> จอภาพ\n<span class='highlight'>Printer</span> เครื่องพิมพ์\n<span class='highlight'>Speaker</span> ลำโพง\n<span class='highlight'>Projector</span> โปรเจคเตอร์" },
+  { ch:10, q:"Touchscreen เป็นอุปกรณ์ประเภทใด?", a:"<span class='highlight'>I/O (Input + Output)</span>\nรับ input ได้ (สัมผัส) และแสดง output (ภาพ) ในตัวเดียว\nเช่น iPad, Smartphone, Tablet" },
+
+  // ----- Ch 11 OS -----
+  { ch:11, q:"Operating System คืออะไร?", a:"<span class='highlight'>ระบบปฏิบัติการ</span>\n— ตัวกลางระหว่าง Hardware กับ Application\n• จัดการ hardware\n• รัน applications\n• จัดการไฟล์\n• ความปลอดภัย" },
+  { ch:11, q:"OS ที่นิยมใช้", a:"คอมพิวเตอร์ (Desktop):\n• <span class='highlight'>Windows</span> (Microsoft)\n• <span class='highlight'>macOS</span> (Apple)\n• <span class='highlight'>Linux</span> (Open source)\nสมาร์ทโฟน:\n• <span class='highlight'>iOS</span> (Apple)\n• <span class='highlight'>Android</span> (Google)" },
+  { ch:11, q:"File System ที่ใช้บ่อย", a:"<span class='highlight'>NTFS</span> — Windows สมัยใหม่\n<span class='highlight'>FAT32</span> — USB drive (compatible ทุก OS)\n<span class='highlight'>exFAT</span> — รองรับไฟล์ใหญ่กว่า 4GB\n<span class='highlight'>EXT4</span> — Linux\n<span class='highlight'>APFS / HFS+</span> — macOS" },
+
+  // ----- Ch 12 MS Office -----
+  { ch:12, q:"MS Office ประกอบด้วยโปรแกรมหลักอะไรบ้าง?", a:"<span class='highlight'>Word</span> — เอกสาร (.docx)\n<span class='highlight'>Excel</span> — ตาราง/สูตร (.xlsx)\n<span class='highlight'>PowerPoint</span> — นำเสนอ (.pptx)\n<span class='highlight'>Outlook</span> — อีเมล\n<span class='highlight'>Access</span> — ฐานข้อมูล" },
+  { ch:12, q:"Excel — สูตรพื้นฐาน", a:"<span class='highlight'>=SUM(A1:A10)</span> รวมค่า\n<span class='highlight'>=AVERAGE(A1:A10)</span> ค่าเฉลี่ย\n<span class='highlight'>=COUNT()</span> นับจำนวน\n<span class='highlight'>=IF(A1>10,\"YES\",\"NO\")</span> เงื่อนไข\n<span class='highlight'>=VLOOKUP()</span> ค้นหา" },
+  { ch:12, q:"คีย์ลัดสำคัญใน Office", a:"<span class='highlight'>Ctrl+C</span> Copy\n<span class='highlight'>Ctrl+V</span> Paste\n<span class='highlight'>Ctrl+X</span> Cut\n<span class='highlight'>Ctrl+Z</span> Undo\n<span class='highlight'>Ctrl+S</span> Save\n<span class='highlight'>Ctrl+P</span> Print\n<span class='highlight'>Ctrl+F</span> Find" },
+
+  // ----- Ch 13 Internet -----
+  { ch:13, q:"URL ประกอบด้วยอะไร?", a:"<span class='highlight'>Protocol://Domain/Path</span>\nตัวอย่าง: <span class='highlight'>https://www.google.com/search</span>\n• https = Protocol\n• www.google.com = Domain\n• /search = Path" },
+  { ch:13, q:"HTTP vs HTTPS", a:"<span class='highlight'>HTTP</span> — ส่งข้อมูลเป็น Plain text (ไม่ปลอดภัย)\n<span class='highlight'>HTTPS</span> — เข้ารหัส SSL/TLS (ปลอดภัย)\n💡 รูปกุญแจ 🔒 ที่ browser = HTTPS" },
+  { ch:13, q:"Browser ที่นิยมใช้", a:"<span class='highlight'>Chrome</span> (Google)\n<span class='highlight'>Edge</span> (Microsoft)\n<span class='highlight'>Firefox</span> (Mozilla)\n<span class='highlight'>Safari</span> (Apple)\n💡 ใช้ดูเว็บไซต์ผ่าน WWW" },
+  { ch:13, q:"Email — ส่วนประกอบของที่อยู่", a:"<span class='highlight'>username@domain.com</span>\nตัวอย่าง: maziook.papa@gmail.com\n• username = ชื่อผู้ใช้\n• @ = at sign\n• gmail.com = ผู้ให้บริการ" },
+
+  // ----- Ch 14 ดูแลรักษา -----
+  { ch:14, q:"การดูแลรักษาคอมพิวเตอร์ที่สำคัญ", a:"1. <span class='highlight'>Update OS + Antivirus</span> สม่ำเสมอ\n2. <span class='highlight'>Backup ข้อมูล</span> สำคัญ (External + Cloud)\n3. <span class='highlight'>Disk Cleanup</span> ลบไฟล์ขยะ\n4. ทำความสะอาด <span class='highlight'>physical</span> ฝุ่นใน case + พัดลม" },
+  { ch:14, q:"Antivirus มีบทบาทอย่างไร?", a:"<span class='highlight'>โปรแกรมป้องกันไวรัส</span>\n• Scan ตรวจจับมัลแวร์\n• Quarantine กักเก็บไฟล์ติดเชื้อ\n• Real-time protection\nตัวอย่าง: Windows Defender, Kaspersky, Norton, ESET" },
+  { ch:14, q:"3-2-1 Backup Rule", a:"<span class='highlight'>กฎสำรองข้อมูลที่ดี</span>:\n• <span class='highlight'>3</span> สำเนา (รวม original)\n• <span class='highlight'>2</span> ประเภทสื่อต่างกัน (HDD + Cloud)\n• <span class='highlight'>1</span> สำเนาเก็บนอกสถานที่ (Off-site)" }
+];
+
+const quizData = [
+  // ===== Ch 1 หน่วย =====
+  { ch:1, q:"หน่วยของแรงดันไฟฟ้า (Voltage) คือ?", opts:["Ampere","Volt","Ohm","Watt"], ans:1, exp:"Volt (V) เป็นหน่วยของแรงดัน — ตั้งชื่อตาม Alessandro Volta" },
+  { ch:1, q:"หน่วยของกระแสไฟฟ้าคือ?", opts:["Volt","Ampere","Ohm","Watt"], ans:1, exp:"Ampere (A) เป็นหน่วยของกระแส — ตั้งชื่อตาม André-Marie Ampère" },
+  { ch:1, q:"หน่วยของความต้านทานคือ?", opts:["Volt","Ampere","Ohm (Ω)","Henry"], ans:2, exp:"Ohm (Ω) เป็นหน่วยของความต้านทาน — ตั้งชื่อตาม Georg Ohm" },
+  { ch:1, q:"หน่วยของกำลังไฟฟ้าคือ?", opts:["Watt","Joule","Newton","Pascal"], ans:0, exp:"Watt (W) เป็นหน่วยของกำลังไฟฟ้า — 1W = 1V × 1A" },
+  { ch:1, q:"คำนำหน้า k (kilo) เท่ากับเท่าไร?", opts:["100","1,000","1,000,000","0.001"], ans:1, exp:"k (kilo) = 1,000 = 10³ | M (mega) = 1,000,000 | m (milli) = 0.001" },
+
+  // ===== Ch 2 Ohm's Law =====
+  { ch:2, q:"กฎของโอห์มเขียนสมการอย่างไร?", opts:["V = I + R","V = I × R","V = I / R","V = I - R"], ans:1, exp:"V = I × R (Ohm's Law) | I = V/R | R = V/I" },
+  { ch:2, q:"V=12V, R=4Ω → I=?", opts:["1 A","2 A","3 A","4 A"], ans:2, exp:"I = V/R = 12/4 = 3 A" },
+  { ch:2, q:"กำลังไฟฟ้า — สูตรใดถูก?", opts:["P = V/I","P = V × I","P = V - I","P = V + I"], ans:1, exp:"P = V × I (หรือ P = I²R = V²/R)" },
+  { ch:2, q:"หลอดไฟ V=220V, P=100W → I=?", opts:["0.45 A","2.2 A","4.5 A","22 A"], ans:0, exp:"I = P/V = 100/220 ≈ 0.45 A" },
+
+  // ===== Ch 3 วงจร =====
+  { ch:3, q:"วงจรอนุกรม R1=10Ω + R2=20Ω → R_total = ?", opts:["10Ω","20Ω","30Ω","6.7Ω"], ans:2, exp:"วงจรอนุกรม: R_total = R1 + R2 = 10 + 20 = 30Ω" },
+  { ch:3, q:"วงจรขนาน R1=10Ω + R2=10Ω → R_total = ?", opts:["20Ω","10Ω","5Ω","0Ω"], ans:2, exp:"ขนาน 2 ตัวเท่ากัน: R = R/2 = 10/2 = 5Ω | สูตร 1/R = 1/R1 + 1/R2" },
+  { ch:3, q:"วงจรอนุกรม — กระแส I เป็นอย่างไร?", opts:["เท่ากันทุกตัว","ต่างกันทุกตัว","I_total = I1 + I2","ครึ่งหนึ่ง"], ans:0, exp:"วงจรอนุกรม: กระแส I เท่ากันทุกตัว | แรงดัน V_total = V1 + V2 + V3" },
+  { ch:3, q:"วงจรขนาน — แรงดัน V เป็นอย่างไร?", opts:["เท่ากันทุกตัว","ต่างกัน","V_total = V1 + V2","ครึ่งหนึ่ง"], ans:0, exp:"วงจรขนาน: แรงดัน V เท่ากันทุกตัว | กระแส I_total = I1 + I2 + I3" },
+  { ch:3, q:"KCL (Kirchhoff Current Law) กล่าวว่าอะไร?", opts:["V รอบวงจร = 0","กระแสเข้า = กระแสออกที่จุด","R = V/I","P = VI"], ans:1, exp:"KCL: กระแสเข้าจุด = กระแสออกจากจุด | KVL: ผลรวม V รอบวงจรปิด = 0" },
+
+  // ===== Ch 4 Resistor =====
+  { ch:4, q:"รหัสสีตัวต้านทาน 4 แถบ — แถบสุดท้ายแสดงอะไร?", opts:["ตัวเลข","ตัวคูณ","Tolerance","Wattage"], ans:2, exp:"4 แถบ: 1-2 = ตัวเลข, 3 = ตัวคูณ, 4 = Tolerance (ความคลาดเคลื่อน) | สีทอง=±5%, เงิน=±10%" },
+  { ch:4, q:"สีน้ำตาล = ตัวเลขใด?", opts:["0","1","2","3"], ans:1, exp:"ดำ=0, น้ำตาล=1, แดง=2, ส้ม=3, เหลือง=4, เขียว=5, น้ำเงิน=6, ม่วง=7, เทา=8, ขาว=9" },
+  { ch:4, q:"น้ำตาล-ดำ-แดง-ทอง = ค่าเท่าไร?", opts:["100Ω","1kΩ","10kΩ","100kΩ"], ans:1, exp:"1-0-(×100)-±5% = 10×100 = 1,000Ω = 1kΩ ±5%" },
+  { ch:4, q:"LDR ย่อมาจากอะไร?", opts:["Linear Direct Resistor","Light Dependent Resistor","Low Drop Regulator","Light Diode Resistor"], ans:1, exp:"LDR = Light Dependent Resistor — ความต้านทานเปลี่ยนตามแสง (ใช้ในไฟส่องสว่างอัตโนมัติ)" },
+
+  // ===== Ch 5 Cap/Ind =====
+  { ch:5, q:"หน่วยของตัวเก็บประจุคือ?", opts:["Henry","Farad","Tesla","Weber"], ans:1, exp:"Farad (F) เป็นหน่วยของ Capacitance | นิยมใช้ μF, nF, pF" },
+  { ch:5, q:"หน่วยของตัวเหนี่ยวนำคือ?", opts:["Farad","Henry","Ohm","Watt"], ans:1, exp:"Henry (H) เป็นหน่วยของ Inductance | นิยมใช้ mH, μH" },
+  { ch:5, q:"Capacitor ทำหน้าที่อะไรเป็นหลัก?", opts:["ต้านกระแส","เก็บประจุไฟฟ้า","สร้างแรงดัน","ตัดวงจร"], ans:1, exp:"Capacitor เก็บประจุไฟฟ้า — ใช้กรองสัญญาณ smoothing เก็บพลังงานชั่วคราว" },
+
+  // ===== Ch 6 Diode/Transistor =====
+  { ch:6, q:"Diode มีกี่ขั้ว?", opts:["1","2","3","4"], ans:1, exp:"Diode มี 2 ขั้ว: Anode (+) และ Cathode (-) | ให้กระแสผ่านได้ทางเดียว" },
+  { ch:6, q:"Diode ให้กระแสผ่านในทิศทางใด?", opts:["A → K","K → A","ทั้ง 2 ทาง","ไม่มีทาง"], ans:0, exp:"กระแสไหลจาก Anode (A) → Cathode (K) เมื่อ Forward bias" },
+  { ch:6, q:"Transistor BJT มีกี่ขา?", opts:["2","3","4","5"], ans:1, exp:"BJT (Bipolar Junction Transistor) มี 3 ขา: Base (B), Collector (C), Emitter (E) | แบบ NPN และ PNP" },
+  { ch:6, q:"LED ย่อมาจากอะไร?", opts:["Low Energy Diode","Light-Emitting Diode","Linear Electronic Device","Light Equivalent Display"], ans:1, exp:"LED = Light-Emitting Diode | ปล่อยแสงเมื่อ Forward bias | ต้องต่อ Resistor จำกัดกระแส" },
+  { ch:6, q:"IC ย่อมาจากอะไร?", opts:["Internal Computer","Integrated Circuit","International Code","Input Controller"], ans:1, exp:"IC = Integrated Circuit | วงจรรวม — รวมทรานซิสเตอร์/R/C จำนวนมากในชิปเดียว" },
+
+  // ===== Ch 7 AC/DC =====
+  { ch:7, q:"DC แตกต่างจาก AC อย่างไร?", opts:["DC แรงดันสูงกว่า","DC ทิศทางเดียว, AC สลับทิศ","DC ใช้ในบ้าน","ไม่ต่างกัน"], ans:1, exp:"DC = Direct Current (ทิศทางเดียว เช่น แบตเตอรี่) | AC = Alternating Current (สลับทิศ เช่น ไฟบ้าน)" },
+  { ch:7, q:"ความถี่ไฟบ้านในไทยเท่าไร?", opts:["50 Hz","60 Hz","100 Hz","220 Hz"], ans:0, exp:"ไทยใช้ 50 Hz / 220V | สหรัฐฯ ใช้ 60 Hz / 110V" },
+  { ch:7, q:"แรงดันไฟบ้านไทยเท่าไร (RMS)?", opts:["110 V","220 V","240 V","380 V"], ans:1, exp:"ไฟบ้านไทย = 220V RMS (ค่า peak ≈ 311V)" },
+  { ch:7, q:"Vrms ของไฟ AC คำนวณอย่างไร?", opts:["Vpeak × √2","Vpeak / √2","Vpeak × 2","Vpeak"], ans:1, exp:"Vrms = Vpeak / √2 ≈ 0.707 × Vpeak | สำหรับไฟบ้าน 220V RMS = 220 × √2 ≈ 311V peak" },
+
+  // ===== Ch 8 เครื่องมือวัด =====
+  { ch:8, q:"Voltmeter ต่อแบบใดในวงจร?", opts:["อนุกรม","ขนาน","ไม่ต้องต่อ","ทั้งคู่"], ans:1, exp:"Voltmeter ต่อขนาน (Parallel) กับอุปกรณ์ที่จะวัดแรงดัน — มีความต้านทานสูง ไม่ดึงกระแส" },
+  { ch:8, q:"Ammeter ต่อแบบใดในวงจร?", opts:["อนุกรม","ขนาน","ไม่ต้องต่อ","ทั้งคู่"], ans:0, exp:"Ammeter ต่ออนุกรม (Series) กับวงจรที่จะวัดกระแส — มีความต้านทานต่ำ ไม่กั้นกระแส" },
+  { ch:8, q:"Multimeter วัดอะไรไม่ได้?", opts:["Voltage","Current","Resistance","น้ำหนัก"], ans:3, exp:"Multimeter วัด V/A/Ω/Continuity/Diode/Capacitance ได้ — วัดน้ำหนักไม่ได้" },
+
+  // ===== Ch 9 Hardware =====
+  { ch:9, q:"CPU ย่อมาจากอะไร?", opts:["Central Processing Unit","Computer Power Unit","Core Processor Utility","Common Process Unit"], ans:0, exp:"CPU = Central Processing Unit — สมองของคอมพิวเตอร์ ประมวลผลคำสั่ง" },
+  { ch:9, q:"RAM แตกต่างจาก HDD อย่างไรหลัก?", opts:["RAM ช้ากว่า","RAM เก็บข้อมูลถาวร","RAM ดับไฟแล้วข้อมูลหาย (Volatile)","ไม่ต่างกัน"], ans:2, exp:"RAM = หน่วยความจำชั่วคราว (Volatile - ดับไฟข้อมูลหาย) | HDD/SSD = ถาวร (Non-volatile)" },
+  { ch:9, q:"SSD เร็วกว่า HDD เพราะอะไร?", opts:["ใช้ Flash memory ไม่มีจานหมุน","ใช้ไฟมากกว่า","ราคาแพงกว่า","ความจุน้อย"], ans:0, exp:"SSD ใช้ Flash memory ไม่มีส่วนเคลื่อนไหว (จานหมุน+หัวอ่านแบบ HDD) — เข้าถึงข้อมูลเร็วมาก" },
+  { ch:9, q:"GPU ทำหน้าที่หลักอะไร?", opts:["ประมวลผลทั่วไป","ประมวลผลกราฟิก/ภาพ","เก็บข้อมูล","จ่ายไฟ"], ans:1, exp:"GPU = Graphics Processing Unit — ประมวลผลภาพ/กราฟิก สำคัญสำหรับเกม/วิดีโอ/AI" },
+  { ch:9, q:"Motherboard / Mainboard คืออะไร?", opts:["หน่วยประมวลผล","แผงวงจรหลักเชื่อมทุกชิ้นส่วน","แหล่งจ่ายไฟ","กล่องคอม"], ans:1, exp:"Mainboard = แผงวงจรหลัก เชื่อม CPU, RAM, GPU, HDD, USB, port ทุกอย่าง — มี Chipset, BIOS/UEFI" },
+
+  // ===== Ch 10 I/O =====
+  { ch:10, q:"อุปกรณ์ใดเป็น Input Device?", opts:["Monitor","Printer","Keyboard","Speaker"], ans:2, exp:"Input: Keyboard, Mouse, Scanner, Mic, Webcam | Output: Monitor, Printer, Speaker" },
+  { ch:10, q:"อุปกรณ์ใดเป็น Output Device?", opts:["Mouse","Microphone","Monitor","Scanner"], ans:2, exp:"Monitor = แสดงภาพ → Output | Mouse, Mic, Scanner = Input" },
+  { ch:10, q:"Touchscreen เป็นอุปกรณ์ประเภทใด?", opts:["Input เท่านั้น","Output เท่านั้น","I/O (ทั้ง Input + Output)","ไม่ใช่ทั้ง 2"], ans:2, exp:"Touchscreen = I/O — รับสัมผัส (input) + แสดงภาพ (output) ในเวลาเดียวกัน" },
+
+  // ===== Ch 11 OS =====
+  { ch:11, q:"Operating System (OS) ทำหน้าที่อะไร?", opts:["พิมพ์เอกสาร","ตัวกลาง Hardware กับ Application","ต่ออินเทอร์เน็ต","สร้างกราฟิก"], ans:1, exp:"OS = ตัวกลางระหว่าง Hardware กับ Application — จัดการ hw, รัน app, จัดการไฟล์, security" },
+  { ch:11, q:"OS ใดไม่ใช่ OS สำหรับมือถือ?", opts:["iOS","Android","Windows 11","macOS"], ans:2, exp:"iOS, Android = มือถือ | Windows 11, macOS = คอมพิวเตอร์ Desktop/Laptop" },
+  { ch:11, q:"File System ใดใช้กับ Windows สมัยใหม่?", opts:["FAT32","NTFS","EXT4","APFS"], ans:1, exp:"NTFS = Windows สมัยใหม่ | FAT32 = USB drive | EXT4 = Linux | APFS/HFS+ = macOS" },
+
+  // ===== Ch 12 MS Office =====
+  { ch:12, q:"โปรแกรมใดใช้สร้างเอกสาร?", opts:["Word","Excel","PowerPoint","Outlook"], ans:0, exp:"Word = เอกสาร (.docx) | Excel = ตาราง | PowerPoint = นำเสนอ | Outlook = อีเมล" },
+  { ch:12, q:"โปรแกรมใดใช้ทำตารางและคำนวณ?", opts:["Word","Excel","PowerPoint","Access"], ans:1, exp:"Excel = Spreadsheet ทำตาราง สูตรคำนวณ กราฟ" },
+  { ch:12, q:"สูตร Excel หาผลรวม คือ?", opts:["=ADD(A1:A10)","=PLUS(A1:A10)","=SUM(A1:A10)","=TOTAL(A1:A10)"], ans:2, exp:"=SUM(A1:A10) — หาผลรวม | =AVERAGE() = ค่าเฉลี่ย | =COUNT() = นับจำนวน" },
+  { ch:12, q:"คีย์ลัด Ctrl+S คืออะไร?", opts:["Search","Save","Select All","Spell Check"], ans:1, exp:"Ctrl+S = Save | Ctrl+C = Copy | Ctrl+V = Paste | Ctrl+Z = Undo | Ctrl+P = Print" },
+
+  // ===== Ch 13 Internet =====
+  { ch:13, q:"HTTPS ต่างจาก HTTP อย่างไร?", opts:["HTTPS เร็วกว่า","HTTPS เข้ารหัส (ปลอดภัย)","HTTPS ฟรี","ไม่ต่างกัน"], ans:1, exp:"HTTPS = HTTP + SSL/TLS เข้ารหัส (มีรูปกุญแจ 🔒) — ปลอดภัยกว่า HTTP ที่ส่งข้อมูล plain text" },
+  { ch:13, q:"URL https://www.google.com — \"google.com\" เรียกว่าอะไร?", opts:["Protocol","Domain","Path","File"], ans:1, exp:"Domain = ชื่อเว็บ | Protocol = https | Path = /search ฯลฯ" },
+  { ch:13, q:"Browser ใดไม่ใช่ web browser?", opts:["Chrome","Firefox","Word","Edge"], ans:2, exp:"Chrome, Firefox, Edge, Safari = browser | Word = โปรแกรมเอกสาร" },
+  { ch:13, q:"Email — เครื่องหมาย @ ในที่อยู่ความหมายว่าอะไร?", opts:["Address","At","Account","Auto"], ans:1, exp:"@ อ่านว่า \"at\" — แยก username กับ domain เช่น user@gmail.com" },
+
+  // ===== Ch 14 ดูแลรักษา =====
+  { ch:14, q:"3-2-1 Backup Rule — \"3\" หมายถึงอะไร?", opts:["3 ปี","3 สำเนา (รวม original)","3 GB","3 ครั้ง"], ans:1, exp:"3 = สำเนา 3 ชุด (รวม original) | 2 = ประเภทสื่อ 2 แบบ | 1 = สำเนา 1 ชุดเก็บนอกสถานที่" },
+  { ch:14, q:"Antivirus ที่มากับ Windows คือ?", opts:["Norton","Kaspersky","Windows Defender","McAfee"], ans:2, exp:"Windows Defender = Antivirus ที่มากับ Windows ฟรี | Norton, Kaspersky, ESET = อื่นๆ ที่ขาย" },
+  { ch:14, q:"Disk Cleanup ทำอะไร?", opts:["Format hard disk","ลบไฟล์ขยะที่ไม่จำเป็น","สแกนไวรัส","สำรองข้อมูล"], ans:1, exp:"Disk Cleanup = ลบไฟล์ขยะ temporary, recycle bin, cache เพื่อเพิ่มพื้นที่ดิสก์" }
+];
+
+const referenceData = [
+  { title:"⚡ หน่วยพื้นฐานทางไฟฟ้า", rows:[
+    ["V (Volt)","แรงดันไฟฟ้า"],
+    ["A (Ampere)","กระแสไฟฟ้า"],
+    ["Ω (Ohm)","ความต้านทาน"],
+    ["W (Watt)","กำลังไฟฟ้า"],
+    ["F (Farad)","ตัวเก็บประจุ"],
+    ["H (Henry)","ตัวเหนี่ยวนำ"],
+    ["Hz (Hertz)","ความถี่"]
+  ]},
+  { title:"📐 SI Prefixes", rows:[
+    ["T (Tera)","10¹² = 1,000,000,000,000"],
+    ["G (Giga)","10⁹ = 1,000,000,000"],
+    ["M (Mega) ⭐","10⁶ = 1,000,000"],
+    ["k (kilo) ⭐","10³ = 1,000"],
+    ["m (milli) ⭐","10⁻³ = 0.001"],
+    ["μ (micro) ⭐","10⁻⁶"],
+    ["n (nano)","10⁻⁹"],
+    ["p (pico)","10⁻¹²"]
+  ]},
+  { title:"🔌 กฎของโอห์ม + กำลัง", rows:[
+    ["V = I × R ⭐","V=แรงดัน, I=กระแส, R=ต้านทาน"],
+    ["I = V / R","หากระแส"],
+    ["R = V / I","หาความต้านทาน"],
+    ["P = V × I ⭐","กำลังไฟฟ้า"],
+    ["P = I² × R","กำลัง (ใช้ I²)"],
+    ["P = V² / R","กำลัง (ใช้ V²)"],
+    ["💡 ตัวอย่าง","12V/4Ω → I=3A, P=36W"]
+  ]},
+  { title:"🔗 วงจร Series vs Parallel", rows:[
+    ["── อนุกรม (Series) ──",""],
+    ["R_total","R1 + R2 + R3"],
+    ["I","เท่ากันทุกตัว ⭐"],
+    ["V_total","V1 + V2 + V3"],
+    ["── ขนาน (Parallel) ──",""],
+    ["1/R_total","1/R1 + 1/R2 + 1/R3"],
+    ["V","เท่ากันทุกตัว ⭐"],
+    ["I_total","I1 + I2 + I3"],
+    ["💡 2 ตัวเท่า ขนาน","R/2"]
+  ]},
+  { title:"🌈 รหัสสีตัวต้านทาน", rows:[
+    ["ดำ","0"],
+    ["น้ำตาล","1"],
+    ["แดง","2"],
+    ["ส้ม","3"],
+    ["เหลือง","4"],
+    ["เขียว","5"],
+    ["น้ำเงิน","6"],
+    ["ม่วง","7"],
+    ["เทา","8"],
+    ["ขาว","9"],
+    ["💡 Tolerance",""],
+    ["ทอง","±5%"],
+    ["เงิน","±10%"]
+  ]},
+  { title:"🔋 AC vs DC", rows:[
+    ["DC","ทิศทางเดียว (แบตเตอรี่)"],
+    ["AC ⭐","สลับทิศ (Sine wave)"],
+    ["ไทย","220V / 50 Hz"],
+    ["สหรัฐฯ","110V / 60 Hz"],
+    ["Vrms ⭐","Vpeak / √2 ≈ 0.707 × Vpeak"],
+    ["220V RMS","≈ 311V peak"]
+  ]},
+  { title:"🔧 อุปกรณ์อิเล็กทรอนิกส์", rows:[
+    ["Resistor (R)","ตัวต้านทาน — Ω"],
+    ["Capacitor (C)","ตัวเก็บประจุ — F"],
+    ["Inductor (L)","ตัวเหนี่ยวนำ — H"],
+    ["Diode","2 ขา (A,K) — ทางเดียว"],
+    ["LED","Light-Emitting Diode"],
+    ["BJT","3 ขา (B,C,E) — NPN/PNP"],
+    ["MOSFET","Transistor แบบ FET"],
+    ["IC ⭐","Integrated Circuit"]
+  ]},
+  { title:"🖥️ ส่วนประกอบคอมพิวเตอร์", rows:[
+    ["CPU ⭐","Central Processing Unit (สมอง)"],
+    ["RAM","หน่วยความจำชั่วคราว (Volatile)"],
+    ["HDD","Hard Disk (จานหมุน)"],
+    ["SSD ⭐","Solid State Drive (Flash, เร็ว)"],
+    ["GPU","Graphics Processing Unit"],
+    ["Mainboard","แผงวงจรหลัก"],
+    ["PSU","Power Supply (จ่ายไฟ DC)"],
+    ["Chipset","ควบคุม I/O บน Mainboard"]
+  ]},
+  { title:"🎛️ Input / Output Devices", rows:[
+    ["── Input ──",""],
+    ["Keyboard","คีย์บอร์ด"],
+    ["Mouse","เมาส์"],
+    ["Scanner","สแกนเนอร์"],
+    ["Microphone","ไมค์"],
+    ["Webcam","กล้อง"],
+    ["── Output ──",""],
+    ["Monitor","จอภาพ"],
+    ["Printer","เครื่องพิมพ์"],
+    ["Speaker","ลำโพง"],
+    ["── I/O ──",""],
+    ["Touchscreen","สัมผัส + แสดงภาพ"]
+  ]},
+  { title:"💻 Operating Systems", rows:[
+    ["Windows","Microsoft (Desktop)"],
+    ["macOS","Apple (Desktop)"],
+    ["Linux","Open source"],
+    ["iOS","Apple (Mobile)"],
+    ["Android","Google (Mobile)"],
+    ["── File Systems ──",""],
+    ["NTFS ⭐","Windows สมัยใหม่"],
+    ["FAT32","USB (compatible)"],
+    ["exFAT","ไฟล์ใหญ่ >4GB"],
+    ["EXT4","Linux"],
+    ["APFS","macOS"]
+  ]},
+  { title:"📊 Microsoft Office", rows:[
+    ["Word","เอกสาร (.docx)"],
+    ["Excel ⭐","ตาราง/สูตร (.xlsx)"],
+    ["PowerPoint","นำเสนอ (.pptx)"],
+    ["Outlook","อีเมล"],
+    ["Access","ฐานข้อมูล"],
+    ["── Excel Functions ──",""],
+    ["=SUM()","ผลรวม"],
+    ["=AVERAGE()","ค่าเฉลี่ย"],
+    ["=COUNT()","นับจำนวน"],
+    ["=IF()","เงื่อนไข"],
+    ["=VLOOKUP()","ค้นหา"]
+  ]},
+  { title:"⌨️ Keyboard Shortcuts (สำคัญ)", rows:[
+    ["Ctrl+C ⭐","Copy"],
+    ["Ctrl+V ⭐","Paste"],
+    ["Ctrl+X","Cut"],
+    ["Ctrl+Z ⭐","Undo"],
+    ["Ctrl+Y","Redo"],
+    ["Ctrl+S ⭐","Save"],
+    ["Ctrl+P","Print"],
+    ["Ctrl+F","Find"],
+    ["Ctrl+A","Select All"],
+    ["Alt+Tab","สลับโปรแกรม"],
+    ["Win+L","Lock screen"]
+  ]},
+  { title:"🌐 Internet Basics", rows:[
+    ["URL ⭐","Protocol://Domain/Path"],
+    ["HTTP","ไม่เข้ารหัส"],
+    ["HTTPS ⭐","เข้ารหัส SSL/TLS 🔒"],
+    ["DNS","แปลงชื่อเป็น IP"],
+    ["IP Address","ที่อยู่บนเครือข่าย"],
+    ["── Browsers ──",""],
+    ["Chrome","Google"],
+    ["Edge","Microsoft"],
+    ["Firefox","Mozilla"],
+    ["Safari","Apple"]
+  ]}
+];
+
+// ===== STATE =====
+let fcCards = [], fcIndex = 0, fcFlipped = false;
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+
+// ===== INIT =====
+function init() {
+  document.getElementById('subjectIcon').textContent = '⚡';
+  document.getElementById('subjectName').textContent = 'อิเล็กทรอนิกส์และคอมพิวเตอร์';
+  document.getElementById('overviewLabel').textContent = 'เนื้อหา ' + chapters.length + ' บท — คลิกการ์ดเพื่อดูรายละเอียด';
+
+  // Build chapter filters
+  const chNums = [...new Set(flashcards.map(c => c.ch))].sort((a,b)=>a-b);
+  const fcSel = document.getElementById('fcChapterFilter');
+  const qzSel = document.getElementById('quizChapterFilter');
+  chNums.forEach(n => {
+    const ch = chapters.find(c => c.num === n);
+    const label = ch ? `บทที่ ${n} — ${ch.title}` : `บทที่ ${n}`;
+    fcSel.innerHTML += `<option value="${n}">${label}</option>`;
+    qzSel.innerHTML += `<option value="${n}">${label}</option>`;
+  });
+
+  renderChapters();
+  renderReference();
+  initFlashcards();
+}
+
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===== CHAPTERS =====
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = chapters.map(c => {
+    const detailHTML = (c.detail||[]).map(d => `
+      <div style="margin-top:10px">
+        <div style="font-size:10px;font-weight:600;color:#FDBA74;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:4px">${d.h}</div>
+        <div style="font-size:12px;color:var(--white);line-height:1.7;opacity:.85">${(d.b||'').split('|').map(s=>`<p style="margin-bottom:3px">• ${s.trim()}</p>`).join('')}</div>
+      </div>
+    `).join('');
+    const topicsHTML = (c.topics||[]).map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const summaryHTML = c.summary ? `<div style="font-size:12px;color:#FDBA74;margin-bottom:10px;line-height:1.5;font-style:italic;opacity:.85">${c.summary}</div>` : '';
+    return `
+      <div class="chapter-card" onclick="this.querySelector('.ch-detail').style.display=this.querySelector('.ch-detail').style.display==='none'?'block':'none'; this.querySelector('.ch-toggle').textContent=this.querySelector('.ch-detail').style.display==='none'?'▼ คลิกดูรายละเอียด':'▲ ซ่อน'">
+        <div class="ch-num">บทที่ ${c.num}</div>
+        <div class="ch-title">${c.title}</div>
+        ${summaryHTML}
+        <div class="ch-topics">${topicsHTML}</div>
+        ${detailHTML ? `<div class="ch-detail" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${detailHTML}</div><div class="ch-toggle" style="font-size:10px;color:var(--muted);margin-top:8px">▼ คลิกดูรายละเอียด</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+function initFlashcards(filter='all') {
+  fcCards = filter === 'all' ? [...flashcards] : flashcards.filter(c => String(c.ch) === String(filter));
+  fcIndex = 0;
+  renderCard();
+}
+function filterFlashcards() {
+  initFlashcards(document.getElementById('fcChapterFilter').value);
+}
+function shuffleCards() {
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIndex=0; renderCard();
+}
+function resetCards() { fcIndex=0; renderCard(); }
+function renderCard() {
+  if(!fcCards.length) return;
+  const card = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardChapterLabel').textContent = `บทที่ ${card.ch}`;
+  document.getElementById('cardChapterLabel2').textContent = `บทที่ ${card.ch} — คำตอบ`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${fcCards.length}`;
+  document.getElementById('cardProgressFill').style.width = ((fcIndex+1)/fcCards.length*100).toFixed(0)+'%';
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('cardInner').classList.toggle('flipped',fcFlipped); }
+function nextCard() { if(fcIndex<fcCards.length-1){ fcIndex++; renderCard(); } }
+function prevCard() { if(fcIndex>0){ fcIndex--; renderCard(); } }
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterFilter').value;
+  const count = parseInt(document.getElementById('quizCount').value);
+  let pool = chFilter==='all' ? [...quizData] : quizData.filter(q => String(q.ch)===String(chFilter));
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(count,pool.length));
+  quizQuestions=pool; quizIndex=0; quizScore=0;
+  document.getElementById('quizStartScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='none';
+  document.getElementById('quizActiveScreen').style.display='block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if(quizIndex>=quizQuestions.length){ showResult(); return; }
+  quizAnswered=false;
+  const q=quizQuestions[quizIndex];
+  const total=quizQuestions.length;
+  document.getElementById('quizQLabel').textContent=`${quizIndex+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width=(quizIndex/total*100).toFixed(0)+'%';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+  document.getElementById('quizChapterTag').textContent=`บทที่ ${q.ch}`;
+  document.getElementById('quizQText').textContent=q.q;
+  document.getElementById('quizExplanation').classList.remove('visible');
+  document.getElementById('quizNextBtn').style.display='none';
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-option" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span>
+    </div>`).join('');
+}
+function answerQuiz(idx) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizQuestions[quizIndex];
+  if(idx===q.ans) quizScore++;
+  document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) el.classList.add('wrong');
+  });
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<strong>${idx===q.ans?'✓ ถูกต้อง':'✗ ไม่ถูกต้อง'}</strong> — ${q.exp}`;
+  exp.classList.add('visible');
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function showResult() {
+  document.getElementById('quizActiveScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='block';
+  const total=quizQuestions.length;
+  const pct=Math.round(quizScore/total*100);
+  document.getElementById('resultScore').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=quizScore;
+  document.getElementById('resWrong').textContent=total-quizScore;
+  document.getElementById('resTotal').textContent=total;
+  let grade,color;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม — พร้อมสอบ!';color='var(--green)';}
+  else if(pct>=60){grade='📘 ผ่าน — ทบทวนเพิ่มเติม';color='var(--gold)';}
+  else{grade='📖 ต้องทบทวน — ศึกษาเนื้อหาอีกครั้ง';color='var(--red)';}
+  const el=document.getElementById('resultGrade');
+  el.textContent=grade; el.style.color=color;
+}
+
+// ===== REFERENCE =====
+function renderReference() {
+  const grid=document.getElementById('refGrid');
+  if(!referenceData||!referenceData.length){ grid.innerHTML='<p style="color:var(--muted)">ยังไม่มีตารางอ้างอิง</p>'; return; }
+  grid.innerHTML=referenceData.map(sec=>`
+    <div class="ref-card">
+      <div class="ref-title">${sec.title||sec.t}</div>
+      <table class="ref-table">
+        ${(sec.rows||[]).map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td></tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+
+init();
+
+</script>
+</body>
+</html>

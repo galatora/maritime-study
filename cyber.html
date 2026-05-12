@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ความมั่นคงปลอดภัยไซเบอร์ — สสท.ทร. พ.ศ.2568</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    /* ===== Memory-Optimized Color Palette =====
+       งานวิจัยทางจิตวิทยาสีสำหรับการเรียนรู้:
+       - Teal/Cyan = สีเย็น ช่วยสมาธิและความจำระยะยาว
+       - Amber/Gold = สีอุ่น เป็นจุดเน้น (von Restorff effect — ช่วยจำสิ่งที่แตกต่าง)
+       - Sage Green = สีบวก ลดความเครียด ใช้สำหรับคำตอบถูก
+       - Soft Coral = สีแดงนุ่ม ไม่กระตุ้นความเครียด ใช้สำหรับคำตอบผิด
+       - Off-white บน Warm Navy = ลดอาการตาล้าจากการอ่านนาน */
+
+    --navy: #0F1B2E;        /* warm dark navy - ลดความเย็นเกินไป สบายตา */
+    --navy2: #1A2942;       /* card background, slightly elevated */
+    --blue: #1E3A6E;        /* deep blue - secondary surfaces */
+    --blue2: #14B8A6;       /* teal - main interactive (button) — ช่วยสมาธิ */
+    --cyan: #5EEAD4;        /* soft teal - primary accent — สบายตา ตื่นตัวอ่อน */
+    --cyan2: #A7F3D0;       /* very soft teal - subtitles/labels */
+    --gold: #FCD34D;        /* warm amber - memory cue ⭐ */
+    --gold2: #FEF3C7;       /* soft amber - highlight text */
+    --green: #86EFAC;       /* sage green - success, calm reinforcement */
+    --red: #FCA5A5;         /* soft coral - error, gentle */
+    --orange: #FDBA74;      /* soft orange - warning */
+    --white: #F1F5F9;       /* off-white - main text (ไม่ขาวจัด ลดตาล้า) */
+    --muted: #94A3B8;       /* cool gray - secondary text */
+    --card: rgba(167,243,208,0.04);  /* very subtle teal tint on cards */
+    --border: rgba(94,234,212,0.18); /* soft teal border */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px -2px rgba(94,234,212,0.4);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+  .nav-tab:hover { background: var(--card); color: var(--white); }
+  .nav-tab.active { background: rgba(94,234,212,0.15); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== CHAPTER OVERVIEW ===== */
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .chapter-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(94,234,212,0.25); }
+  .chapter-card:hover::before { opacity: 1; }
+  .ch-num { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ch-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .topic-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+    color: var(--cyan2);
+  }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-controls {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .fc-filter {
+    padding: 7px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--white); cursor: pointer; font-family: 'Sarabun', sans-serif;
+  }
+  .fc-filter option { background: var(--navy2); }
+  .btn {
+    padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+  }
+  .btn-primary { background: var(--blue2); color: var(--navy); font-weight: 700; }
+  .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--cyan); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-red { background: var(--red); color: white; }
+
+  .card-stage {
+    perspective: 1200px;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, var(--navy2), #1E3A6E);
+    border: 1px solid var(--border);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0E2620, #1A4D3D);
+    border: 1px solid rgba(134,239,172,0.3);
+    transform: rotateY(180deg);
+  }
+  .card-chapter-label {
+    font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8;
+  }
+  .card-question { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 1.5rem; }
+  .card-answer { font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .card-answer .highlight { color: var(--gold); font-weight: 700; text-shadow: 0 0 12px rgba(252,211,77,0.25); }
+  .card-answer .code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--cyan2); }
+
+  .card-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-progress {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+  }
+  .card-progress-fill { height: 100%; background: var(--cyan); border-radius: 4px; transition: width 0.3s; }
+  .card-counter { font-size: 12px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue2)); transition: width 0.4s; }
+  .quiz-q-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .quiz-score-badge {
+    background: rgba(244,161,0,0.15); border: 1px solid rgba(244,161,0,0.3);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gold2);
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, rgba(94,234,212,0.04), rgba(20,184,166,0.06));
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem 2rem; margin-bottom: 1.2rem;
+  }
+  .quiz-chapter-tag {
+    font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .quiz-q-text { font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; line-height: 1.5; transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: var(--cyan); background: rgba(94,234,212,0.08); transform: translateX(2px); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(134,239,172,0.14); color: var(--green); box-shadow: 0 0 0 1px rgba(134,239,172,0.3); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(252,165,165,0.10); color: var(--red); }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  }
+
+  .quiz-explanation {
+    background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px; padding: 1rem 1.2rem; font-size: 13px; line-height: 1.7;
+    margin-bottom: 1.2rem; display: none;
+  }
+  .quiz-explanation.visible { display: block; }
+  .quiz-explanation strong { color: var(--cyan2); }
+
+  .quiz-result {
+    text-align: center; padding: 3rem 2rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .result-score { font-size: 64px; font-weight: 700; color: var(--gold2); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+  .result-grade { font-size: 24px; font-weight: 600; margin-bottom: 2rem; }
+  .result-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .green-text { color: var(--green); }
+  .red-text { color: var(--red); }
+  .gold-text { color: var(--gold2); }
+
+  /* ===== REFERENCE ===== */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ref-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem;
+  }
+  .ref-title { font-size: 13px; font-weight: 600; color: var(--cyan2); margin-bottom: 10px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ref-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .ref-table td:first-child { color: var(--muted); width: 40%; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table .val { color: var(--white); font-weight: 500; }
+  .ref-table .mono { font-family: 'IBM Plex Mono', monospace; color: var(--cyan2); font-size: 11px; }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: radial-gradient(ellipse at top, rgba(0,180,216,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+    margin: -2rem -2rem 2.5rem;
+  }
+  .home-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .home-subtitle { color: var(--muted); font-size: 14px; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+  .home-badge {
+    display: inline-block;
+    background: rgba(244,161,0,0.15);
+    border: 1px solid rgba(244,161,0,0.3);
+    color: var(--gold2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .subject-card {
+    background: linear-gradient(145deg, var(--navy2), rgba(26,74,138,0.3));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .subject-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--card);
+  }
+  .subject-card:not(.disabled):hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(94,234,212,0.5);
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .subject-card:not(.disabled):hover::after { opacity: 1; }
+  .subj-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .subject-card.disabled .subj-icon {
+    background: var(--card);
+    border: 1px dashed var(--border);
+  }
+  .subj-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .subj-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--cyan2);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .subj-meta span { display: flex; align-items: center; gap: 5px; }
+  .subj-status-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .status-active { background: rgba(6,214,160,0.18); color: var(--green); border: 1px solid rgba(6,214,160,0.4); }
+  .status-coming { background: rgba(136,153,187,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .home-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .home-stat-num { font-size: 26px; font-weight: 700; color: var(--cyan); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  .home-stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ===== SUBJECT HERO / BREADCRUMB ===== */
+  .subject-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .breadcrumb-back:hover { color: var(--cyan); border-color: var(--cyan); }
+  .subject-hero-info { flex: 1; }
+  .subject-hero-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .subject-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .home-view, .subject-view { display: none; }
+  .home-view.active, .subject-view.active { display: block; }
+
+  /* ===== CHAPTER DETAIL MODAL ===== */
+  .chapter-card {
+    position: relative;
+  }
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px;
+  }
+  .chapter-card:hover::after {
+    content: '👁 คลิกดูรายละเอียด';
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 46, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--navy2);
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px -10px rgba(94,234,212,0.4);
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-header {
+    padding: 1.5rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(20,184,166,0.05));
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+  .modal-ch-num { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-ch-title { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--white); }
+  .modal-ch-summary { font-size: 13px; color: var(--cyan2); line-height: 1.7; margin-bottom: 8px; }
+  .modal-ch-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-ch-topics .topic-tag { font-size: 10px; }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+  .modal-body { padding: 1.5rem 1.8rem 2rem; }
+  .modal-section {
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    background: rgba(94,234,212,0.04);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+  }
+  .modal-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-section-body {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.8;
+  }
+  .modal-section-body .highlight-key {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .modal-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .app-header { padding: 0 1rem; }
+    .card-question { font-size: 15px; }
+    .quiz-q-text { font-size: 15px; }
+    .result-score { font-size: 48px; }
+    .home-hero { margin: -1rem -1rem 1.5rem; padding: 2rem 1rem; }
+    .home-title { font-size: 24px; }
+    .subject-hero { flex-wrap: wrap; }
+  }
+</style>
+<style>
+  :root { --subject-accent: #5EEAD4; --subject-dim: rgba(94,234,212,0.15); --subject-border: rgba(94,234,212,0.3); }
+  .nav-tab.active { background:rgba(94,234,212,0.15);border-color:#5EEAD4;color:#5EEAD4;font-weight:600; }
+  .btn-primary { background:#5EEAD4;color:var(--navy);font-weight:700; }
+  .btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px); }
+  .card-chapter-label { color:#5EEAD4; }
+  .quiz-score-badge { color:#5EEAD4;background:rgba(94,234,212,0.15);border-color:rgba(94,234,212,0.3); }
+  .ref-title { color:#5EEAD4; }
+  .back-btn { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:16px;transition:all .15s;flex-shrink:0; }
+  .back-btn:hover { color:var(--white);border-color:#5EEAD4; }
+  .topic-tag { background:rgba(94,234,212,0.15);border-color:rgba(94,234,212,0.3);color:#5EEAD4; }
+  .chapter-card:hover { border-color:#5EEAD4;box-shadow:0 8px 24px -8px rgba(0,0,0,.35); }
+  .card-front { border-color:rgba(94,234,212,0.3); }
+  .quiz-progress-fill { background:linear-gradient(90deg,#5EEAD4,#5EEAD488); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <a href="home.html" class="back-btn" title="กลับหน้าหลัก">←</a>
+    <div class="logo-icon" id="subjectIcon">📡</div>
+    <div>
+      <div class="logo-text" id="subjectName">วิชา</div>
+      <div class="logo-sub">สสท.ทร. พ.ศ.2568</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('overview',this)">📚 ภาพรวมบท</button>
+    <button class="nav-tab" onclick="showScreen('flashcard',this)">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showScreen('quiz',this)">📝 ข้อสอบฝึกหัด</button>
+    <button class="nav-tab" onclick="showScreen('reference',this)">📋 ตารางอ้างอิง</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<section id="screen-overview" class="screen active">
+  <p class="section-title" id="overviewLabel">เนื้อหา — คลิกเพื่อดูรายละเอียด</p>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+</section>
+
+<section id="screen-flashcard" class="screen">
+  <p class="section-title">ท่องจำแนวคิดสำคัญ</p>
+  <div class="flashcard-controls">
+    <select class="fc-filter" id="fcChapterFilter" onchange="filterFlashcards()">
+      <option value="all">ทุกบท</option>
+    </select>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-primary" onclick="resetCards()">↺ เริ่มใหม่</button>
+    <span class="card-counter" id="fcCounter">1 / 1</span>
+  </div>
+  <div class="card-stage" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-chapter-label" id="cardChapterLabel"></div>
+        <div class="card-question" id="cardQuestion"></div>
+        <div class="card-hint">คลิกเพื่อดูคำตอบ</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-chapter-label" id="cardChapterLabel2"></div>
+        <div class="card-answer" id="cardAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← ก่อนหน้า</button>
+    <div class="card-progress"><div class="card-progress-fill" id="cardProgressFill"></div></div>
+    <button class="btn btn-primary" onclick="nextCard()">ถัดไป →</button>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <p class="section-title">ข้อสอบฝึกหัด</p>
+  <div id="quizStartScreen">
+    <div style="max-width:560px;margin:0 auto;text-align:center;padding:3rem 1rem">
+      <div style="font-size:56px;margin-bottom:1rem">📝</div>
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:.5rem">เริ่มทำข้อสอบ</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7">เลือกบทและจำนวนข้อที่ต้องการ</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="fc-filter" id="quizChapterFilter">
+          <option value="all">ทุกบท (สุ่มผสม)</option>
+        </select>
+        <select class="fc-filter" id="quizCount">
+          <option value="10">10 ข้อ</option>
+          <option value="20" selected>20 ข้อ</option>
+          <option value="30">30 ข้อ</option>
+          <option value="999">ทั้งหมด</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+    </div>
+  </div>
+  <div id="quizActiveScreen" style="display:none">
+    <div class="quiz-header">
+      <span class="quiz-q-label" id="quizQLabel">1 / 20</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <span class="quiz-score-badge" id="quizScoreBadge">0 คะแนน</span>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-chapter-tag" id="quizChapterTag"></div>
+      <div class="quiz-q-text" id="quizQText"></div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none">ข้อถัดไป →</button>
+    </div>
+  </div>
+  <div id="quizResultScreen" style="display:none">
+    <div class="quiz-result">
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-label">คะแนนรวม</div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-num green-text" id="resCorrect">0</div><div class="stat-lbl">ถูก</div></div>
+        <div class="stat-item"><div class="stat-num red-text" id="resWrong">0</div><div class="stat-lbl">ผิด</div></div>
+        <div class="stat-item"><div class="stat-num gold-text" id="resTotal">0</div><div class="stat-lbl">ทั้งหมด</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startQuiz()">ทำอีกครั้ง</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('quizStartScreen').style.display='block';document.getElementById('quizResultScreen').style.display='none'">เปลี่ยนชุดข้อสอบ</button>
+        <a href="home.html" class="btn btn-ghost">← กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-reference" class="screen">
+  <p class="section-title">ตารางอ้างอิงด่วน</p>
+  <div class="ref-grid" id="refGrid"></div>
+</section>
+
+</main>
+
+<script>
+
+// ===== DATA =====
+const chapters = [
+  { num:1, title:"CIA Triad & Security Fundamentals",
+    summary:"3 องค์ประกอบหลักของความมั่นคงปลอดภัยสารสนเทศ Confidentiality/Integrity/Availability + วงจรความปลอดภัย 7 ขั้น",
+    topics:["CIA Triad","วงจรความปลอดภัย","Risk/Threat/Vulnerability"] },
+  { num:2, title:"ภัยคุกคาม (Threats) & Vulnerability",
+    summary:"5 ประเภทภัยคุกคาม Changes/Interruption/Damage + Goals of Security: Prevention/Detection/Recovery",
+    topics:["5 ประเภทภัย","ช่องโหว่","Goals of Security"] },
+  { num:3, title:"Access Control 4 รูปแบบ",
+    summary:"MAC (Mandatory) / DAC (Discretionary) / RBAC (Role-Based) / Rule-Based Access Control",
+    topics:["MAC","DAC","RBAC","Rule-Based"] },
+  { num:4, title:"Authentication & Authorization",
+    summary:"5+ Authentication Factors — Something you are/have/know/where/do + Multi-factor + Mutual",
+    topics:["5 Factors","MFA","Mutual Auth"] },
+  { num:5, title:"Cryptography — เข้ารหัสข้อมูล",
+    summary:"Symmetric (AES, DES, 3DES) / Asymmetric (RSA, ECC) / Hashing (MD5, SHA) / Digital Signature / Steganography",
+    topics:["Symmetric","Asymmetric","Hashing","Digital Sign"] },
+  { num:6, title:"Common Security Practices",
+    summary:"Implicit Deny / Least Privilege / Separation of Duties / Job Rotation / Mandatory Vacation",
+    topics:["Implicit Deny","Least Privilege","SoD","Job Rotation"] },
+  { num:7, title:"Social Engineering",
+    summary:"Phishing/Vishing/Smishing/Whaling/Spear Phishing/Pharming/Hoax/Spoofing/Tailgating",
+    topics:["Phishing","Vishing","Whaling","Tailgating"] },
+  { num:8, title:"Malware & Malicious Code",
+    summary:"Virus/Worm/Trojan/Spyware/Ransomware/Rootkit/Logic Bomb/Botnet/Polymorphic",
+    topics:["Virus","Trojan","Ransomware","Botnet"] },
+  { num:9, title:"Network-Based Threats",
+    summary:"Port Scanning / Eavesdropping / MITM / Replay / DoS / DDoS / Session Hijacking / ARP & DNS Poisoning",
+    topics:["DoS/DDoS","MITM","ARP/DNS Poison"] },
+  { num:10, title:"Wireless Threats",
+    summary:"Rogue AP / Evil Twins / Jamming / Bluejacking / Bluesnarfing / WEP-WPA Attacks / WPS / War Driving",
+    topics:["Rogue AP","Evil Twin","WEP/WPA"] },
+  { num:11, title:"Security Policies & Documents",
+    summary:"AUP / Privacy / Audit / Password / Wireless / Social Media + Policy Statement/Standards/Guidelines/Procedures",
+    topics:["AUP","Privacy","Password Policy"] },
+  { num:12, title:"นโยบาย รปภ.สารสนเทศ ทร.2568 + ระเบียบ 2554",
+    summary:"นโยบาย ทร. 2568 + ระเบียบ ทร. ว่าด้วยการรักษาความปลอดภัยระบบสารสนเทศ พ.ศ.2554 + CISO + แผน C4ISR 2566",
+    topics:["ทร.2568","ระเบียบ 2554","CISO","C4ISR"] },
+  { num:13, title:"กฎหมายไซเบอร์ไทย ⭐",
+    summary:"พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ.2562 + สกมช./กมช./กกม. + ThaiCERT + CII + แผนชาติ 2565-2570",
+    topics:["พ.ร.บ.2562","สกมช.","ThaiCERT","CII"] },
+  { num:14, title:"Penetration Testing 🛠️",
+    summary:"NIST Methodology + 5 Phases (Recon/Scan/Vuln/Exploit/Report) + Pentest Types + Tools + OWASP Top 10",
+    topics:["NIST","5 Phases","Tools","OWASP Top 10"] }
+];
+
+const flashcards = [
+  // ----- Ch 1 CIA Triad -----
+  { ch:1, q:"CIA Triad คืออะไร?", a:"<span class='highlight'>3 องค์ประกอบหลักของความมั่นคงปลอดภัยสารสนเทศ</span>:\nC = <span class='highlight'>Confidentiality</span> ความลับ (เข้าถึงได้เฉพาะผู้มีสิทธิ)\nI = <span class='highlight'>Integrity</span> ความถูกต้อง (ไม่ถูกแก้ไข)\nA = <span class='highlight'>Availability</span> ความพร้อมใช้งาน" },
+  { ch:1, q:"Information Security Cycle 7 ขั้น", a:"<span class='highlight'>1. Planning</span> วางแผน\n<span class='highlight'>2. Policy Enforcement</span> บังคับใช้นโยบาย\n<span class='highlight'>3. Monitor & Manage</span> ตรวจสอบ\n<span class='highlight'>4. Intrusion Detection</span> ตรวจจับการบุกรุก\n<span class='highlight'>5. Security Assessment</span> ประเมินความปลอดภัย\n<span class='highlight'>6. Threat & Risk Analysis</span>\n<span class='highlight'>7. Security Policy Creation</span>" },
+  { ch:1, q:"Risk vs Threat vs Vulnerability", a:"<span class='highlight'>Risk</span> = ความเสี่ยง (โอกาสที่จะเกิดเหตุไม่พึงประสงค์)\n<span class='highlight'>Threat</span> = ภัยคุกคาม (สิ่งที่อาจทำอันตราย)\n<span class='highlight'>Vulnerability</span> = ช่องโหว่ (สาเหตุให้ถูกโจมตี)\nRisk = Threat × Vulnerability" },
+  { ch:1, q:"Goals of Security 3 ประการ", a:"<span class='highlight'>1. Prevention</span> ป้องกัน\n<span class='highlight'>2. Detection</span> ตรวจจับ\n<span class='highlight'>3. Recovery</span> กู้คืน\nควบคุมความปลอดภัย: Prevention Control / Detection Control / Correction Control" },
+
+  // ----- Ch 2 Threats -----
+  { ch:2, q:"5 ประเภทของภัยคุกคาม (Threat Categories)", a:"<span class='highlight'>1. Changes to Information</span> แก้ไขเปลี่ยนข้อมูล\n<span class='highlight'>2. Interruption of Services</span> หยุดบริการ\n<span class='highlight'>3. Interruption of Access</span> หยุดการเข้าถึง\n<span class='highlight'>4. Damage to Hardware</span> ทำลายอุปกรณ์\n<span class='highlight'>5. Damage to Facilities</span> ทำลายระบบสนับสนุน" },
+  { ch:2, q:"ภัยคุกคาม 2 ประเภทตามเจตนา", a:"<span class='highlight'>1. ตั้งใจ</span> (Intentional) — DoS, Brute Force ฯลฯ — ป้องกันได้\n<span class='highlight'>2. ไม่ตั้งใจ</span> (Unintentional) — ความไม่ระมัดระวัง — ลดด้วยการอบรม Awareness" },
+  { ch:2, q:"5 ประเภทของการโจมตี (Attacks)", a:"<span class='highlight'>1. Physical Security Attacks</span> โจมตีอุปกรณ์\n<span class='highlight'>2. Software-Based Attacks</span> ช่องโหว่ซอฟต์แวร์\n<span class='highlight'>3. Social Engineering Attacks</span> โจมตีตัวบุคคล\n<span class='highlight'>4. Web Application-Based Attacks</span>\n<span class='highlight'>5. Network-Based Attacks</span>" },
+
+  // ----- Ch 3 Access Control -----
+  { ch:3, q:"4 รูปแบบของ Access Control", a:"<span class='highlight'>1. MAC</span> (Mandatory) — เข้มงวดสุด ใช้กับข้อมูลที่แบ่งระดับชั้น\n<span class='highlight'>2. DAC</span> (Discretionary) — ใช้กับข้อมูลที่ยังไม่แบ่งชั้น\n<span class='highlight'>3. RBAC</span> (Role-Based) — ตามบทบาทหน้าที่ (Job Description)\n<span class='highlight'>4. Rule-Based</span> — ตามกฎ/ชุดข้อมูล" },
+  { ch:3, q:"Information Sensitivity 4 ระดับ (MAC)", a:"<span class='highlight'>1. Top Secret</span> ลับที่สุด\n<span class='highlight'>2. Confidential</span> ลับ\n<span class='highlight'>3. Internal Use</span> ใช้ภายใน\n<span class='highlight'>4. Public</span> สาธารณะ" },
+
+  // ----- Ch 4 Authentication -----
+  { ch:4, q:"5 Authentication Factors", a:"<span class='highlight'>1. Something you are</span> สิ่งที่เป็น (ลายนิ้วมือ ม่านตา)\n<span class='highlight'>2. Something you have</span> สิ่งที่มี (กุญแจ บัตร)\n<span class='highlight'>3. Something you know</span> สิ่งที่รู้ (รหัสผ่าน PIN)\n<span class='highlight'>4. Somewhere you are</span> สถานที่ (IP, GPS)\n<span class='highlight'>5. Something you do</span> สิ่งที่ทำ (Keystroke patterns)" },
+  { ch:4, q:"Multi-factor vs Mutual Authentication", a:"<span class='highlight'>Multi-factor (MFA)</span> = พิสูจน์ตัวตนด้วยหลายวิธีพร้อมกัน (เช่น รหัสผ่าน + OTP)\n<span class='highlight'>Mutual Authentication</span> = พิสูจน์ตัวตน 2 ฝ่าย (ผู้ให้บริการ ↔ ผู้ใช้)" },
+  { ch:4, q:"Authentication vs Authorization", a:"<span class='highlight'>Authentication</span> = พิสูจน์ตัวตน (You are who you claim?)\n<span class='highlight'>Authorization</span> = กำหนดสิทธิ (What can you do?)\nลำดับ: Identification → Authentication → Authorization → Accounting (AAAA)" },
+
+  // ----- Ch 5 Cryptography -----
+  { ch:5, q:"Symmetric vs Asymmetric Encryption", a:"<span class='highlight'>Symmetric</span> = ใช้กุญแจตัวเดียว (เข้า-ถอด) เร็ว\nAlgorithm: AES, DES, 3DES, Blowfish, RC4-6\n<span class='highlight'>Asymmetric</span> = ใช้กุญแจ 2 ตัว Public/Private\nAlgorithm: RSA, DH, ECC, DHE" },
+  { ch:5, q:"Hashing — คุณสมบัติและ Algorithm", a:"<span class='highlight'>การเข้ารหัสทางเดียว</span> ผลลัพธ์เรียก <span class='highlight'>Digest</span>\nใช้ตรวจสอบ <span class='highlight'>Integrity</span> ของข้อมูล\nAlgorithm: <span class='highlight'>MD5, SHA, NTLM, RIPEMD, HMAC</span>\nขนาด digest ตายตัว" },
+  { ch:5, q:"Digital Signature ทำงานอย่างไร?", a:"ใช้ <span class='highlight'>Asymmetric + Hashing</span> ร่วมกัน\nผู้ส่ง: Hash ข้อความ → เข้ารหัสด้วย <span class='highlight'>Private Key</span>\nผู้รับ: Hash ข้อความเอง → ถอดรหัสด้วย <span class='highlight'>Public Key</span> ของผู้ส่ง\nหาก Hash ตรง = ยืนยันตัวตน + Integrity" },
+  { ch:5, q:"Steganography คืออะไร?", a:"<span class='highlight'>การอำพรางข้อมูล</span>\nซ่อนข้อมูลในสื่ออื่น เช่น รูปภาพ เสียง วิดีโอ\nต่างจาก Encryption ที่ทำให้ข้อมูลอ่านไม่ออก — Steganography ทำให้มองไม่เห็นว่ามีข้อมูล" },
+  { ch:5, q:"Plain Text / Cipher Text / Cipher", a:"<span class='highlight'>Plain Text</span> = ข้อมูลที่ยังไม่เข้ารหัส\n<span class='highlight'>Cipher Text</span> = ข้อมูลที่ผ่านการเข้ารหัสแล้ว\n<span class='highlight'>Cipher</span> = วิธีการแปลงข้อมูล\nแบ่ง 2 แบบ: Stream Cipher / Block Cipher" },
+
+  // ----- Ch 6 Common Practices -----
+  { ch:6, q:"Implicit Deny คืออะไร?", a:"<span class='highlight'>การปฏิเสธโดยปริยาย</span>\nหากไม่ได้ประกาศว่ามีสิทธิใด — ให้ถือว่าไม่มีสิทธิ\nเป็นหลักการพื้นฐานของ Firewall และระบบควบคุมการเข้าถึง" },
+  { ch:6, q:"Least Privilege", a:"<span class='highlight'>ให้สิทธิน้อยที่สุดเท่าที่จำเป็น</span>\nแต่ละผู้ใช้ได้สิทธิเท่าที่จำเป็นต่องาน — ไม่ให้สิทธิเกิน\nลดความเสี่ยงเมื่อบัญชีถูกขโมย" },
+  { ch:6, q:"Separation of Duties (SoD)", a:"<span class='highlight'>แบ่งอำนาจหน้าที่</span>\nไม่ให้บุคคล/ผู้ใช้คนเดียวทำได้ทุกอย่าง\nเช่น คนอนุมัติ ≠ คนเบิก ≠ คนตรวจสอบ" },
+  { ch:6, q:"Job Rotation & Mandatory Vacation", a:"<span class='highlight'>Job Rotation</span> = สับเปลี่ยนหน้าที่เป็นวาระ — ป้องกัน/ตรวจทุจริต + พัฒนาคน\n<span class='highlight'>Mandatory Vacation</span> = บังคับให้หยุดพักผ่อน — เพื่อตรวจสอบงานคนนั้นได้" },
+  { ch:6, q:"Non-repudiation คืออะไร?", a:"<span class='highlight'>การไม่สามารถปฏิเสธความรับผิดชอบ</span>\nทำให้ผู้ที่เกี่ยวข้องไม่สามารถปฏิเสธการกระทำของตน\nใช้ Digital Signature, Audit Log เป็นเครื่องมือ" },
+
+  // ----- Ch 7 Social Engineering -----
+  { ch:7, q:"Phishing vs Spear Phishing vs Whaling", a:"<span class='highlight'>Phishing</span> = ตกเบ็ดทั่วไป — ส่ง Link หลอกให้ป้อนข้อมูล\n<span class='highlight'>Spear Phishing</span> = หลอกกลุ่มคนเฉพาะ\n<span class='highlight'>Whaling</span> = หลอกผู้บริหารระดับสูง (Whale = ปลาวาฬ)" },
+  { ch:7, q:"Vishing vs Smishing", a:"<span class='highlight'>Vishing</span> = Voice Phishing ใช้เสียง/โทรศัพท์\n<span class='highlight'>Smishing</span> = SMS Phishing ใช้ข้อความ SMS\nทั้งคู่อาศัย Social Engineering" },
+  { ch:7, q:"Phishing vs Pharming", a:"<span class='highlight'>Phishing</span> = ส่ง Link ปลอมให้คลิก\n<span class='highlight'>Pharming</span> = ส่ง Link จริง แต่ Redirect ไปเครื่องอื่น (DNS Poisoning)\nPharming อันตรายกว่าเพราะ URL ดูเหมือนของจริง" },
+  { ch:7, q:"Tailgating vs Shoulder Surfing vs Dumpster Diving", a:"<span class='highlight'>Tailgating</span> = แอบตามหลังเข้าโดยไม่มีสิทธิ\n<span class='highlight'>Shoulder Surfing</span> = แอบดูข้ามไหล่\n<span class='highlight'>Dumpster Diving</span> = หาดูข้อมูลในถังขยะ" },
+  { ch:7, q:"Spoofing vs Impersonation vs Hoax", a:"<span class='highlight'>Spoofing</span> = ปลอมข้อมูลทางเทคนิค (IP, MAC)\n<span class='highlight'>Impersonation</span> = ปลอมตัวเป็นคนอื่น\n<span class='highlight'>Hoax</span> = หลอกให้ทำบางอย่าง — ผลตรงกันข้าม" },
+
+  // ----- Ch 8 Malware -----
+  { ch:8, q:"Virus vs Worm", a:"<span class='highlight'>Virus</span> = ใช้ไฟล์เป็นสื่อในการแพร่ — ต้อง Execute ก่อน\n<span class='highlight'>Worm</span> = แพร่กระจายเองผ่านเครือข่าย — ไม่ต้องคนคลิก" },
+  { ch:8, q:"Trojan Horse vs Rootkit", a:"<span class='highlight'>Trojan Horse</span> = แอบเข้ามาเพื่อสร้าง Backdoor / โจมตี\n<span class='highlight'>Rootkit</span> = เล่นช่องโหว่ระบบปฏิบัติการ — เข้าควบคุมด้วยสิทธิ Admin" },
+  { ch:8, q:"Ransomware คืออะไร?", a:"<span class='highlight'>Malware เรียกค่าไถ่</span>\nเข้ารหัสไฟล์ของเหยื่อ ทำให้ใช้งานไม่ได้\nบังคับให้จ่ายเงินเพื่อถอดรหัส\nตัวอย่าง: WannaCry, Locky, CryptoLocker" },
+  { ch:8, q:"Botnet & Zombie", a:"<span class='highlight'>Botnet</span> = กลุ่มเครื่องที่ติดมัลแวร์ ถูกควบคุมไปโจมตี (DDoS)\n<span class='highlight'>Zombie</span> = เครื่องที่ถูกใช้เป็นเครื่องมือ (เป็นส่วนหนึ่งของ Botnet)\nปัจจุบันมี <span class='highlight'>Botnets of Things</span> (IoT)" },
+  { ch:8, q:"Polymorphic vs Armored Virus", a:"<span class='highlight'>Polymorphic</span> = เปลี่ยน/สำเนาตัวเองได้หลายรูปแบบ — หลบ AV\n<span class='highlight'>Armored</span> = เข้ารหัสตัวเอง — ป้องกันการตรวจจับ" },
+  { ch:8, q:"Logic Bomb คืออะไร?", a:"<span class='highlight'>ระเบิดเวลา</span>\nสร้าง Logic ทิ้งไว้ในระบบ\nกำหนดเวลาที่จะ Execute (เช่น วันใดวันหนึ่ง / event เกิดขึ้น)\nต่างจากไวรัสที่ Execute เมื่อทำสิ่งใดสิ่งหนึ่ง" },
+
+  // ----- Ch 9 Network Threats -----
+  { ch:9, q:"DoS vs DDoS", a:"<span class='highlight'>DoS</span> (Denial of Service) = โจมตีจาก 1 เครื่อง\n<span class='highlight'>DDoS</span> (Distributed DoS) = โจมตีจากหลายเครื่อง (ใช้ Botnet)\nเป้าหมาย: ทำให้ Server ไม่สามารถให้บริการได้" },
+  { ch:9, q:"Man-in-the-Middle (MITM)", a:"<span class='highlight'>Hacker เข้าไปอยู่ตรงกลาง</span>ระหว่าง user 2 ฝั่ง\n2 ฝั่งคิดว่าส่งข้อมูลหากันโดยตรง\nแต่ทุกอย่างผ่าน hacker — ดักดู/แก้ไขได้ทั้งหมด" },
+  { ch:9, q:"3 ประเภท DDoS Flood", a:"<span class='highlight'>1. ICMP Flood (Smurf)</span> — ปลอม IP ส่ง Echo Request\n<span class='highlight'>2. UDP Flood</span>\n<span class='highlight'>3. SYN Flood</span> — ใช้ TCP 3-way handshake โจมตี" },
+  { ch:9, q:"ARP Poisoning vs DNS Vulnerabilities", a:"<span class='highlight'>ARP Poisoning</span> = ส่ง ARP ปลอม ทำให้ traffic ไปหา hacker\n<span class='highlight'>DNS Poisoning</span> = แก้ไข DNS cache — user ไปเครื่อง hacker แทนเครื่องจริง" },
+  { ch:9, q:"Replay Attack vs Session Hijacking", a:"<span class='highlight'>Replay</span> = capture ข้อมูล (เช่น password) แล้วเอาไปใช้ใหม่\n<span class='highlight'>Session Hijacking</span> = สวมรอย session id ของ user — เป็น user คนนั้นทันที" },
+
+  // ----- Ch 10 Wireless -----
+  { ch:10, q:"Rogue AP vs Evil Twin", a:"<span class='highlight'>Rogue AP</span> = AP เถื่อน — user ติดตั้งเอง ไม่ผ่านการตั้งค่า security\n<span class='highlight'>Evil Twin</span> = AP ปลอมที่จงใจตั้ง SSID เหมือนของจริง (เช่น 'Airport WiFi')" },
+  { ch:10, q:"Bluejacking vs Bluesnarfing", a:"<span class='highlight'>Bluejacking</span> = ส่ง Message ขยะไปอุปกรณ์ที่เปิด Bluetooth\n<span class='highlight'>Bluesnarfing</span> = เข้าถึง <span class='highlight'>ไฟล์ข้อมูล</span>ของอุปกรณ์ Bluetooth (เบอร์โทร รูปภาพ ปฏิทิน) — แต่โทรไม่ได้" },
+  { ch:10, q:"WEP / WPA / WPA2", a:"<span class='highlight'>WEP</span> = Wired Equivalent Privacy (เก่า/ไม่ปลอดภัย)\n<span class='highlight'>WPA</span> = Wi-Fi Protected Access (ปรับปรุง)\n<span class='highlight'>WPA2</span> = ใช้ AES (มาตรฐานปัจจุบัน)\n<span class='highlight'>WPS</span> = ใช้ PIN — มีช่องโหว่" },
+  { ch:10, q:"War Driving vs War Chalking", a:"<span class='highlight'>War Driving</span> = ขับรถวนรอบเมืองเพื่อหา Wireless Network ที่มีช่องโหว่\n<span class='highlight'>War Chalking</span> = ใช้ชอล์คทำสัญลักษณ์ที่หา wifi เปิดได้" },
+
+  // ----- Ch 11 Policies -----
+  { ch:11, q:"องค์ประกอบของ Security Policy 4 ส่วน", a:"<span class='highlight'>1. Policy Statement</span> ภาพรวม/ขอบเขต\n<span class='highlight'>2. Standards</span> มาตรฐานที่ใช้\n<span class='highlight'>3. Guidelines</span> แนวทางปฏิบัติ\n<span class='highlight'>4. Procedures</span> กระบวนการ/คู่มือ" },
+  { ch:11, q:"7 ประเภทของ Security Policy", a:"<span class='highlight'>1. AUP</span> Acceptable Use Policy\n<span class='highlight'>2. Privacy Policy</span>\n<span class='highlight'>3. Audit Policy</span>\n<span class='highlight'>4. Extranet Policy</span>\n<span class='highlight'>5. Password Policy</span>\n<span class='highlight'>6. Wireless Standards Policy</span>\n<span class='highlight'>7. Social Media Policy</span>" },
+
+  // ----- Ch 12 ทร. -----
+  { ch:12, q:"นโยบาย รปภ.สารสนเทศ ทร. ฉบับใด?", a:"<span class='highlight'>พ.ศ.2568</span>\nออกโดยกองทัพเรือ\nต่อยอดจากระเบียบ ทร. 2554\nครอบคลุมการดูแลรักษาความมั่นคงปลอดภัยสารสนเทศของหน่วยงานต่างๆ ใน ทร." },
+  { ch:12, q:"ระเบียบ ทร. การรักษาความปลอดภัยระบบสารสนเทศ ฉบับใด?", a:"<span class='highlight'>พ.ศ.2554</span>\nระเบียบกองทัพเรือว่าด้วยการรักษาความปลอดภัยระบบสารสนเทศ\nครอบคลุม IT security framework ของ ทร." },
+  { ch:12, q:"CISO ย่อมาจากอะไร?", a:"<span class='highlight'>Chief Information Security Officer</span>\n— เจ้าหน้าที่ความปลอดภัยสารสนเทศระดับสูง\nรับผิดชอบกำหนดนโยบายและดำเนินการด้าน IT Security ขององค์กร" },
+  { ch:12, q:"CEO ในนโยบาย ทร.2568 หมายถึง?", a:"<span class='highlight'>Chief Executive Officer</span>\n— ผู้บริหารระดับสูงสุด\nในบริบท ทร. = ผู้บัญชาการทหารเรือ\nรับผิดชอบสูงสุดในการกำหนดและบังคับใช้นโยบาย" },
+  { ch:12, q:"แผน C4ISR ของ ทร. ฉบับใด?", a:"<span class='highlight'>พ.ศ.2566</span>\nแผนการรับมือภัยคุกคามทางไซเบอร์ C4ISR\n(Command, Control, Communications, Computers, Intelligence, Surveillance, Reconnaissance)" },
+
+  // ----- Ch 13 กฎหมายไซเบอร์ไทย -----
+  { ch:13, q:"พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ ฉบับใด?", a:"<span class=\'highlight\'>พ.ศ.2562</span>\nมีผลใช้บังคับ <span class=\'highlight\'>28 พฤษภาคม 2562</span>\nCybersecurity Act B.E. 2562 (2019)" },
+  { ch:13, q:"สกมช. ย่อมาจากอะไร?", a:"<span class=\'highlight\'>สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ</span>\nNational Cyber Security Agency (NCSA)\nหน่วยงานหลักด้านไซเบอร์ของไทย" },
+  { ch:13, q:"กมช. vs กกม. ต่างกันอย่างไร?", a:"<span class=\'highlight\'>กมช.</span> = NCSC คณะกรรมการ — กำหนดนโยบาย\n<span class=\'highlight\'>กกม.</span> = CRC คณะกรรมการกำกับดูแล — กำกับการปฏิบัติ" },
+  { ch:13, q:"ThaiCERT คืออะไร?", a:"<span class=\'highlight\'>Thailand Computer Emergency Response Team</span>\nศูนย์ประสานการรักษาความมั่นคงปลอดภัยระบบคอมพิวเตอร์แห่งชาติ\nก่อตั้งตามประกาศ กมช. <span class=\'highlight\'>พ.ศ.2564</span>" },
+  { ch:13, q:"CII คืออะไร?", a:"<span class=\'highlight\'>Critical Information Infrastructure</span>\nหน่วยงานโครงสร้างพื้นฐานสำคัญทางสารสนเทศ\nเช่น พลังงาน การเงิน คมนาคม สาธารณสุข ราชการ" },
+  { ch:13, q:"แผนชาติด้านไซเบอร์ — ปีใด?", a:"นโยบายและแผนปฏิบัติการว่าด้วยการรักษาความมั่นคงปลอดภัยไซเบอร์\n<span class=\'highlight\'>พ.ศ.2565-2570</span>\nออกโดย กมช. ครอบคลุม 5 ปี" },
+  { ch:13, q:"กฎหมายไซเบอร์ไทย — ฉบับใหญ่อื่นๆ", a:"<span class=\'highlight\'>พ.ร.บ.คอมพิวเตอร์ พ.ศ.2550</span> (ฉบับ 2 พ.ศ.2560)\n<span class=\'highlight\'>PDPA</span> — พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ.2562\n<span class=\'highlight\'>พ.ร.บ.ธุรกรรมทางอิเล็กทรอนิกส์</span> พ.ศ.2544" },
+
+  // ----- Ch 14 Penetration Testing -----
+  { ch:14, q:"5 Phases ของ Penetration Testing (NIST)", a:"<span class=\'highlight\'>1. Reconnaissance</span> รวบรวมข้อมูล (OSINT)\n<span class=\'highlight\'>2. Scanning</span> สแกนระบบ\n<span class=\'highlight\'>3. Vulnerability Analysis</span> หาช่องโหว่\n<span class=\'highlight\'>4. Exploitation</span> ใช้ประโยชน์\n<span class=\'highlight\'>5. Reporting</span> สรุปรายงาน" },
+  { ch:14, q:"3 ประเภท Pentest แบ่งตามข้อมูลที่รู้", a:"<span class=\'highlight\'>Black Box</span> — ไม่มีข้อมูล เหมือน hacker จริง\n<span class=\'highlight\'>White Box</span> — มีข้อมูลครบ\n<span class=\'highlight\'>Gray Box</span> — มีข้อมูลบางส่วน" },
+  { ch:14, q:"OSINT คืออะไร?", a:"<span class=\'highlight\'>Open Source Intelligence</span>\nรวบรวมข้อมูลจากแหล่งสาธารณะ\nGoogle, Whois, Shodan, Social Media, DNS records\nขั้นตอนแรกของ Reconnaissance" },
+  { ch:14, q:"Tools ที่ใช้ใน Pentest", a:"<span class=\'highlight\'>Nmap</span> — Port scanning\n<span class=\'highlight\'>Metasploit</span> — Exploitation framework\n<span class=\'highlight\'>Burp Suite</span> — Web testing\n<span class=\'highlight\'>Wireshark</span> — Packet analyzer\n<span class=\'highlight\'>Aircrack-ng</span> — WiFi" },
+  { ch:14, q:"Post-Exploitation ทำอะไร?", a:"หลังเข้าถึงสำเร็จ:\n• <span class=\'highlight\'>Privilege Escalation</span> ยกระดับสิทธิ์\n• <span class=\'highlight\'>Lateral Movement</span> เคลื่อนตัวในเครือข่าย\n• <span class=\'highlight\'>Persistence</span> ตั้ง Backdoor\n• <span class=\'highlight\'>Cover Tracks</span> ลบร่องรอย" },
+  { ch:14, q:"OWASP Top 10 — Web App", a:"10 ช่องโหว่ web app ยอดฮิต:\n1. <span class=\'highlight\'>Injection</span> (SQL/NoSQL)\n2. Broken Authentication\n3. Sensitive Data Exposure\n4. XXE\n5. Broken Access Control\n6. Security Misconfiguration\n7. XSS\n8. Insecure Deserialization\n9. Known Vulnerabilities\n10. Insufficient Logging" }
+];
+
+const quizData = [
+  // ===== Ch 1 CIA Triad =====
+  { ch:1, q:"CIA Triad ในการรักษาความปลอดภัย ประกอบด้วยอะไร?", opts:["Confidentiality, Integrity, Availability","Confidentiality, Identity, Authentication","Control, Integrity, Audit","Confidence, Information, Access"], ans:0, exp:"CIA Triad = Confidentiality (ความลับ), Integrity (ความถูกต้อง), Availability (ความพร้อมใช้)" },
+  { ch:1, q:"\"Confidentiality\" หมายความว่าอย่างไร?", opts:["ข้อมูลถูกต้อง","ข้อมูลพร้อมใช้","ข้อมูลเข้าถึงได้เฉพาะผู้มีสิทธิ","ข้อมูลถูกสำรอง"], ans:2, exp:"Confidentiality = ความลับ — ข้อมูลเข้าถึงได้เฉพาะผู้ที่มีสิทธิเท่านั้น" },
+  { ch:1, q:"\"Integrity\" ในความปลอดภัยข้อมูลหมายว่าอย่างไร?", opts:["ความลับ","ความถูกต้องของข้อมูล (ไม่ถูกแก้ไข)","ความพร้อมใช้","ความเร็ว"], ans:1, exp:"Integrity = ความถูกต้องของข้อมูล — ตรวจสอบว่าถูกแก้ไข/ผิดเพี้ยนหรือไม่ (ใช้ Hashing ตรวจ)" },
+  { ch:1, q:"Risk vs Threat vs Vulnerability — Vulnerability คืออะไร?", opts:["ความเสี่ยง","ภัยคุกคาม","ช่องโหว่ที่เป็นสาเหตุให้ถูกโจมตี","การโจมตี"], ans:2, exp:"Vulnerability = ช่องโหว่ — สาเหตุที่ทำให้ถูกโจมตี เช่น Unsecured Router (ไม่ได้ตั้ง security)" },
+  { ch:1, q:"Goals of Security 3 ประการ?", opts:["Plan/Do/Check","Prevention/Detection/Recovery","Confidentiality/Integrity/Availability","Identify/Protect/Detect"], ans:1, exp:"3 Goals: Prevention (ป้องกัน), Detection (ตรวจจับ), Recovery (กู้คืน)" },
+
+  // ===== Ch 2 Threats =====
+  { ch:2, q:"ภัยคุกคามแบ่งเป็นกี่ประเภทหลัก (CompTIA)?", opts:["3","4","5","7"], ans:2, exp:"5 ประเภท: Changes to Information, Interruption of Services, Interruption of Access, Damage to Hardware, Damage to Facilities" },
+  { ch:2, q:"การโจมตีแบบ DoS (Denial of Service) อยู่ในประเภทใด?", opts:["Changes to Information","Interruption of Services","Damage to Hardware","Damage to Facilities"], ans:1, exp:"DoS = ทำให้ระบบไม่สามารถให้บริการได้ → Interruption of Services" },
+  { ch:2, q:"ภัยคุกคามที่เกิดจากความไม่ระมัดระวังของเจ้าหน้าที่ ลดด้วยวิธีใด?", opts:["ตัดอินเทอร์เน็ต","Awareness Training อบรมความตระหนัก","ติดตั้ง Antivirus","ใช้ Firewall"], ans:1, exp:"ภัยจากความไม่ตั้งใจ — ลดด้วย Awareness Training (อบรมความตระหนัก)" },
+
+  // ===== Ch 3 Access Control =====
+  { ch:3, q:"Access Control 4 รูปแบบหลัก?", opts:["MAC, DAC, RBAC, Rule-Based","MAC, DNS, RBAC, RAID","SOC, NOC, MAC, RBAC","ACL, MAC, DAC, IDS"], ans:0, exp:"4 รูปแบบ: MAC (Mandatory), DAC (Discretionary), RBAC (Role-Based), Rule-Based" },
+  { ch:3, q:"Access Control แบบใดเข้มงวดที่สุด?", opts:["DAC","MAC","RBAC","Rule-Based"], ans:1, exp:"MAC (Mandatory Access Control) = เข้มงวดที่สุด — ใช้กับข้อมูลที่แบ่งระดับชั้นความสำคัญ" },
+  { ch:3, q:"Information Sensitivity 4 ระดับ?", opts:["Top Secret/Secret/Confidential/Public","Top Secret/Confidential/Internal Use/Public","Critical/High/Medium/Low","Red/Orange/Yellow/Green"], ans:1, exp:"4 ระดับ: Top Secret, Confidential, Internal Use, Public" },
+  { ch:3, q:"การควบคุมการเข้าถึงตามบทบาทหน้าที่ (Job Description) คือ?", opts:["MAC","DAC","RBAC","Rule-Based"], ans:2, exp:"RBAC (Role-Based Access Control) = ตามบทบาทหน้าที่ความรับผิดชอบ" },
+
+  // ===== Ch 4 Authentication =====
+  { ch:4, q:"\"ลายนิ้วมือ\" เป็น Authentication Factor ประเภทใด?", opts:["Something you have","Something you know","Something you are","Somewhere you are"], ans:2, exp:"Something you are = ลักษณะทางชีวภาพ (ลายนิ้วมือ ม่านตา ใบหน้า)" },
+  { ch:4, q:"\"รหัสผ่าน/PIN\" เป็น Authentication Factor ประเภทใด?", opts:["Something you have","Something you know","Something you are","Something you do"], ans:1, exp:"Something you know = สิ่งที่รู้ (รหัสผ่าน, PIN, secret question)" },
+  { ch:4, q:"\"บัตรประจำตัว/กุญแจ\" เป็น Authentication Factor ประเภทใด?", opts:["Something you have","Something you know","Something you are","Something you do"], ans:0, exp:"Something you have = สิ่งที่มี (บัตร กุญแจ token)" },
+  { ch:4, q:"Multi-factor Authentication (MFA) คืออะไร?", opts:["พิสูจน์ตัวตนวิธีเดียว","พิสูจน์ตัวตนด้วยหลายวิธี","พิสูจน์ 2 ฝ่าย","ไม่พิสูจน์ตัวตน"], ans:1, exp:"MFA = พิสูจน์ตัวตนด้วยหลายวิธี (เช่น password + OTP) | Mutual = 2 ฝ่ายพิสูจน์ซึ่งกัน" },
+  { ch:4, q:"Identification → Authentication → Authorization → Accounting เรียกว่า?", opts:["AAAA","CIA","CIO","RSVP"], ans:0, exp:"AAAA หรือ AAA — กระบวนการรักษาความปลอดภัยพื้นฐาน Identification, Authentication, Authorization, Accounting" },
+
+  // ===== Ch 5 Cryptography =====
+  { ch:5, q:"AES, DES, 3DES เป็นการเข้ารหัสแบบใด?", opts:["Asymmetric","Symmetric","Hashing","Steganography"], ans:1, exp:"AES, DES, 3DES, Blowfish, RC4-6 = Symmetric Encryption (ใช้กุญแจตัวเดียว)" },
+  { ch:5, q:"RSA, ECC เป็นการเข้ารหัสแบบใด?", opts:["Symmetric","Asymmetric (Public/Private Key)","Hashing","ไม่ใช่ encryption"], ans:1, exp:"RSA, DH, ECC, DHE, ECDHE = Asymmetric Encryption (ใช้คู่ Public/Private Key)" },
+  { ch:5, q:"MD5, SHA, NTLM เป็นการเข้ารหัสประเภทใด?", opts:["Symmetric","Asymmetric","Hashing (One-way)","Stream Cipher"], ans:2, exp:"MD5, SHA, NTLM, RIPEMD, HMAC = Hashing (เข้ารหัสทางเดียว) — ผลลัพธ์เรียก Digest ใช้ตรวจ Integrity" },
+  { ch:5, q:"Asymmetric Encryption — ส่งข้อมูลใช้ Key ใดเข้ารหัส?", opts:["Private Key ของผู้ส่ง","Public Key ของผู้รับ","Private Key ของผู้รับ","Public Key ของผู้ส่ง"], ans:1, exp:"ส่งข้อมูล → เข้ารหัสด้วย Public Key ของผู้รับ → ผู้รับถอดด้วย Private Key ของตน | Digital Signature ใช้ Private ของผู้ส่ง" },
+  { ch:5, q:"Steganography คือการทำอะไร?", opts:["เข้ารหัสข้อมูล","อำพรางข้อมูลในสื่ออื่น","สร้างกุญแจ","ลายเซ็นดิจิทัล"], ans:1, exp:"Steganography = อำพรางข้อมูลในสื่ออื่น เช่น รูปภาพ เสียง วิดีโอ — ทำให้มองไม่เห็นว่ามีข้อมูล" },
+  { ch:5, q:"Digital Signature ใช้สิ่งใดในการสร้าง?", opts:["Asymmetric + Hashing","Symmetric เท่านั้น","Hashing เท่านั้น","Public Key ของผู้รับ"], ans:0, exp:"Digital Signature = ใช้ Asymmetric (Private Key ของผู้ส่ง) + Hashing (Hash ข้อความ) ร่วมกัน" },
+
+  // ===== Ch 6 Practices =====
+  { ch:6, q:"\"Implicit Deny\" คืออะไร?", opts:["อนุญาตทุกอย่างเป็นค่าเริ่มต้น","หากไม่ได้ประกาศสิทธิ ให้ถือว่าไม่มีสิทธิ","อนุญาตเฉพาะ Admin","ปฏิเสธทุกอย่าง"], ans:1, exp:"Implicit Deny = หากไม่ได้ประกาศว่ามีสิทธิใด ให้ถือว่าไม่มีสิทธิ — เป็นหลักการพื้นฐานของ Firewall" },
+  { ch:6, q:"\"Least Privilege\" หมายความว่าอย่างไร?", opts:["ให้สิทธิทุกคนเท่ากัน","ให้สิทธิน้อยที่สุดเท่าที่จำเป็น","ห้ามมีสิทธิ","ให้ Admin สิทธิเยอะที่สุด"], ans:1, exp:"Least Privilege = ให้สิทธิน้อยที่สุดเท่าที่จำเป็นต่องาน — ลดความเสียหายเมื่อบัญชีถูกขโมย" },
+  { ch:6, q:"\"Separation of Duties\" หมายว่าอะไร?", opts:["แบ่งงานตามแผนก","แบ่งอำนาจหน้าที่ — ไม่ให้คนเดียวทำได้ทุกอย่าง","แยกที่ทำงาน","แยกห้อง"], ans:1, exp:"SoD = แบ่งอำนาจหน้าที่ไม่ให้คนเดียวทำได้ทุกอย่าง เช่น คนอนุมัติ ≠ คนเบิก ≠ คนตรวจสอบ" },
+  { ch:6, q:"\"Mandatory Vacation\" มีจุดประสงค์อะไร?", opts:["ให้พักผ่อน","ตรวจสอบการปฏิบัติงานในช่วงไม่อยู่","ลดงาน","พัฒนาบุคลากร"], ans:1, exp:"บังคับให้หยุดพักผ่อน เพื่อให้สามารถตรวจสอบการปฏิบัติงานในช่วงที่ไม่อยู่ได้" },
+
+  // ===== Ch 7 Social Engineering =====
+  { ch:7, q:"\"Phishing\" คือการโจมตีแบบใด?", opts:["โจมตีเครือข่าย","Social Engineering — ส่ง Link หลอก","ติดมัลแวร์","DoS"], ans:1, exp:"Phishing = ตกเบ็ดทาง Social Engineering — ส่ง Link หลอกให้เหยื่อกรอกข้อมูล" },
+  { ch:7, q:"\"Whaling\" คืออะไร?", opts:["ส่งเมล์ก่อกวน","Phishing เป้าหมายผู้บริหารระดับสูง","Phishing ทั่วไป","Phishing ผ่าน SMS"], ans:1, exp:"Whaling = Phishing เป้าหมายผู้บริหารระดับสูง (Whale = ปลาวาฬ) | Spear = กลุ่มเฉพาะ" },
+  { ch:7, q:"\"Vishing\" ใช้สื่อใดเป็นช่องทาง?", opts:["Email","SMS","เสียง/โทรศัพท์","เว็บไซต์"], ans:2, exp:"Vishing = Voice Phishing — ใช้เสียง/โทรศัพท์เป็นสื่อ | Smishing = ใช้ SMS" },
+  { ch:7, q:"\"Tailgating\" คืออะไร?", opts:["ขับรถตามท้าย","แอบตามหลังเข้าโดยไม่มีสิทธิ","แอบดูข้ามไหล่","หาข้อมูลในถังขยะ"], ans:1, exp:"Tailgating = แอบตามหลังคนที่มีสิทธิเข้าประตู โดยตัวเองไม่มีสิทธิ" },
+  { ch:7, q:"\"Pharming\" ต่างจาก Phishing อย่างไร?", opts:["เหมือนกัน","Pharming ส่ง Link จริงแต่ Redirect","Phishing ใช้เสียง","Pharming ใช้ SMS"], ans:1, exp:"Pharming = ส่ง Link จริงให้คลิก แต่ DNS Poisoning ทำให้ Redirect ไปเครื่อง hacker" },
+
+  // ===== Ch 8 Malware =====
+  { ch:8, q:"Virus vs Worm ต่างกันอย่างไร?", opts:["เหมือนกัน","Virus ต้อง Execute, Worm แพร่เองผ่านเครือข่าย","Virus แพร่เร็วกว่า","Worm ติดไฟล์"], ans:1, exp:"Virus = ใช้ไฟล์เป็นสื่อ ต้อง Execute | Worm = แพร่กระจายเองผ่านเครือข่าย ไม่ต้องคนคลิก" },
+  { ch:8, q:"\"Ransomware\" คือมัลแวร์ประเภทใด?", opts:["ขโมยข้อมูล","เรียกค่าไถ่ — เข้ารหัสไฟล์","แฝงตัวขโมยรหัส","ทำลายฮาร์ดแวร์"], ans:1, exp:"Ransomware = เข้ารหัสไฟล์เหยื่อ บังคับจ่ายเงินเพื่อถอดรหัส (เช่น WannaCry)" },
+  { ch:8, q:"\"Trojan Horse\" ทำงานอย่างไร?", opts:["แพร่เองทาง email","แอบเข้ามาเปิด Backdoor ให้ Hacker","ขยะอีเมล","สร้างโฆษณา"], ans:1, exp:"Trojan = ปลอมตัวเป็นโปรแกรมดี เข้ามาเพื่อหาช่องโหว่/เปิด Backdoor" },
+  { ch:8, q:"\"Botnet\" คืออะไร?", opts:["1 เครื่องโดนแฮก","กลุ่มเครื่องติดมัลแวร์ ถูกควบคุมไปโจมตี (DDoS)","ข้อมูลโดนเข้ารหัส","ป้องกันไวรัส"], ans:1, exp:"Botnet = กลุ่มเครื่องที่ติดมัลแวร์ ถูกควบคุมไปโจมตี (DDoS) | เครื่องที่ถูกใช้เรียก Zombie" },
+  { ch:8, q:"\"Logic Bomb\" คืออะไร?", opts:["ระเบิดจริง","ระเบิดเวลาในระบบ — Execute เมื่อเงื่อนไขเกิด","ไวรัสแพร่เร็ว","Worm"], ans:1, exp:"Logic Bomb = ระเบิดเวลา — สร้าง Logic ทิ้งไว้ กำหนดเวลาที่จะ Execute" },
+  { ch:8, q:"\"Polymorphic Virus\" คืออะไร?", opts:["ไวรัสปกติ","ไวรัสที่เปลี่ยน/สำเนาตัวเองได้หลายรูปแบบ","Worm ใหม่","Backdoor"], ans:1, exp:"Polymorphic = เปลี่ยน/สำเนาตัวเองหลายรูปแบบ — ยากต่อการตรวจจับโดย AV" },
+
+  // ===== Ch 9 Network Threats =====
+  { ch:9, q:"DoS vs DDoS ต่างกันอย่างไร?", opts:["DoS เร็วกว่า","DoS = 1 เครื่อง, DDoS = หลายเครื่อง (Botnet)","DDoS ป้องกันง่ายกว่า","ไม่ต่างกัน"], ans:1, exp:"DoS = 1 เครื่องโจมตี | DDoS = Distributed (หลายเครื่อง) ใช้ Botnet โจมตีพร้อมกัน" },
+  { ch:9, q:"\"Man-in-the-Middle (MITM)\" คือการโจมตีแบบใด?", opts:["โจมตีจาก SQL","Hacker เข้ามาอยู่ตรงกลาง 2 ฝ่าย","DoS","Phishing"], ans:1, exp:"MITM = Hacker อยู่ตรงกลางระหว่าง user 2 ฝ่าย — ทุกอย่างผ่าน hacker" },
+  { ch:9, q:"SYN Flood ใช้หลักการของอะไรในการโจมตี?", opts:["UDP","TCP 3-way handshake","ICMP","DNS"], ans:1, exp:"SYN Flood = ใช้ TCP 3-way handshake โจมตี — ส่ง SYN จำนวนมาก ทำให้ server ไม่สามารถ SYN-ACK กลับได้" },
+  { ch:9, q:"\"Replay Attack\" คือการโจมตีแบบใด?", opts:["DoS","Capture data แล้วเล่นซ้ำ (เช่น password)","ส่ง email phishing","ติดไวรัส"], ans:1, exp:"Replay = ใช้ data ที่ capture ได้ไปเลียนแบบการเข้าระบบ เช่น capture password มาแล้ว log in" },
+
+  // ===== Ch 10 Wireless =====
+  { ch:10, q:"\"Rogue Access Point\" คืออะไร?", opts:["AP ของบริษัท","AP เถื่อน — user ติดตั้งเอง ไม่ผ่าน security","AP มาตรฐาน","Router"], ans:1, exp:"Rogue AP = AP เถื่อนที่ user ติดตั้งเอง — ไม่ได้ผ่านการตั้งค่า security เป็นช่องโหว่" },
+  { ch:10, q:"\"Evil Twin\" คือ?", opts:["ฝาแฝดร้าย","AP ปลอมที่ตั้ง SSID เหมือนของจริง","Virus 2 ตัว","Hacker คู่"], ans:1, exp:"Evil Twin = ตั้ง AP ใหม่ให้ SSID เหมือนของจริง (เช่น Airport WiFi) — ดักผู้ใช้ที่ connect ผิด" },
+  { ch:10, q:"Bluejacking vs Bluesnarfing — Bluesnarfing ทำอะไร?", opts:["ส่ง Message ขยะ","เข้าถึงไฟล์ข้อมูล (เบอร์โทร รูป ปฏิทิน)","โทรศัพท์ฟรี","ปิด Bluetooth"], ans:1, exp:"Bluesnarfing = เข้าถึงไฟล์ข้อมูลในอุปกรณ์ Bluetooth | Bluejacking = ส่ง Message ขยะเฉยๆ" },
+
+  // ===== Ch 11 Policies =====
+  { ch:11, q:"องค์ประกอบของ Security Policy 4 ส่วน?", opts:["Plan/Do/Check/Act","Policy/Standard/Guideline/Procedure","CIA/AAA/MAC/DAC","Risk/Threat/Vuln/Attack"], ans:1, exp:"4 องค์ประกอบ: Policy Statement (ภาพรวม), Standards (มาตรฐาน), Guidelines (แนวทาง), Procedures (กระบวนการ)" },
+  { ch:11, q:"\"AUP\" ย่อมาจากอะไร?", opts:["Access Use Policy","Acceptable Use Policy","Authentication Use Protocol","Audit Use Procedure"], ans:1, exp:"AUP = Acceptable Use Policy — ข้อห้าม/ข้อจำกัดในการใช้ทรัพย์สินขององค์กร" },
+
+  // ===== Ch 12 ทร. =====
+  { ch:12, q:"นโยบาย รปภ.สารสนเทศ ทร. ฉบับล่าสุด?", opts:["พ.ศ.2554","พ.ศ.2563","พ.ศ.2566","พ.ศ.2568"], ans:3, exp:"นโยบายและแนวปฏิบัติในการรักษาความมั่นคงปลอดภัยสารสนเทศของกองทัพเรือ พ.ศ.2568" },
+  { ch:12, q:"ระเบียบ ทร. การรักษาความปลอดภัยระบบสารสนเทศ ฉบับใด?", opts:["พ.ศ.2545","พ.ศ.2554","พ.ศ.2563","พ.ศ.2568"], ans:1, exp:"ระเบียบกองทัพเรือว่าด้วยการรักษาความปลอดภัยระบบสารสนเทศ พ.ศ.2554" },
+  { ch:12, q:"CISO ย่อมาจากอะไร?", opts:["Chief Information Security Officer","Chief Internet Security Officer","Computer Information Security Officer","Cyber Information Security Officer"], ans:0, exp:"CISO = Chief Information Security Officer — เจ้าหน้าที่ความปลอดภัยสารสนเทศระดับสูง" },
+  { ch:12, q:"แผน C4ISR ของ ทร. ฉบับใด?", opts:["พ.ศ.2554","พ.ศ.2563","พ.ศ.2566","พ.ศ.2568"], ans:2, exp:"แผนการรับมือภัยคุกคามทางไซเบอร์ C4ISR พ.ศ.2566" },
+  { ch:12, q:"CompTIA Security+ มีกี่หน่วยการเรียน?", opts:["6","8","10","12"], ans:2, exp:"CompTIA Security+ = 10 Modules: Security Fundamentals, Threats/Vulnerabilities, Data/App/Host, Network, Access Control, Certificates, Compliance, Risk, Incidents, Business Continuity" },
+
+  // ===== Ch 13 กฎหมายไซเบอร์ไทย =====
+  { ch:13, q:"พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ ฉบับใด?", opts:["พ.ศ.2550","พ.ศ.2560","พ.ศ.2562","พ.ศ.2565"], ans:2, exp:"พ.ร.บ.การรักษาความมั่นคงปลอดภัยไซเบอร์ พ.ศ.2562 — มีผลใช้บังคับ 28 พฤษภาคม 2562" },
+  { ch:13, q:"พ.ร.บ.ไซเบอร์ พ.ศ.2562 มีผลใช้บังคับวันใด?", opts:["1 มกราคม 2562","28 พฤษภาคม 2562","1 ตุลาคม 2562","31 ธันวาคม 2562"], ans:1, exp:"มีผลใช้บังคับตั้งแต่ 28 พฤษภาคม 2562" },
+  { ch:13, q:"\"สกมช.\" ย่อมาจากอะไร?", opts:["สำนักงานความมั่นคงคอมพิวเตอร์","สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ","สำนักงานกำกับมาตรฐานไซเบอร์","สำนักงานคุ้มครองมั่นคงไซเบอร์"], ans:1, exp:"สกมช. = สำนักงานคณะกรรมการการรักษาความมั่นคงปลอดภัยไซเบอร์แห่งชาติ | NCSA" },
+  { ch:13, q:"\"ThaiCERT\" ก่อตั้งตามประกาศ กมช. ฉบับใด?", opts:["พ.ศ.2562","พ.ศ.2563","พ.ศ.2564","พ.ศ.2565"], ans:2, exp:"ThaiCERT ก่อตั้งตามประกาศ กมช. พ.ศ.2564" },
+  { ch:13, q:"\"CII\" หมายถึงอะไร?", opts:["Cyber Information Institute","Critical Information Infrastructure","Computer Internet Inspector","Communication Intelligence Index"], ans:1, exp:"CII = Critical Information Infrastructure — โครงสร้างพื้นฐานสำคัญทางสารสนเทศ" },
+  { ch:13, q:"นโยบายและแผนปฏิบัติการไซเบอร์ของไทย ครอบคลุมช่วงปีใด?", opts:["2562-2566","2563-2568","2565-2570","2566-2575"], ans:2, exp:"นโยบายและแผนปฏิบัติการ พ.ศ.2565-2570 (5 ปี)" },
+  { ch:13, q:"กมช. vs กกม. ต่างกันอย่างไร?", opts:["เหมือนกัน","กมช.=นโยบาย, กกม.=กำกับดูแล","กมช.=ตำรวจ, กกม.=ทหาร","กมช.=ใหม่, กกม.=เก่า"], ans:1, exp:"กมช. = NCSC (กำหนดนโยบาย) | กกม. = CRC (กำกับดูแล)" },
+  { ch:13, q:"พ.ร.บ.คอมพิวเตอร์ฉบับแรกของไทย พ.ศ.ใด?", opts:["พ.ศ.2540","พ.ศ.2550","พ.ศ.2560","พ.ศ.2562"], ans:1, exp:"พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ.2550 (ฉบับ 2 พ.ศ.2560)" },
+  { ch:13, q:"PDPA ของไทย ฉบับใด?", opts:["พ.ศ.2550","พ.ศ.2560","พ.ศ.2562","พ.ศ.2565"], ans:2, exp:"PDPA = พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ.2562 (เริ่มบังคับใช้ 1 มิ.ย.2565)" },
+  { ch:13, q:"มาตรฐาน Cloud Cybersecurity ของไทย ฉบับใด?", opts:["พ.ศ.2562","พ.ศ.2564","พ.ศ.2566","พ.ศ.2567"], ans:3, exp:"ประกาศ กมช. มาตรฐานด้าน รปภ.ไซเบอร์ระบบคลาวด์ พ.ศ.2567" },
+
+  // ===== Ch 14 Penetration Testing =====
+  { ch:14, q:"5 Phases ของ Penetration Testing เริ่มต้นด้วยอะไร?", opts:["Exploitation","Reconnaissance","Reporting","Scanning"], ans:1, exp:"5 Phases: 1.Reconnaissance → 2.Scanning → 3.Vulnerability Analysis → 4.Exploitation → 5.Reporting" },
+  { ch:14, q:"\"Black Box\" Pentest หมายถึงอะไร?", opts:["มีข้อมูลครบ","ไม่มีข้อมูลก่อน เหมือน hacker จริง","มีข้อมูลบางส่วน","ทดสอบกล่องดำ"], ans:1, exp:"Black Box = ไม่มีข้อมูลภายในก่อน — จำลองสถานการณ์ hacker จริง" },
+  { ch:14, q:"\"OSINT\" คืออะไร?", opts:["Open Source Internet Tools","Open Source Intelligence","Online Security Inspector Network","Operation Security Intelligence"], ans:1, exp:"OSINT = Open Source Intelligence — รวบรวมข้อมูลจากแหล่งสาธารณะ" },
+  { ch:14, q:"Tool ใดใช้ Port Scanning เป็นหลัก?", opts:["Wireshark","Nmap","Burp Suite","Aircrack-ng"], ans:1, exp:"Nmap = Network Mapper — Port/Service scanning ที่ใช้บ่อยที่สุด" },
+  { ch:14, q:"\"Metasploit\" คือ?", opts:["Web app scanner","Exploitation framework","WiFi cracker","Network sniffer"], ans:1, exp:"Metasploit = Exploitation framework" },
+  { ch:14, q:"\"Burp Suite\" ใช้ทดสอบอะไร?", opts:["WiFi","Web Application","Database","Mobile App"], ans:1, exp:"Burp Suite = Web Application security testing tool" },
+  { ch:14, q:"OWASP Top 10 อันดับ 1 ปัจจุบันคือ?", opts:["XSS","Injection (SQL/NoSQL)","Broken Authentication","CSRF"], ans:1, exp:"Injection (SQL/NoSQL/LDAP) เป็นช่องโหว่ web อันดับต้นๆ ของ OWASP Top 10" },
+  { ch:14, q:"Post-Exploitation Phase ทำอะไรเป็นหลัก?", opts:["รวบรวมข้อมูล","สแกนระบบ","Privilege Escalation, Lateral Movement, Persistence","เขียนรายงาน"], ans:2, exp:"Privilege Escalation, Lateral Movement, Persistence, Data Exfiltration, Cover Tracks" },
+  { ch:14, q:"\"NIST SP 800-115\" คือคู่มือเรื่องอะไร?", opts:["Web design","Information Security Testing & Assessment","Cloud computing","Network architecture"], ans:1, exp:"NIST SP 800-115 = Technical Guide to Information Security Testing and Assessment" },
+  { ch:14, q:"WPS Attack ใช้เทคนิคใด?", opts:["Brute Force PIN","SQL Injection","Buffer Overflow","Phishing"], ans:0, exp:"WPS ใช้ PIN 8 หลัก — Reaver/Pixie Dust ใช้ Brute Force PIN" }
+];
+
+const referenceData = [
+  { title:"🛡️ CIA Triad — หัวใจของความปลอดภัย", rows:[
+    ["C ⭐","Confidentiality — ความลับ"],
+    ["I ⭐","Integrity — ความถูกต้อง"],
+    ["A ⭐","Availability — ความพร้อมใช้"],
+    ["💡","ทุก Security เริ่มต้นจาก CIA"]
+  ]},
+  { title:"🔄 Information Security Cycle 7 ขั้น", rows:[
+    ["1","Planning"],
+    ["2","Policy Enforcement & Implementation"],
+    ["3","Monitor & Manage"],
+    ["4","Intrusion Detection"],
+    ["5","Security Assessment"],
+    ["6","Threat & Risk Analysis"],
+    ["7","Security Policy Creation"]
+  ]},
+  { title:"⚠️ ภัยคุกคาม 5 ประเภท", rows:[
+    ["1","Changes to Information — แก้ไข"],
+    ["2","Interruption of Services — หยุดบริการ"],
+    ["3","Interruption of Access — หยุดเข้าถึง"],
+    ["4","Damage to Hardware — ทำลายอุปกรณ์"],
+    ["5","Damage to Facilities — ทำลายระบบสนับสนุน"]
+  ]},
+  { title:"🔐 Access Control 4 รูปแบบ", rows:[
+    ["MAC ⭐","Mandatory — เข้มงวดสุด ใช้ข้อมูลแบ่งชั้น"],
+    ["DAC","Discretionary — ข้อมูลที่ยังไม่แบ่งชั้น"],
+    ["RBAC","Role-Based — ตามบทบาทหน้าที่"],
+    ["Rule-Based","ตามกฎ/ชุดข้อมูล"],
+    ["💡 4 ระดับ Sensitivity","Top Secret > Confidential > Internal > Public"]
+  ]},
+  { title:"👤 Authentication 5 Factors", rows:[
+    ["Something you are","ลายนิ้วมือ ม่านตา ใบหน้า"],
+    ["Something you have","กุญแจ บัตร Token"],
+    ["Something you know","รหัสผ่าน PIN"],
+    ["Somewhere you are","IP, GPS"],
+    ["Something you do","Keystroke patterns"],
+    ["💡 MFA ⭐","Multi-factor — ใช้หลายวิธี"],
+    ["💡 Mutual","2 ฝ่ายพิสูจน์ซึ่งกัน"]
+  ]},
+  { title:"🔑 Cryptography Algorithms", rows:[
+    ["── Symmetric (1 key) ──",""],
+    ["AES ⭐","Advanced Encryption Standard"],
+    ["DES / 3DES","Data Encryption Standard"],
+    ["Blowfish, Twofish, RC4-6",""],
+    ["── Asymmetric (Public/Private) ──",""],
+    ["RSA ⭐","คู่ Public/Private Key"],
+    ["DH, ECC, DHE, ECDHE",""],
+    ["── Hashing (One-way) ──",""],
+    ["MD5, SHA","Common hash"],
+    ["NTLM, RIPEMD, HMAC",""]
+  ]},
+  { title:"🎯 Common Security Practices", rows:[
+    ["Implicit Deny ⭐","ไม่ประกาศ = ไม่มีสิทธิ"],
+    ["Least Privilege ⭐","ให้สิทธิน้อยที่สุดเท่าที่จำเป็น"],
+    ["Separation of Duties","ไม่ให้คนเดียวทำได้ทุกอย่าง"],
+    ["Job Rotation","สับเปลี่ยนหน้าที่"],
+    ["Mandatory Vacation","บังคับหยุดพัก เพื่อตรวจงาน"],
+    ["Time of Day Restrictions","จำกัดช่วงเวลา"],
+    ["Privilege Management","มีหน่วยงานบริหารสิทธิ"],
+    ["Non-repudiation","ปฏิเสธความรับผิดชอบไม่ได้"]
+  ]},
+  { title:"🎣 Social Engineering Attacks", rows:[
+    ["Phishing ⭐","ตกเบ็ดทั่วไป — Link ปลอม"],
+    ["Spear Phishing","กลุ่มคนเฉพาะ"],
+    ["Whaling ⭐","ผู้บริหารระดับสูง"],
+    ["Vishing","Voice Phishing"],
+    ["Smishing","SMS Phishing"],
+    ["Pharming","Link จริง แต่ Redirect"],
+    ["Spoofing","ปลอมข้อมูลเทคนิค (IP/MAC)"],
+    ["Impersonation","ปลอมตัวเป็นคนอื่น"],
+    ["Hoax","หลอกให้ทำ"],
+    ["Tailgating","แอบตามหลังเข้า"],
+    ["Shoulder Surfing","แอบดูข้ามไหล่"],
+    ["Dumpster Diving","หาข้อมูลในถังขยะ"]
+  ]},
+  { title:"🦠 Malware Types", rows:[
+    ["Virus","ใช้ไฟล์ — ต้อง Execute"],
+    ["Worm ⭐","แพร่เองผ่านเครือข่าย"],
+    ["Trojan Horse","แอบเข้า เปิด Backdoor"],
+    ["Spyware","แอบสืบข้อมูล"],
+    ["Adware","โฆษณาก่อกวน"],
+    ["Rootkit","คุม OS ระดับ Admin"],
+    ["Logic Bomb","ระเบิดเวลา"],
+    ["Botnet/Zombie ⭐","กลุ่มเครื่องคุมไป DDoS"],
+    ["Ransomware ⭐","เข้ารหัสไฟล์ เรียกค่าไถ่"],
+    ["Polymorphic","เปลี่ยนรูปได้"],
+    ["Armored","เข้ารหัสตัวเอง"]
+  ]},
+  { title:"🌐 Network Attacks", rows:[
+    ["Port Scanning","สแกน TCP/UDP port"],
+    ["Eavesdropping","ดักจับข้อมูลไม่เข้ารหัส"],
+    ["MITM ⭐","คนกลาง 2 ฝ่าย"],
+    ["Replay","Capture แล้วเล่นซ้ำ"],
+    ["DoS","1 เครื่องโจมตี"],
+    ["DDoS ⭐","หลายเครื่อง (Botnet)"],
+    ["ICMP/Smurf Flood","ปลอม IP ส่ง Echo"],
+    ["UDP Flood","ใช้ UDP port"],
+    ["SYN Flood","ใช้ TCP 3-way"],
+    ["Session Hijacking","สวมรอย session"],
+    ["ARP Poisoning","ส่ง ARP ปลอม"],
+    ["DNS Poisoning","แก้ไข DNS cache"]
+  ]},
+  { title:"📜 Security Policy 4 Components", rows:[
+    ["Policy Statement","ภาพรวม/ขอบเขต"],
+    ["Standards","มาตรฐาน"],
+    ["Guidelines","แนวทาง"],
+    ["Procedures","กระบวนการ/คู่มือ"],
+    ["── Common Policies ──",""],
+    ["AUP","Acceptable Use"],
+    ["Privacy Policy",""],
+    ["Audit Policy",""],
+    ["Password Policy",""],
+    ["Wireless Policy",""],
+    ["Social Media Policy",""]
+  ]},
+  { title:"🇹🇭 ระเบียบไซเบอร์ ทร. — รวม", rows:[
+    ["ระเบียบ ทร. รปภ.IT ⭐","พ.ศ.2554"],
+    ["แผน C4ISR","พ.ศ.2566"],
+    ["นโยบาย รปภ.สารสนเทศ ทร. ⭐","พ.ศ.2568"],
+    ["CISO","Chief Info Security Officer"],
+    ["CEO","Chief Executive Officer (= ผบ.ทร.)"],
+    ["💡 ฐานวิชาชีพ","CompTIA Security+"]
+  ]},
+  { title:"⚖️ กฎหมายไซเบอร์ไทย", rows:[
+    ["พ.ร.บ.คอมพิวเตอร์ ⭐","พ.ศ.2550 (ฉบับ 2 พ.ศ.2560)"],
+    ["พ.ร.บ.ธุรกรรมอิเล็กทรอนิกส์","พ.ศ.2544"],
+    ["พ.ร.บ.ไซเบอร์ ⭐","พ.ศ.2562 (28 พ.ค.62)"],
+    ["PDPA ⭐","พ.ศ.2562 (บังคับ 1 มิ.ย.65)"],
+    ["แผนชาติไซเบอร์","พ.ศ.2565-2570"],
+    ["รายงานภัยไซเบอร์","พ.ศ.2566"],
+    ["มาตรฐาน Cloud","พ.ศ.2567"]
+  ]},
+  { title:"🏛️ หน่วยงานไซเบอร์ไทย", rows:[
+    ["สกมช. ⭐","NCSA - National Cyber Security Agency"],
+    ["กมช.","NCSC — กำหนดนโยบาย"],
+    ["กกม.","CRC — กำกับดูแล"],
+    ["ThaiCERT ⭐","Thailand CERT (ก่อตั้ง 2564)"],
+    ["CII","Critical Information Infrastructure"]
+  ]},
+  { title:"🛠️ Pentest 5 Phases (NIST)", rows:[
+    ["1. Reconnaissance ⭐","รวบรวมข้อมูล (OSINT - Passive)"],
+    ["2. Scanning","สแกนระบบ (Active - Nmap)"],
+    ["3. Vulnerability Analysis","หาช่องโหว่"],
+    ["4. Exploitation ⭐","ใช้ประโยชน์จากช่องโหว่"],
+    ["5. Reporting","สรุปผล + รายงาน"],
+    ["── Post-Exploit ──",""],
+    ["Privilege Escalation","ยกระดับสิทธิ์"],
+    ["Lateral Movement","เคลื่อนตัวในเครือข่าย"],
+    ["Persistence","ตั้ง Backdoor"],
+    ["Cover Tracks","ลบร่องรอย"]
+  ]},
+  { title:"📦 3 ประเภท Pentest", rows:[
+    ["Black Box ⭐","ไม่มีข้อมูล — จำลอง hacker จริง"],
+    ["White Box","มีข้อมูลครบ (Source code)"],
+    ["Gray Box","มีข้อมูลบางส่วน (User credentials)"]
+  ]},
+  { title:"🔧 Pentest Tools ที่ใช้บ่อย", rows:[
+    ["Nmap ⭐","Port/Service scanning"],
+    ["Metasploit ⭐","Exploitation framework"],
+    ["Burp Suite ⭐","Web App testing"],
+    ["Wireshark","Network packet analyzer"],
+    ["Nessus / OpenVAS","Vulnerability scanner"],
+    ["Aircrack-ng","WiFi WPA/WEP cracking"],
+    ["John the Ripper / Hashcat","Password cracking"],
+    ["sqlmap","SQL Injection automation"],
+    ["Reaver / Pixie Dust","WPS attack"],
+    ["Shodan","OSINT search engine"]
+  ]},
+  { title:"🌐 OWASP Top 10 Web App", rows:[
+    ["1 ⭐","Injection (SQL/NoSQL/LDAP)"],
+    ["2","Broken Authentication"],
+    ["3","Sensitive Data Exposure"],
+    ["4","XXE (XML External Entity)"],
+    ["5","Broken Access Control"],
+    ["6","Security Misconfiguration"],
+    ["7","XSS (Cross-Site Scripting)"],
+    ["8","Insecure Deserialization"],
+    ["9","Components with Known Vulnerabilities"],
+    ["10","Insufficient Logging & Monitoring"]
+  ]}
+];
+
+// ===== STATE =====
+let fcCards = [], fcIndex = 0, fcFlipped = false;
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+
+// ===== INIT =====
+function init() {
+  document.getElementById('subjectIcon').textContent = '🛡️';
+  document.getElementById('subjectName').textContent = 'ความมั่นคงปลอดภัยไซเบอร์';
+  document.getElementById('overviewLabel').textContent = 'เนื้อหา ' + chapters.length + ' บท — คลิกการ์ดเพื่อดูรายละเอียด';
+
+  // Build chapter filters
+  const chNums = [...new Set(flashcards.map(c => c.ch))].sort((a,b)=>a-b);
+  const fcSel = document.getElementById('fcChapterFilter');
+  const qzSel = document.getElementById('quizChapterFilter');
+  chNums.forEach(n => {
+    const ch = chapters.find(c => c.num === n);
+    const label = ch ? `บทที่ ${n} — ${ch.title}` : `บทที่ ${n}`;
+    fcSel.innerHTML += `<option value="${n}">${label}</option>`;
+    qzSel.innerHTML += `<option value="${n}">${label}</option>`;
+  });
+
+  renderChapters();
+  renderReference();
+  initFlashcards();
+}
+
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===== CHAPTERS =====
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = chapters.map(c => {
+    const detailHTML = (c.detail||[]).map(d => `
+      <div style="margin-top:10px">
+        <div style="font-size:10px;font-weight:600;color:#5EEAD4;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:4px">${d.h}</div>
+        <div style="font-size:12px;color:var(--white);line-height:1.7;opacity:.85">${(d.b||'').split('|').map(s=>`<p style="margin-bottom:3px">• ${s.trim()}</p>`).join('')}</div>
+      </div>
+    `).join('');
+    const topicsHTML = (c.topics||[]).map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const summaryHTML = c.summary ? `<div style="font-size:12px;color:#5EEAD4;margin-bottom:10px;line-height:1.5;font-style:italic;opacity:.85">${c.summary}</div>` : '';
+    return `
+      <div class="chapter-card" onclick="this.querySelector('.ch-detail').style.display=this.querySelector('.ch-detail').style.display==='none'?'block':'none'; this.querySelector('.ch-toggle').textContent=this.querySelector('.ch-detail').style.display==='none'?'▼ คลิกดูรายละเอียด':'▲ ซ่อน'">
+        <div class="ch-num">บทที่ ${c.num}</div>
+        <div class="ch-title">${c.title}</div>
+        ${summaryHTML}
+        <div class="ch-topics">${topicsHTML}</div>
+        ${detailHTML ? `<div class="ch-detail" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${detailHTML}</div><div class="ch-toggle" style="font-size:10px;color:var(--muted);margin-top:8px">▼ คลิกดูรายละเอียด</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+function initFlashcards(filter='all') {
+  fcCards = filter === 'all' ? [...flashcards] : flashcards.filter(c => String(c.ch) === String(filter));
+  fcIndex = 0;
+  renderCard();
+}
+function filterFlashcards() {
+  initFlashcards(document.getElementById('fcChapterFilter').value);
+}
+function shuffleCards() {
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIndex=0; renderCard();
+}
+function resetCards() { fcIndex=0; renderCard(); }
+function renderCard() {
+  if(!fcCards.length) return;
+  const card = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardChapterLabel').textContent = `บทที่ ${card.ch}`;
+  document.getElementById('cardChapterLabel2').textContent = `บทที่ ${card.ch} — คำตอบ`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${fcCards.length}`;
+  document.getElementById('cardProgressFill').style.width = ((fcIndex+1)/fcCards.length*100).toFixed(0)+'%';
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('cardInner').classList.toggle('flipped',fcFlipped); }
+function nextCard() { if(fcIndex<fcCards.length-1){ fcIndex++; renderCard(); } }
+function prevCard() { if(fcIndex>0){ fcIndex--; renderCard(); } }
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterFilter').value;
+  const count = parseInt(document.getElementById('quizCount').value);
+  let pool = chFilter==='all' ? [...quizData] : quizData.filter(q => String(q.ch)===String(chFilter));
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(count,pool.length));
+  quizQuestions=pool; quizIndex=0; quizScore=0;
+  document.getElementById('quizStartScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='none';
+  document.getElementById('quizActiveScreen').style.display='block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if(quizIndex>=quizQuestions.length){ showResult(); return; }
+  quizAnswered=false;
+  const q=quizQuestions[quizIndex];
+  const total=quizQuestions.length;
+  document.getElementById('quizQLabel').textContent=`${quizIndex+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width=(quizIndex/total*100).toFixed(0)+'%';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+  document.getElementById('quizChapterTag').textContent=`บทที่ ${q.ch}`;
+  document.getElementById('quizQText').textContent=q.q;
+  document.getElementById('quizExplanation').classList.remove('visible');
+  document.getElementById('quizNextBtn').style.display='none';
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-option" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span>
+    </div>`).join('');
+}
+function answerQuiz(idx) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizQuestions[quizIndex];
+  if(idx===q.ans) quizScore++;
+  document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) el.classList.add('wrong');
+  });
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<strong>${idx===q.ans?'✓ ถูกต้อง':'✗ ไม่ถูกต้อง'}</strong> — ${q.exp}`;
+  exp.classList.add('visible');
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function showResult() {
+  document.getElementById('quizActiveScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='block';
+  const total=quizQuestions.length;
+  const pct=Math.round(quizScore/total*100);
+  document.getElementById('resultScore').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=quizScore;
+  document.getElementById('resWrong').textContent=total-quizScore;
+  document.getElementById('resTotal').textContent=total;
+  let grade,color;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม — พร้อมสอบ!';color='var(--green)';}
+  else if(pct>=60){grade='📘 ผ่าน — ทบทวนเพิ่มเติม';color='var(--gold)';}
+  else{grade='📖 ต้องทบทวน — ศึกษาเนื้อหาอีกครั้ง';color='var(--red)';}
+  const el=document.getElementById('resultGrade');
+  el.textContent=grade; el.style.color=color;
+}
+
+// ===== REFERENCE =====
+function renderReference() {
+  const grid=document.getElementById('refGrid');
+  if(!referenceData||!referenceData.length){ grid.innerHTML='<p style="color:var(--muted)">ยังไม่มีตารางอ้างอิง</p>'; return; }
+  grid.innerHTML=referenceData.map(sec=>`
+    <div class="ref-card">
+      <div class="ref-title">${sec.title||sec.t}</div>
+      <table class="ref-table">
+        ${(sec.rows||[]).map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td></tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+
+init();
+
+</script>
+</body>
+</html>

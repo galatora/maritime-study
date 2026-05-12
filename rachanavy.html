@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ระเบียบปฏิบัติการสื่อสารราชนาวี — สสท.ทร. พ.ศ.2568</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    /* ===== Memory-Optimized Color Palette =====
+       งานวิจัยทางจิตวิทยาสีสำหรับการเรียนรู้:
+       - Teal/Cyan = สีเย็น ช่วยสมาธิและความจำระยะยาว
+       - Amber/Gold = สีอุ่น เป็นจุดเน้น (von Restorff effect — ช่วยจำสิ่งที่แตกต่าง)
+       - Sage Green = สีบวก ลดความเครียด ใช้สำหรับคำตอบถูก
+       - Soft Coral = สีแดงนุ่ม ไม่กระตุ้นความเครียด ใช้สำหรับคำตอบผิด
+       - Off-white บน Warm Navy = ลดอาการตาล้าจากการอ่านนาน */
+
+    --navy: #0F1B2E;        /* warm dark navy - ลดความเย็นเกินไป สบายตา */
+    --navy2: #1A2942;       /* card background, slightly elevated */
+    --blue: #1E3A6E;        /* deep blue - secondary surfaces */
+    --blue2: #14B8A6;       /* teal - main interactive (button) — ช่วยสมาธิ */
+    --cyan: #5EEAD4;        /* soft teal - primary accent — สบายตา ตื่นตัวอ่อน */
+    --cyan2: #A7F3D0;       /* very soft teal - subtitles/labels */
+    --gold: #FCD34D;        /* warm amber - memory cue ⭐ */
+    --gold2: #FEF3C7;       /* soft amber - highlight text */
+    --green: #86EFAC;       /* sage green - success, calm reinforcement */
+    --red: #FCA5A5;         /* soft coral - error, gentle */
+    --orange: #FDBA74;      /* soft orange - warning */
+    --white: #F1F5F9;       /* off-white - main text (ไม่ขาวจัด ลดตาล้า) */
+    --muted: #94A3B8;       /* cool gray - secondary text */
+    --card: rgba(167,243,208,0.04);  /* very subtle teal tint on cards */
+    --border: rgba(94,234,212,0.18); /* soft teal border */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px -2px rgba(94,234,212,0.4);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+  .nav-tab:hover { background: var(--card); color: var(--white); }
+  .nav-tab.active { background: rgba(94,234,212,0.15); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== CHAPTER OVERVIEW ===== */
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .chapter-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(94,234,212,0.25); }
+  .chapter-card:hover::before { opacity: 1; }
+  .ch-num { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ch-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .topic-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+    color: var(--cyan2);
+  }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-controls {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .fc-filter {
+    padding: 7px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--white); cursor: pointer; font-family: 'Sarabun', sans-serif;
+  }
+  .fc-filter option { background: var(--navy2); }
+  .btn {
+    padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+  }
+  .btn-primary { background: var(--blue2); color: var(--navy); font-weight: 700; }
+  .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--cyan); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-red { background: var(--red); color: white; }
+
+  .card-stage {
+    perspective: 1200px;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, var(--navy2), #1E3A6E);
+    border: 1px solid var(--border);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0E2620, #1A4D3D);
+    border: 1px solid rgba(134,239,172,0.3);
+    transform: rotateY(180deg);
+  }
+  .card-chapter-label {
+    font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8;
+  }
+  .card-question { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 1.5rem; }
+  .card-answer { font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .card-answer .highlight { color: var(--gold); font-weight: 700; text-shadow: 0 0 12px rgba(252,211,77,0.25); }
+  .card-answer .code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--cyan2); }
+
+  .card-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-progress {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+  }
+  .card-progress-fill { height: 100%; background: var(--cyan); border-radius: 4px; transition: width 0.3s; }
+  .card-counter { font-size: 12px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue2)); transition: width 0.4s; }
+  .quiz-q-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .quiz-score-badge {
+    background: rgba(244,161,0,0.15); border: 1px solid rgba(244,161,0,0.3);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gold2);
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, rgba(94,234,212,0.04), rgba(20,184,166,0.06));
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem 2rem; margin-bottom: 1.2rem;
+  }
+  .quiz-chapter-tag {
+    font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .quiz-q-text { font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; line-height: 1.5; transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: var(--cyan); background: rgba(94,234,212,0.08); transform: translateX(2px); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(134,239,172,0.14); color: var(--green); box-shadow: 0 0 0 1px rgba(134,239,172,0.3); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(252,165,165,0.10); color: var(--red); }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  }
+
+  .quiz-explanation {
+    background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px; padding: 1rem 1.2rem; font-size: 13px; line-height: 1.7;
+    margin-bottom: 1.2rem; display: none;
+  }
+  .quiz-explanation.visible { display: block; }
+  .quiz-explanation strong { color: var(--cyan2); }
+
+  .quiz-result {
+    text-align: center; padding: 3rem 2rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .result-score { font-size: 64px; font-weight: 700; color: var(--gold2); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+  .result-grade { font-size: 24px; font-weight: 600; margin-bottom: 2rem; }
+  .result-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .green-text { color: var(--green); }
+  .red-text { color: var(--red); }
+  .gold-text { color: var(--gold2); }
+
+  /* ===== REFERENCE ===== */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ref-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem;
+  }
+  .ref-title { font-size: 13px; font-weight: 600; color: var(--cyan2); margin-bottom: 10px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ref-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .ref-table td:first-child { color: var(--muted); width: 40%; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table .val { color: var(--white); font-weight: 500; }
+  .ref-table .mono { font-family: 'IBM Plex Mono', monospace; color: var(--cyan2); font-size: 11px; }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: radial-gradient(ellipse at top, rgba(0,180,216,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+    margin: -2rem -2rem 2.5rem;
+  }
+  .home-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .home-subtitle { color: var(--muted); font-size: 14px; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+  .home-badge {
+    display: inline-block;
+    background: rgba(244,161,0,0.15);
+    border: 1px solid rgba(244,161,0,0.3);
+    color: var(--gold2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .subject-card {
+    background: linear-gradient(145deg, var(--navy2), rgba(26,74,138,0.3));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .subject-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--card);
+  }
+  .subject-card:not(.disabled):hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(94,234,212,0.5);
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .subject-card:not(.disabled):hover::after { opacity: 1; }
+  .subj-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .subject-card.disabled .subj-icon {
+    background: var(--card);
+    border: 1px dashed var(--border);
+  }
+  .subj-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .subj-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--cyan2);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .subj-meta span { display: flex; align-items: center; gap: 5px; }
+  .subj-status-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .status-active { background: rgba(6,214,160,0.18); color: var(--green); border: 1px solid rgba(6,214,160,0.4); }
+  .status-coming { background: rgba(136,153,187,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .home-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .home-stat-num { font-size: 26px; font-weight: 700; color: var(--cyan); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  .home-stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ===== SUBJECT HERO / BREADCRUMB ===== */
+  .subject-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .breadcrumb-back:hover { color: var(--cyan); border-color: var(--cyan); }
+  .subject-hero-info { flex: 1; }
+  .subject-hero-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .subject-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .home-view, .subject-view { display: none; }
+  .home-view.active, .subject-view.active { display: block; }
+
+  /* ===== CHAPTER DETAIL MODAL ===== */
+  .chapter-card {
+    position: relative;
+  }
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px;
+  }
+  .chapter-card:hover::after {
+    content: '👁 คลิกดูรายละเอียด';
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 46, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--navy2);
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px -10px rgba(94,234,212,0.4);
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-header {
+    padding: 1.5rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(20,184,166,0.05));
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+  .modal-ch-num { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-ch-title { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--white); }
+  .modal-ch-summary { font-size: 13px; color: var(--cyan2); line-height: 1.7; margin-bottom: 8px; }
+  .modal-ch-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-ch-topics .topic-tag { font-size: 10px; }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+  .modal-body { padding: 1.5rem 1.8rem 2rem; }
+  .modal-section {
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    background: rgba(94,234,212,0.04);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+  }
+  .modal-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-section-body {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.8;
+  }
+  .modal-section-body .highlight-key {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .modal-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .app-header { padding: 0 1rem; }
+    .card-question { font-size: 15px; }
+    .quiz-q-text { font-size: 15px; }
+    .result-score { font-size: 48px; }
+    .home-hero { margin: -1rem -1rem 1.5rem; padding: 2rem 1rem; }
+    .home-title { font-size: 24px; }
+    .subject-hero { flex-wrap: wrap; }
+  }
+</style>
+<style>
+  :root { --subject-accent: #FCD34D; --subject-dim: rgba(252,211,77,0.15); --subject-border: rgba(252,211,77,0.3); }
+  .nav-tab.active { background:rgba(252,211,77,0.15);border-color:#FCD34D;color:#FCD34D;font-weight:600; }
+  .btn-primary { background:#FCD34D;color:var(--navy);font-weight:700; }
+  .btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px); }
+  .card-chapter-label { color:#FCD34D; }
+  .quiz-score-badge { color:#FCD34D;background:rgba(252,211,77,0.15);border-color:rgba(252,211,77,0.3); }
+  .ref-title { color:#FCD34D; }
+  .back-btn { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:16px;transition:all .15s;flex-shrink:0; }
+  .back-btn:hover { color:var(--white);border-color:#FCD34D; }
+  .topic-tag { background:rgba(252,211,77,0.15);border-color:rgba(252,211,77,0.3);color:#FCD34D; }
+  .chapter-card:hover { border-color:#FCD34D;box-shadow:0 8px 24px -8px rgba(0,0,0,.35); }
+  .card-front { border-color:rgba(252,211,77,0.3); }
+  .quiz-progress-fill { background:linear-gradient(90deg,#FCD34D,#FCD34D88); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <a href="home.html" class="back-btn" title="กลับหน้าหลัก">←</a>
+    <div class="logo-icon" id="subjectIcon">📡</div>
+    <div>
+      <div class="logo-text" id="subjectName">วิชา</div>
+      <div class="logo-sub">สสท.ทร. พ.ศ.2568</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('overview',this)">📚 ภาพรวมบท</button>
+    <button class="nav-tab" onclick="showScreen('flashcard',this)">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showScreen('quiz',this)">📝 ข้อสอบฝึกหัด</button>
+    <button class="nav-tab" onclick="showScreen('reference',this)">📋 ตารางอ้างอิง</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<section id="screen-overview" class="screen active">
+  <p class="section-title" id="overviewLabel">เนื้อหา — คลิกเพื่อดูรายละเอียด</p>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+</section>
+
+<section id="screen-flashcard" class="screen">
+  <p class="section-title">ท่องจำแนวคิดสำคัญ</p>
+  <div class="flashcard-controls">
+    <select class="fc-filter" id="fcChapterFilter" onchange="filterFlashcards()">
+      <option value="all">ทุกบท</option>
+    </select>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-primary" onclick="resetCards()">↺ เริ่มใหม่</button>
+    <span class="card-counter" id="fcCounter">1 / 1</span>
+  </div>
+  <div class="card-stage" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-chapter-label" id="cardChapterLabel"></div>
+        <div class="card-question" id="cardQuestion"></div>
+        <div class="card-hint">คลิกเพื่อดูคำตอบ</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-chapter-label" id="cardChapterLabel2"></div>
+        <div class="card-answer" id="cardAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← ก่อนหน้า</button>
+    <div class="card-progress"><div class="card-progress-fill" id="cardProgressFill"></div></div>
+    <button class="btn btn-primary" onclick="nextCard()">ถัดไป →</button>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <p class="section-title">ข้อสอบฝึกหัด</p>
+  <div id="quizStartScreen">
+    <div style="max-width:560px;margin:0 auto;text-align:center;padding:3rem 1rem">
+      <div style="font-size:56px;margin-bottom:1rem">📝</div>
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:.5rem">เริ่มทำข้อสอบ</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7">เลือกบทและจำนวนข้อที่ต้องการ</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="fc-filter" id="quizChapterFilter">
+          <option value="all">ทุกบท (สุ่มผสม)</option>
+        </select>
+        <select class="fc-filter" id="quizCount">
+          <option value="10">10 ข้อ</option>
+          <option value="20" selected>20 ข้อ</option>
+          <option value="30">30 ข้อ</option>
+          <option value="999">ทั้งหมด</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+    </div>
+  </div>
+  <div id="quizActiveScreen" style="display:none">
+    <div class="quiz-header">
+      <span class="quiz-q-label" id="quizQLabel">1 / 20</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <span class="quiz-score-badge" id="quizScoreBadge">0 คะแนน</span>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-chapter-tag" id="quizChapterTag"></div>
+      <div class="quiz-q-text" id="quizQText"></div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none">ข้อถัดไป →</button>
+    </div>
+  </div>
+  <div id="quizResultScreen" style="display:none">
+    <div class="quiz-result">
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-label">คะแนนรวม</div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-num green-text" id="resCorrect">0</div><div class="stat-lbl">ถูก</div></div>
+        <div class="stat-item"><div class="stat-num red-text" id="resWrong">0</div><div class="stat-lbl">ผิด</div></div>
+        <div class="stat-item"><div class="stat-num gold-text" id="resTotal">0</div><div class="stat-lbl">ทั้งหมด</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startQuiz()">ทำอีกครั้ง</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('quizStartScreen').style.display='block';document.getElementById('quizResultScreen').style.display='none'">เปลี่ยนชุดข้อสอบ</button>
+        <a href="home.html" class="btn btn-ghost">← กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-reference" class="screen">
+  <p class="section-title">ตารางอ้างอิงด่วน</p>
+  <div class="ref-grid" id="refGrid"></div>
+</section>
+
+</main>
+
+<script>
+
+// ===== DATA =====
+const chapters = [
+  { num:1, title:"ข่าว (Message)",
+    summary:"ครอบคลุมความหมายของข่าว ภาษาที่ใช้ 2 ประเภท วิธีสื่อสารวิทยุ 3 วิธี ส่วนประกอบจ่าหน้า ลำดับความเร่งด่วน 4 ระดับ และแบบของข่าว",
+    topics:["3 วิธีสื่อสาร","แบบของข่าว","4 ลำดับเร่งด่วน","UTC/ZULU","ZEX"],
+    detail:[
+      {h:"101 ภาษาของข่าว", b:"2 ประเภท: 1) ข่าวภาษาธรรมดา — เข้าใจได้ทันทีจากภาษาของชาตินั้นๆ 2) ข่าวเข้าการรหัส — แต่ละคำไม่เกิน 5 อักษร ต้องถอดรหัสจึงจะทราบความหมาย"},
+      {h:"102 วิธีการสื่อสารทางวิทยุ 3 วิธี", b:"1) Receipt Method — ฝ่ายรับตอบรับทุกฉบับ ข้อดี: เชื่อถือได้ ข้อเสีย: เปิดเผยที่ตั้ง 2) Intercept Method — ฝ่ายดักรับไม่ตอบ ใน ทร.ไทยยังไม่มีใช้ 3) Broadcast Method — ส่งจากฝั่งให้เรือ ไม่มีตอบรับ เป็นวิธีหลัก"},
+      {h:"103 ข่ายเรือ-ฝั่ง 3 ข่าย", b:"3.1 ข่ายหลัก — ระยะไกล กำลังส่งสูง 3.2 ข่ายรอง — รัศมี 500 ไมล์ กำลังส่งน้อย 3.3 ข่ายประจำท้องถิ่น — รัศมี ~50 ไมล์ ใช้ VHF/UHF กำลังต่ำ Ship-Shore Series ลำดับ Harmonic เช่น 2088, 4176, 8352"},
+      {h:"104 ส่วนประกอบจ่าหน้า 4 จำพวก", b:"1) นามเรียกขาน (Call Signs) 2) หมู่อักษรจ่าหน้า (Address Groups) 3) ตัวบอกทางส่งข่าว (Routing Indicators) 4) ภาษาธรรมดา (Plain Language) | นามเรียกขานสากล: 1-2 ตัวแรกแสดงสัญชาติ เช่น HSMA=ร.ล.เจ้าพระยา, HSNC=ร.ล.จักรีนฤเบศร, NBXR=USS Boxer"},
+      {h:"110 แบบของข่าว 3 แบบ", b:"1) ข่าวจ่าหน้าธรรมดา (Plaindress) — ผู้ให้/ผู้รับอยู่นอกข้อความ 2) ข่าวจ่าหน้าธรรมดาอย่างย่อ — ใช้นามเรียกขานแทนจ่าหน้า 3) ข่าวจ่าหน้าเข้าประมวล — เข้าการรหัสทั้งหมด"},
+      {h:"112 ประเภทของข่าว", b:"ข่าวยุทธการ — ยุทธวิธี, ข่าวกรองการรบ, รายงานพบข้าศึก, อุตุนิยมที่เกี่ยวกับการเดินเรือ | ข่าวธุรการ — กำหนดเร่งด่วนสูงสุดได้เพียง 'ด่วน' | ข่าวฝึก: 'EXERCISE' (ฝึกหน่วย) หรือ 'DRILL' (ฝึกพนักงาน) เป็นคำแรก-คำสุดท้ายของข้อความ"},
+      {h:"114 ลำดับความเร่งด่วน 4 ระดับ + เวลาปฏิบัติ", b:"ด่วนที่สุด (FLASH/Z) — เร็วที่สุด ไม่เกิน 10 นาที | ด่วนมาก (IMMEDIATE/O) — 30 นาที-1 ชม. | ด่วน (PRIORITY/P) — 1-6 ชม. | ปกติ (ROUTINE/R) — 3 ชม.-เริ่มงานวันใหม่"},
+      {h:"115 วันที่-เวลาในข่าว", b:"แบ่งโลกเป็น 24 โซน ละ 15° | โซน Z (ZERO/GMT/UTC/ZULU) ผ่านกรีนิช | โซน A-M (ยกเว้น J) ทางตะวันออก หมายเลข -1 ถึง -12 | โซน N-Y ทางตะวันตก +1 ถึง +12 | International Date Line อยู่ที่ 180°"},
+      {h:"118 คำแนะนำสำคัญ", b:"ZOT — ใช้กับข่าวจ่าหน้าเข้าประมวล | ZFH — ใช้เรียกขานแทนจ่าหน้า | ZWL — ขยายความเมื่อยกเว้นการส่งต่อ | ZEX — ข่าวเฉพาะ (Book Message) ผู้รับไม่ทราบว่ามีใครรับร่วม"}
+    ]
+  },
+  { num:2, title:"ระเบียบปฏิบัติทางวิทยุโทรเลข",
+    summary:"สัญญาณมอร์สสากล/ไทย สัญญาณ Q/Z คำย่อตามระเบียบการ (Prosigns) การเรียก-ตอบ การส่งข่าว สัญญาณทดสอบ และการสั่งปฏิบัติพร้อมกัน",
+    topics:["มอร์ส","Q/Z","Prosigns","ZBO","VVV","เลขสอบ"],
+    detail:[
+      {h:"203 สัญญาณมอร์ส", b:"มี 2 ชุด: สากลและไทย | ส่งภาษาคละกัน: 'EG EG' นำหน้าอักษรสากล | 'ท ท' นำหน้าอักษรไทย | อักษรแรกของภาษาไทยไม่ต้องนำด้วย ท ท | เลขสอบ LL: 1=A 2=U 3=V 4=4 5=5 6=6 7=B 8=D 9=N Ø=T"},
+      {h:"204 สัญญาณ Q ที่ใช้บ่อย", b:"QAK — มีอันตรายจะชน? | QAR — ขอหยุดฟัง .. นาที | QBM — ส่งข่าวให้ข้าพเจ้า | QCB — เกิดความล่าช้าเพราะ.. | QFQ — ไฟทางวิ่งเปิดอยู่? | QHZ — บินวน | QRK — สัญญาณอ่านได้ 1-5 (1เลวมาก-5ดีเยี่ยม) | QRS — ขอส่งให้ช้าลง | QRU — มีอะไรกับข้าพเจ้า"},
+      {h:"205-208 การเรียก-ตอบ", b:"เรียก: [สถานีถูกเรียก] DE [สถานีเรียก] K | DE = This is/จาก | K = ส่ง/มา (give over) | AR = จบการส่ง | AS = คอยก่อน | BT = แยกภาค | AA = ทั้งหมดหลังคำว่า | AB = ทั้งหมดก่อนคำว่า"},
+      {h:"207 ลำดับเร่งด่วนในการเรียกขั้นต้น", b:"Z (FLASH) ด่วนที่สุด | O (IMMEDIATE) ด่วนมาก | P (PRIORITY) ด่วน | R (ROUTINE) ปกติ | ZBO = แจ้งจำนวนข่าวมากกว่า 1 ฉบับ"},
+      {h:"211 สัญญาณทดสอบ", b:"VVV ชุดละ 3 ตัว ไม่เกิน 3 ชุด + นามเรียกขาน + AR | ใช้ปรับเครื่องส่ง/รับก่อนเรียกเมื่อจำเป็น"},
+      {h:"212 การส่งข่าว", b:"ห้ามเปลี่ยนแปลงข่าวระหว่าง precedence ถึง BT ตัวสุดท้าย | คำย่อจะส่งเป็นคำธรรมดาไม่ได้ | นามเรียกขาน ลำดับเลขที่ ต้องส่งเป็นตัวเลข"},
+      {h:"213 AS (คอยก่อน)", b:"AS ระหว่างส่ง = หยุดชั่วขณะ | AS+AR = จงคอย | สถานีรับ AS ต้องคอยจน K | กลับมาส่งต่อใช้ AA + คำสุดท้ายที่ส่ง"},
+      {h:"219 วิธีสั่งปฏิบัติพร้อมกัน (Executive Method)", b:"ใช้คำสั่ง EXECUTE TO FOLLOW เพื่อเตรียม แล้ว Standby - EXECUTE เมื่อให้ปฏิบัติพร้อมกัน"}
+    ]
+  },
+  { num:3, title:"ระเบียบปฏิบัติทางวิทยุโทรศัพท์",
+    summary:"เทคนิคการพูด RSVP คำพูดตามระเบียบการ (Procedure Words) ระเบียบปฏิบัติเต็ม/ย่อ การเทียบเวลา การแจ้งกริด และคำสั่ง SILENCE",
+    topics:["RSVP","PROWORDS","FULL/ABBREVIATED","TIME CHECK","GRID","SILENCE"],
+    detail:[
+      {h:"301 ความถูกต้อง + เทคนิคพูด RSVP", b:"R-Rhythm (จังหวะ) | S-Speed (ความเร็ว — ช้ากว่าสนทนาเล็กน้อย) | V-Volume (ความดัง — เสียงเบาเข้าไมค์) | P-Pitch (ระดับเสียง — สูงกว่าสนทนาเล็กน้อย) | ใช้ Headset แบบมี Noise Cancelling Microphone ดีกว่าลำโพง | ปล่อยมือจาก Pressel ขณะหยุดพูด"},
+      {h:"302-304 PROWORDS สำคัญ", b:"ACKNOWLEDGE (ZEV/QSL) จงรับทราบ | THIS IS = จาก | OVER = เปลี่ยน | OUT = เลิก | ROGER = ทราบ | WILCO = จะปฏิบัติตาม | SAY AGAIN = ขอทวน | I SAY AGAIN = จะส่งซ้ำ | CORRECT = C ถูกต้อง | CORRECTION = EEEEEEEE ขอแก้ | DISREGARD THIS TRANSMISSION-OUT = ยกเลิก"},
+      {h:"304 ระเบียบปฏิบัติเต็ม/ย่อ", b:"USE FULL CALL SIGNS / USE FULL PROCEDURE — ใช้นามเรียกขานเต็ม + ระเบียบเต็ม (ในสถานการณ์บังคับ) | USE ABBREVIATED CALL SIGNS / PROCEDURE — กลับสู่แบบย่อเมื่อสถานการณ์ปกติ | สั่งโดย NCS (Net Control Station)"},
+      {h:"305 การสั่งปฏิบัติพร้อมกัน", b:"EXECUTE TO FOLLOW (เตรียม ปฏิบัติ) — แจ้งล่วงหน้า | Standby - EXECUTE (ระวัง - ปฏิบัติ) — สั่งปฏิบัติทันที"},
+      {h:"306 การเทียบเวลา + กริด", b:"TIME CHECK AT — เตรียมเทียบเวลา | นับถอยหลัง 15 sec, 10 sec, 5-4-3-2-1 | GRID — แจ้งตำบลที่กริด ส่งเป็นอักขระทีละตัว หยุดชั่วขณะระหว่างกลุ่มคำทิศ"},
+      {h:"304 SILENCE (ห้ามใช้)", b:"พูด SILENCE 3 ครั้งหรือมากกว่า + ความถี่/ตัวกำหนดความถี่ + 'ALL NETS' | สั่งให้หยุดส่งทุกการส่งทันที | ใช้ในสถานการณ์ฉุกเฉิน"}
+    ]
+  },
+  { num:4, title:"ระเบียบปฏิบัติประจำในการปฏิบัติงานของสถานีสื่อสาร",
+    summary:"การจัดสถานีสื่อสาร แบบฟอร์ม สสท.ทร.1-9 ยามวิทยุ การคืน/จ่ายข่าว เอกสารสื่อสาร ความถี่แจ้งอันตราย และการเทียบเวลา",
+    topics:["สสท.ทร.1-9","ยามวิทยุ","ศข.","ฐานทัพเรือ","พธ.ทร.","TH SarabunPSK"],
+    detail:[
+      {h:"401 การจัดสถานีสื่อสาร", b:"ศูนย์ข่าว (ศข.) | หน่วยสื่อสารพิเศษ (นสพ.) | สถานีสื่อสารเรือ | สถานีสื่อสารอากาศยาน — เครื่องจ่ายไฟฟ้าต้องเหมาะสม: ความถี่สูง, กำลังดันสูง, ขนาดเล็ก-เบา"},
+      {h:"408-411 เอกสารสื่อสาร (สสท.ทร.)", b:"สสท.ทร.1 — กระดาษทำงานประจำข่าย | สสท.ทร.2 — บัญชีข่าวส่ง | สสท.ทร.3 — บัญชีข่าวรับ | สสท.ทร.6 — สมุดเดินเครื่อง | สสท.ทร.8 — กระดาษเขียนข่าวราชนาวี | สมุดประวัติประจำเครื่อง | หนังสือคู่มือประจำเครื่อง"},
+      {h:"419-420 ยามวิทยุ", b:"หน้าที่ยามวิทยุ — ปฏิบัติตามระเบียบการสื่อสารและคำสั่งหน่วย | ประเภทยามวิทยุ ขึ้นกับลักษณะงาน"},
+      {h:"428 การเบิก/ส่งคืนพัสดุ", b:"หน่วยเบิก → สสท.ทร. (หน่วยจ่าย) | ใช้แบบพิมพ์ของ พธ.ทร. | กกบ.สนผ.สสท.ทร. รับผิดชอบพัสดุสายสื่อสาร | คลังสื่อสาร 3 หน่วย: มว.คลังสื่อสาร, กนผ.สนผ., กสส.สปก."},
+      {h:"431-432 ความถี่แจ้งอันตราย + Broadcast", b:"ความถี่แจ้งอันตรายขอความช่วยเหลือสากล (Distress Frequencies) | การกระจายข่าว (Broadcast) — เป็นวิธีหลักจากฝั่งให้เรือ"},
+      {h:"กระดาษเขียนข่าวราชนาวี", b:"ใช้อักษร TH SarabunPSK | ขนาด 20 (หัวเรื่อง) | ขนาด 16 (ข้อความข่าว) | ขนาด 12 (รายละเอียด)"}
+    ]
+  },
+  { num:5, title:"การรักษาความปลอดภัยเกี่ยวกับการสื่อสารและสารสนเทศ",
+    summary:"ความมุ่งหมาย หน้าที่หัวหน้าส่วนราชการ การพิจารณากรณีละเมิด 3 ประเภทของการรักษาความปลอดภัย รถวิทยุเฝ้าฟัง Data Link และการป้องกันการแพร่กระจายคลื่น",
+    topics:["3 ประเภท","ละเมิด 10 ตัวอย่าง","6 เดือน","Radio Monitoring","Data Link"],
+    detail:[
+      {h:"501-503 หน้าที่หัวหน้าส่วนราชการ", b:"จัดให้มีการสำรวจตรวจสอบวัสดุลับทุก 6 เดือน หรือเมื่อเปลี่ยนนายทะเบียน | รายงานผลปฏิบัติประจำ | เผยแพร่ปลูกฝังจิตสำนึก | รายงานด่วนเมื่อวัสดุลับสูญหาย/รั่วไหล"},
+      {h:"504 การละเมิด — ตัวอย่าง", b:"เปิดเผยความถี่และเวลาส่งข่าว | ใช้ชื่อหน่วยเป็นนามเรียกขาน | สนทนาส่วนตัว | ส่งข่าวลับทางวิทยุโดยไม่เข้ารหัส | ส่งข่าวลับที่สุดทางสายโดยไม่เข้ารหัส | ฝ่าฝืนการห้ามใช้วิทยุ | ทวนข้อความรหัสเป็นข้อความธรรมดา"},
+      {h:"505 3 ประเภทการรักษาความปลอดภัย", b:"1) ในการส่งข่าว — ป้องกันการดักรับ วิเคราะห์ ลวงเลียน | 2) ทางการรหัส | 3) เกี่ยวกับสถานที่ทางการสื่อสาร"},
+      {h:"509-510 การป้องกันคลื่น", b:"509 รถวิทยุเฝ้าฟัง (Radio Monitoring) — ตรวจสอบการละเมิด | 510 ป้องกันการแพร่กระจายคลื่น — ลดการรั่วไหลของข้อมูลทางคลื่น"},
+      {h:"511-514 ระบบสารสนเทศ + Data Link", b:"511 ระบบสารสนเทศทางการทหาร | 512 Data Link (เชื่อมโยงข้อมูลอัตโนมัติ) | 513 Tactical Data Link (ทางยุทธวิธี) | 514 Physical Security (ทางวัตถุ)"}
+    ]
+  }
+];
+
+const flashcards = [
+  // ----- บทที่ 1 — ข่าว -----
+  { ch:1, q:"ภาษาของข่าวมีกี่ประเภท?", a:"<span class='highlight'>2 ประเภท</span>:\n• ข่าวภาษาธรรมดา — เข้าใจได้ทันที\n• ข่าวเข้าการรหัส — แต่ละคำ<span class='highlight'>ไม่เกิน 5 อักษร</span> ต้องถอดรหัส" },
+  { ch:1, q:"3 วิธีการสื่อสารทางวิทยุ", a:"<span class='highlight'>1) Receipt Method</span> — ฝ่ายรับตอบรับทุกฉบับ\n<span class='highlight'>2) Intercept Method</span> — ดักรับ ไม่ตอบ (ไทยยังไม่มี)\n<span class='highlight'>3) Broadcast Method</span> — ส่งจากฝั่งให้เรือ ไม่มีตอบรับ (วิธีหลัก)" },
+  { ch:1, q:"ข้อดี-ข้อเสียของ Receipt Method", a:"<span class='highlight'>ข้อดี</span>: เชื่อถือได้ แก้คำผิด ทวนถามได้\n<span class='highlight'>ข้อเสีย</span>: เปิดเผยที่ตั้งจาก DF ของข้าศึก, เปิดเผยชั้นหรือหน่วยเรือ" },
+  { ch:1, q:"ข่ายเรือ-ฝั่ง 3 ข่าย รัศมีต่างกัน?", a:"<span class='highlight'>หลัก</span> — ระยะไกล กำลังสูง\n<span class='highlight'>รอง</span> — รัศมี <span class='highlight'>500 ไมล์</span> กำลังต่ำ\n<span class='highlight'>ประจำท้องถิ่น</span> — รัศมี ~<span class='highlight'>50 ไมล์</span> ใช้ <span class='highlight'>VHF/UHF</span>" },
+  { ch:1, q:"ส่วนประกอบจ่าหน้าข่าว 4 จำพวก", a:"1) <span class='highlight'>นามเรียกขาน</span> (Call Signs)\n2) <span class='highlight'>หมู่อักษรจ่าหน้า</span> (Address Groups)\n3) <span class='highlight'>ตัวบอกทางส่งข่าว</span> (Routing Indicators)\n4) <span class='highlight'>ภาษาธรรมดา</span> (Plain Language)" },
+  { ch:1, q:"นามเรียกขานสากล: ตัวอักษรแรกแสดงอะไร?", a:"<span class='highlight'>1-2 ตัวแรกแสดงสัญชาติ</span> ของสถานีวิทยุนั้น\nตัวอย่าง: HSMA = ร.ล.เจ้าพระยา\nHSNC = ร.ล.จักรีนฤเบศร\nNBXR = USS Boxer" },
+  { ch:1, q:"3 ภาคของข่าว", a:"<span class='highlight'>1) Heading</span> (หัวข่าว)\n<span class='highlight'>2) Text</span> (ข้อความข่าว)\n<span class='highlight'>3) Ending</span> (ท้ายข่าว)\nแต่ละภาคประกอบด้วย Components → Elements → Contents" },
+  { ch:1, q:"แบบของข่าว 3 แบบ", a:"<span class='highlight'>1) Plaindress</span> — จ่าหน้าธรรมดา ผู้ให้/รับอยู่นอกข้อความ\n<span class='highlight'>2) จ่าหน้าธรรมดาอย่างย่อ</span> — ใช้นามเรียกขานแทนจ่าหน้า\n<span class='highlight'>3) จ่าหน้าเข้าประมวล</span> — เข้าการรหัสทั้งหมด" },
+  { ch:1, q:"ข่าวเฉพาะ (Book Message) คืออะไร?", a:"ข่าวที่ส่งถึงผู้รับ ≥ 2 ตำแหน่ง แต่<span class='highlight'>ผู้รับไม่ทราบ</span>ว่ามีใครรับร่วม\nกำหนดคำว่า '<span class='highlight'>ข่าวเฉพาะ</span>' หรือ '<span class='highlight'>ZEX</span>' ในคำแนะนำประจำข่าว\nต้องส่งมอบเป็นรายตำแหน่ง" },
+  { ch:1, q:"ลำดับความเร่งด่วน 4 ระดับ + เวลา", a:"<span class='highlight'>ด่วนที่สุด (Z/FLASH)</span> — ≤ 10 นาที\n<span class='highlight'>ด่วนมาก (O/IMMEDIATE)</span> — 30 นาที-1 ชม.\n<span class='highlight'>ด่วน (P/PRIORITY)</span> — 1-6 ชม.\n<span class='highlight'>ปกติ (R/ROUTINE)</span> — 3 ชม.-เริ่มงานวันใหม่" },
+  { ch:1, q:"UTC = GMT = ZULU?", a:"ใช่ ทั้ง 3 ชื่อมีความหมายเดียวกัน\nคือ <span class='highlight'>เวลาที่กรีนิช</span> เส้นเมริเดียน 0°\nโซน Z (ZERO) ในอักษรกำกับ" },
+  { ch:1, q:"โซนเวลา A-Y กำหนดอย่างไร?", a:"<span class='highlight'>A-M (ยกเว้น J)</span> — โซน -1 ถึง -12 ทางตะวันออก\n<span class='highlight'>N-Y</span> — โซน +1 ถึง +12 ทางตะวันตก\n<span class='highlight'>Z</span> = GMT/UTC" },
+  { ch:1, q:"International Date Line อยู่ที่ใด?", a:"เส้นเมอริเดียน <span class='highlight'>180°</span> (กลางโซน 12)\nครึ่งลบอยู่ทางตะวันออก ครึ่งบวกอยู่ทางตะวันตก\nข้ามไปตะวันตก = สูญเสีย 1 วัน\nข้ามไปตะวันออก = ได้เพิ่ม 1 วัน" },
+  { ch:1, q:"คำแนะนำสำคัญ ZOT/ZFH/ZWL", a:"<span class='highlight'>ZOT</span> — ใช้กับข่าวจ่าหน้าเข้าประมวล\n<span class='highlight'>ZFH</span> — ใช้เรียกขานแทนจ่าหน้า\n<span class='highlight'>ZWL</span> — ขยายความเมื่อยกเว้นการส่งต่อ" },
+
+  // ----- บทที่ 2 — วิทยุโทรเลข -----
+  { ch:2, q:"การส่งภาษาคละกันใช้สัญญาณใด?", a:"<span class='highlight'>'EG EG'</span> — นำหน้าอักษรสากล\n<span class='highlight'>'ท ท'</span> — นำหน้าอักษรไทย\nอักษรแรกของภาษาไทยไม่ต้องนำด้วย ท ท\nใช้เฉพาะใน ทร.ไทยเท่านั้น" },
+  { ch:2, q:"เลขสอบ (LL) ของไทย", a:"1=A 2=U 3=V 4=4 5=5 6=6 7=B 8=D 9=N <span class='highlight'>Ø=T</span>\nเลข <span class='highlight'>4, 5, 6</span> ใช้เลขจริง\nเลขอื่นแทนด้วยอักษรมอร์ส" },
+  { ch:2, q:"คำย่อตามระเบียบการ (Prosigns) สำคัญ", a:"<span class='highlight'>DE</span> = This is/จาก\n<span class='highlight'>K</span> = ส่ง/มา (ฉันส่งจบ ขอตอบ)\n<span class='highlight'>AR</span> = จบการส่ง\n<span class='highlight'>AS</span> = คอยก่อน\n<span class='highlight'>BT</span> = แยกภาค\n<span class='highlight'>AA</span> = ทั้งหมดหลังคำว่า\n<span class='highlight'>AB</span> = ทั้งหมดก่อนคำว่า" },
+  { ch:2, q:"ลำดับความเร่งด่วน Z/O/P/R", a:"<span class='highlight'>Z</span> (FLASH) ด่วนที่สุด\n<span class='highlight'>O</span> (IMMEDIATE) ด่วนมาก\n<span class='highlight'>P</span> (PRIORITY) ด่วน\n<span class='highlight'>R</span> (ROUTINE) ปกต ิ" },
+  { ch:2, q:"ZBO ใช้ทำอะไร?", a:"<span class='highlight'>'ข้าพเจ้ามีข่าว..ฉบับ ถึงท่าน'</span>\nแจ้งจำนวนข่าวมากกว่า 1 ฉบับ\nตัวอย่าง: ZBO 3P 2R = มีข่าวด่วน 3 + ปกติ 2 ฉบับ" },
+  { ch:2, q:"สัญญาณทดสอบทำอย่างไร?", a:"<span class='highlight'>VVV ชุดละ 3 ตัว ไม่เกิน 3 ชุด</span>\n+ นามเรียกขานของสถานีทดสอบ\n+ <span class='highlight'>AR</span>\nตัวอย่าง: VVV VVV VVV 852 AR" },
+  { ch:2, q:"AS (คอยก่อน) ใช้อย่างไร?", a:"<span class='highlight'>AS</span> ระหว่างส่ง = หยุดชั่วขณะ\n<span class='highlight'>AS+AR</span> = จงคอย / ขอให้คอย\nสถานีรับ AS ต้อง<span class='highlight'>คอยจน K</span> จึงส่งได้\nกลับมาส่งใช้ <span class='highlight'>AA</span> + คำสุดท้ายที่ส่ง" },
+  { ch:2, q:"QRK วัดอะไร? ใช้มาตราเท่าไร?", a:"<span class='highlight'>สัญญาณอ่านได้</span> เป็นอย่างไร?\nมาตรา <span class='highlight'>1-5</span>:\n1=เลวมาก, 2=เลว, 3=พอใช้, 4=ดี, 5=ดีเยี่ยม" },
+  { ch:2, q:"กฎการส่งข่าว — ห้ามและต้อง", a:"<span class='highlight'>ห้ามเปลี่ยนข่าว</span> ระหว่าง precedence ถึง BT ตัวสุดท้าย\n<span class='highlight'>คำย่อ</span> ห้ามส่งเป็นคำธรรมดา\n<span class='highlight'>คำธรรมดา</span> ห้ามส่งเป็นตัวย่อ\nนามเรียกขาน เลขที่ ต้องเป็นตัวเลข" },
+
+  // ----- บทที่ 3 — วิทยุโทรศัพท์ -----
+  { ch:3, q:"RSVP คืออะไร?", a:"เทคนิคการพูดทางวิทยุ:\n<span class='highlight'>R</span> - Rhythm (จังหวะ)\n<span class='highlight'>S</span> - Speed (ความเร็ว)\n<span class='highlight'>V</span> - Volume (ความดัง)\n<span class='highlight'>P</span> - Pitch (ระดับเสียง)" },
+  { ch:3, q:"Speed: พูดเร็วแค่ไหน?", a:"พูด<span class='highlight'>ช้ากว่าการสนทนาตามปกติเล็กน้อย</span>\nให้ผู้รับจดบันทึกได้ทัน\nปรับความเร็วโดยเพิ่ม-ลดช่วงหยุดระหว่างวลี" },
+  { ch:3, q:"Pitch: ระดับเสียงควรอย่างไร?", a:"<span class='highlight'>สูงกว่าการสนทนาตามปกติเล็กน้อย</span>\nเพื่อเพิ่มความชัดเจน เสียงแจ่มใส" },
+  { ch:3, q:"Volume: ใช้เสียงดังหรือเบา?", a:"พูด<span class='highlight'>เบาๆ เข้าไมโครโฟน</span>\n❌ ห้ามตะโกน เพราะจะเกิดเสียงเพี้ยน\nใช้ Whisper Facility หากปรับระดับไว้แล้ว" },
+  { ch:3, q:"อุปกรณ์เสียงที่แนะนำ", a:"<span class='highlight'>Headset แบบมี Noise Cancelling Microphone</span>\nดีกว่าลำโพง\nให้เสียงสัญญาณดังชัดเจนเข้าหูผู้ใช้โดยตรง\nตัดเสียงรบกวนรอบข้างออก" },
+  { ch:3, q:"Pressel คืออะไร?", a:"<span class='highlight'>สวิทช์กดพูด-ปล่อยฟัง</span> (Press-to-Talk)\nควร<span class='highlight'>ปล่อยมือ</span>ขณะหยุดพูดชั่วขณะ\nลดเวลาส่งให้น้อยที่สุด เปิดโอกาสสถานีอื่นแทรก" },
+  { ch:3, q:"PROWORDS: ROGER vs WILCO", a:"<span class='highlight'>ROGER</span> = ทราบแล้ว (ได้รับข่าว)\n<span class='highlight'>WILCO</span> = จะปฏิบัติตาม (Will Comply)\n❌ ห้ามใช้พร้อมกัน" },
+  { ch:3, q:"OVER vs OUT", a:"<span class='highlight'>OVER</span> = เปลี่ยน (จบส่ง รอตอบ)\n<span class='highlight'>OUT</span> = เลิก (จบติดต่อ ไม่ต้องตอบ)\n❌ ห้ามใช้ OVER OUT พร้อมกัน" },
+  { ch:3, q:"PROWORDS แก้ข้อผิดพลาด", a:"<span class='highlight'>SAY AGAIN</span> = ขอให้ทวน\n<span class='highlight'>I SAY AGAIN</span> = จะส่งซ้ำ\n<span class='highlight'>CORRECTION</span> = ขอแก้\n<span class='highlight'>DISREGARD THIS TRANSMISSION-OUT</span> = ยกเลิก" },
+  { ch:3, q:"FULL vs ABBREVIATED Procedure", a:"<span class='highlight'>USE FULL CALL SIGNS / PROCEDURE</span>\n— ใช้ในสถานการณ์บังคับ\n<span class='highlight'>USE ABBREVIATED</span>\n— กลับสู่ปกติ\nสั่งโดย <span class='highlight'>NCS</span> (Net Control Station)" },
+  { ch:3, q:"การเทียบเวลา (TIME CHECK)", a:"<span class='highlight'>'TIME CHECK AT...'</span> เพื่อแจ้งเตรียม\nหยุดให้พนักงานเตรียมตัว\nนับถอยหลัง: <span class='highlight'>15s, 10s, 5-4-3-2-1</span>\nแล้วส่ง 'TIME....'" },
+  { ch:3, q:"การแจ้งกริด (GRID)", a:"นำด้วยคำพูดตามระเบียบ <span class='highlight'>'GRID'</span>\nส่ง<span class='highlight'>อักขระทีละตัว</span>\nหยุดชั่วขณะระหว่างกลุ่มคำทิศ\nตัวอย่าง: GRID Three Two Six (หยุด) Eight Four Seven" },
+  { ch:3, q:"SILENCE — สั่งห้ามใช้", a:"พูด <span class='highlight'>'SILENCE' 3 ครั้ง</span>หรือมากกว่า\n+ ความถี่/ตัวกำหนดความถี่\n+ <span class='highlight'>'ALL NETS'</span> = ทุกข่าย\nใช้ในสถานการณ์ฉุกเฉิน หยุดส่งทุกอย่างทันที" },
+
+  // ----- บทที่ 4 — สถานีสื่อสาร -----
+  { ch:4, q:"แบบฟอร์ม สสท.ทร.1-3", a:"<span class='highlight'>สสท.ทร.1</span> — กระดาษทำงานประจำข่าย\n<span class='highlight'>สสท.ทร.2</span> — บัญชีข่าวส่ง\n<span class='highlight'>สสท.ทร.3</span> — บัญชีข่าวรับ" },
+  { ch:4, q:"แบบฟอร์ม สสท.ทร.6 และ 8", a:"<span class='highlight'>สสท.ทร.6</span> — สมุดเดินเครื่อง\n<span class='highlight'>สสท.ทร.8</span> — กระดาษเขียนข่าวราชนาวี" },
+  { ch:4, q:"กระดาษเขียนข่าวราชนาวี — ฟอนต์", a:"ใช้อักษร <span class='highlight'>TH SarabunPSK</span>\n• ขนาด <span class='highlight'>20</span> — หัวเรื่อง\n• ขนาด <span class='highlight'>16</span> — ข้อความข่าว\n• ขนาด <span class='highlight'>12</span> — รายละเอียด" },
+  { ch:4, q:"ประเภทสถานีสื่อสาร", a:"• <span class='highlight'>ศูนย์ข่าว (ศข.)</span>\n• <span class='highlight'>หน่วยสื่อสารพิเศษ (นสพ.)</span>\n• <span class='highlight'>สถานีสื่อสารเรือ</span>\n• <span class='highlight'>สถานีสื่อสารอากาศยาน</span>" },
+  { ch:4, q:"เครื่องจ่ายไฟฟ้าของสถานีอากาศยาน", a:"<span class='highlight'>ขนาดความถี่สูง</span>\n<span class='highlight'>ขนาดกำลังดันสูง</span>\n<span class='highlight'>ขนาดเล็ก น้ำหนักเบา</span>\nเหมาะสมเฉพาะทางด้านยุทธวิธี" },
+  { ch:4, q:"การเบิก/ส่งคืนพัสดุสายสื่อสาร", a:"หน่วยเบิก → <span class='highlight'>สสท.ทร.</span> (หน่วยจ่าย)\nใช้แบบพิมพ์ของ <span class='highlight'>พธ.ทร.</span>\n<span class='highlight'>กกบ.สนผ.สสท.ทร.</span> รับผิดชอบพัสดุ" },
+
+  // ----- บทที่ 5 — รักษาความปลอดภัย -----
+  { ch:5, q:"3 ประเภทการรักษาความปลอดภัยสื่อสาร", a:"<span class='highlight'>1) ในการส่งข่าว</span>\n<span class='highlight'>2) ทางการรหัส</span>\n<span class='highlight'>3) เกี่ยวกับสถานที่ทางการสื่อสาร</span>" },
+  { ch:5, q:"ความมุ่งหมายการ รปภ.การส่งข่าว", a:"ป้องกันมิให้ผู้ไม่มีอำนาจหน้าที่ได้ล่วงรู้ หรือรอดพ้นจาก:\n• การ<span class='highlight'>ดักรับ</span> (Interception)\n• การ<span class='highlight'>วิเคราะห์</span>การรับ-ส่งข่าว\n• การ<span class='highlight'>ลวงเลียน</span> (Imitation)" },
+  { ch:5, q:"ตรวจสอบวัสดุลับทางสื่อสารบ่อยแค่ไหน?", a:"<span class='highlight'>ทุก 6 เดือน</span>\nหรือเมื่อ<span class='highlight'>เปลี่ยนตัวนายทะเบียน</span>วัสดุลับทางการสื่อสาร" },
+  { ch:5, q:"ตัวอย่างการละเมิด รปภ.สื่อสาร", a:"❌ เปิดเผยความถี่และเวลาส่งข่าว\n❌ <span class='highlight'>ใช้ชื่อหน่วยเป็นนามเรียกขาน</span>\n❌ สนทนาเรื่องส่วนตัว\n❌ ส่งข่าวลับโดยไม่เข้ารหัส\n❌ ฝ่าฝืนการห้ามใช้วิทยุ\n❌ ทวนข้อความรหัสเป็นข้อความธรรมดา" },
+  { ch:5, q:"รถวิทยุเฝ้าฟัง (Radio Monitoring)", a:"หน่วยที่ใช้<span class='highlight'>ตรวจสอบการละเมิด</span>การรักษาความปลอดภัยทางการสื่อสาร\nเพื่อค้นหาว่ามีการเปิดเผยข้อมูลโดยไม่ตั้งใจหรือไม่" },
+  { ch:5, q:"Data Link 2 ประเภท", a:"<span class='highlight'>Data Link</span> — เชื่อมโยงข้อมูลอัตโนมัติ\n<span class='highlight'>Tactical Data Link</span> — ทางยุทธวิธีอัตโนมัติ\nต้องมีการรักษาความปลอดภัยเฉพาะ" },
+  { ch:5, q:"การลงทัณฑ์การละเมิด รปภ.สื่อสาร", a:"การละเมิด<span class='highlight'>โดยเจตนาหรือไม่ก็ตาม</span>\nไม่ว่า<span class='highlight'>เกิดความเสียหายหรือไม่</span>\nถือเป็น<span class='highlight'>ความผิด</span>\nลงทัณฑ์ทางวินัยหรืออาญาได้ตามสภาพ" }
+];
+
+const quizData = [
+  // ===== บทที่ 1 — ข่าว =====
+  { ch:1, q:"ข่าวเข้าการรหัส แต่ละคำมีความยาวเท่าใด?", opts:["ไม่เกิน 3 อักษร","ไม่เกิน 5 อักษร","ไม่เกิน 7 อักษร","ไม่จำกัด"], ans:1, exp:"ข่าวเข้าการรหัสกำหนดให้คำหนึ่งๆ ต้องไม่ยาวเกินกว่า 5 อักษร แต่ละคำหรือรวมกันแล้วจะไม่ทราบความหมายปกติเลย เว้นแต่ถอดรหัสแล้ว" },
+  { ch:1, q:"วิธีการสื่อสารทางวิทยุที่เป็นวิธีหลักจากฝั่งให้เรือคือ?", opts:["Receipt Method","Intercept Method","Broadcast Method","Direct Method"], ans:2, exp:"Broadcast Method เป็นวิธีหลักจากสถานีฝั่งให้เรือในทะเล มีลักษณะสำคัญคือ 'ไม่มีการตอบรับ' เพื่อปกปิดที่ตั้งของเรือ" },
+  { ch:1, q:"วิธี Intercept Method ปัจจุบันใน ทร.ไทย?", opts:["ใช้กันแพร่หลาย","ใช้เฉพาะเรือดำน้ำ","ยังไม่มีใช้","เลิกใช้แล้ว"], ans:2, exp:"Intercept Method ใช้ในการสื่อสารของชาติพันธมิตร ใน ทร.ไทยยังไม่มีใช้" },
+  { ch:1, q:"ข้อดีหลักของ Broadcast Method คือ?", opts:["รวดเร็ว","เป็นมาตรการ รปภ. ปกปิดตำบลที่เรือ","ใช้คนน้อย","ประหยัดความถี่"], ans:1, exp:"Broadcast เป็นมาตรการรักษาความปลอดภัยในการส่งข่าว ปกปิดตำบลที่ของเรือ/กองเรือ และปกปิดชั้นหรือหน่วยเรือ" },
+  { ch:1, q:"ข่ายเรือ-ฝั่ง 'รอง' ใช้ในรัศมีกี่ไมล์?", opts:["50 ไมล์","100 ไมล์","500 ไมล์","1000 ไมล์"], ans:2, exp:"ข่ายการสื่อสารรองระหว่างเรือ-ฝั่ง ใช้ในรัศมี 500 ไมล์ ด้วยความถี่เดียวกับข่ายหลัก แต่ใช้กำลังส่งน้อย" },
+  { ch:1, q:"ข่ายประจำท้องถิ่นเรือ-ฝั่งใช้ความถี่ย่านใด?", opts:["LF/MF","HF","VHF/UHF","SHF"], ans:2, exp:"ข่ายประจำท้องถิ่นใช้ในรัศมี ~50 ไมล์ หรือเขตท่าเรือ ใช้ความถี่ย่าน VHF กับ UHF กำลังส่งต่ำ" },
+  { ch:1, q:"นามเรียกขานสากล HSMA หมายถึง?", opts:["ร.ล.จักรีนฤเบศร","ร.ล.เจ้าพระยา","ร.ล.อุดมเดช","USS Boxer"], ans:1, exp:"HSMA = ร.ล.เจ้าพระยา | HSNC = ร.ล.จักรีนฤเบศร | NBXR = USS Boxer (สัญชาติแสดงในตัวอักษรแรก/สองตัวแรก)" },
+  { ch:1, q:"ข่าวฉบับหนึ่งประกอบด้วยกี่ภาคหลัก?", opts:["2 ภาค","3 ภาค","4 ภาค","5 ภาค"], ans:1, exp:"ข่าวประกอบด้วย 3 ภาค: หัวข่าว (Heading), ข้อความข่าว (Text), ท้ายข่าว (Ending)" },
+  { ch:1, q:"แบบของข่าวที่ผู้ให้/ผู้รับอยู่นอกข้อความข่าวคือ?", opts:["ข่าวจ่าหน้าธรรมดา (Plaindress)","ข่าวจ่าหน้าธรรมดาอย่างย่อ","ข่าวจ่าหน้าเข้าประมวล","ข่าวเฉพาะ"], ans:0, exp:"ข่าวจ่าหน้าธรรมดา (Plaindress) — ตัวกำหนดของผู้ให้ข่าวและผู้รับอยู่นอกข้อความข่าว ข้อความเป็นภาษาธรรมดาหรือเข้าการลับ" },
+  { ch:1, q:"ข่าวเฉพาะ (Book Message) ใช้สัญญาณใด?", opts:["ZFH","ZOT","ZEX","ZWL"], ans:2, exp:"กำหนดคำว่า 'ข่าวเฉพาะ' หรือ 'ZEX' ไว้ในคำแนะนำประจำข่าว — ผู้รับไม่ทราบว่ามีใครรับร่วม" },
+  { ch:1, q:"ลำดับความเร่งด่วน 'ด่วนที่สุด' ต้องส่งภายในเวลาเท่าไร?", opts:["ไม่เกิน 5 นาที","ไม่เกิน 10 นาที","ไม่เกิน 30 นาที","ไม่เกิน 1 ชั่วโมง"], ans:1, exp:"ด่วนที่สุด (FLASH) — เร็วที่สุดแต่ไม่เกิน 10 นาที | ด่วนมาก = 30 นาที-1 ชม. | ด่วน = 1-6 ชม. | ปกติ = 3 ชม.-เริ่มงานวันใหม่" },
+  { ch:1, q:"ลำดับเร่งด่วน 'ด่วน' (P) ใช้เวลาปฏิบัติเท่าไร?", opts:["ไม่เกิน 10 นาที","30 นาที-1 ชม.","1-6 ชม.","มากกว่า 6 ชม."], ans:2, exp:"ด่วน (PRIORITY) ใช้เวลา 1-6 ชั่วโมง" },
+  { ch:1, q:"การรับ-ส่งข่าวธุรการกำหนดความเร่งด่วนสูงสุดได้ระดับใด?", opts:["ด่วนที่สุด","ด่วนมาก","ด่วน","ปกติ"], ans:2, exp:"ข่าวธุรการ (Routine Matters, Personnel) กำหนดความเร่งด่วนสูงสุดได้เพียง 'ด่วน' (PRIORITY) เท่านั้น" },
+  { ch:1, q:"ZULU TIME ตรงกับเวลาใด?", opts:["เวลาท้องถิ่น","UTC/GMT","เวลาออสเตรเลีย","เวลามาตรฐานสากลของแต่ละประเทศ"], ans:1, exp:"ZULU TIME = UTC = GMT — ทั้งสามชื่อมีความหมายเดียวกัน คือเวลาที่กรีนิช เส้นเมริเดียน 0°" },
+  { ch:1, q:"โซนเวลาทั้งโลกแบ่งออกเป็นกี่โซน?", opts:["12 โซน","18 โซน","24 โซน","36 โซน"], ans:2, exp:"โลกแบ่งเป็น 24 โซน แต่ละโซนครอบคลุม 15° (24×15° = 360°) เวลาต่างกัน 1 ชั่วโมง" },
+  { ch:1, q:"ข้ามเส้นเวลาสากลไปทางตะวันตก เวลาเปลี่ยนอย่างไร?", opts:["ได้เพิ่ม 1 วัน","สูญเสีย 1 วัน","ไม่เปลี่ยน","สูญเสีย 1 ชั่วโมง"], ans:1, exp:"ข้าม International Date Line ไปทางตะวันตก = สูญเสีย 1 วัน | ข้ามไปทางตะวันออก = ได้เวลาเพิ่ม 1 วัน" },
+  { ch:1, q:"ZOT ใช้กับข่าวประเภทใด?", opts:["ข่าวจ่าหน้าธรรมดา","ข่าวจ่าหน้าเข้าประมวล","ข่าวฝึก","ข่าวแจ้งภัย"], ans:1, exp:"ZOT ใช้กับข่าวจ่าหน้าเข้าประมวลเท่านั้น" },
+  { ch:1, q:"คำที่ใช้แทนชั้นความลับในข่าวฝึกหน่วยคือ?", opts:["DRILL","EXERCISE","TRAINING","PRACTICE"], ans:1, exp:"การฝึกของหน่วยใช้คำว่า 'EXERCISE' (ฝึก) เป็นคำแรกแทนชั้นความลับและคำสุดท้ายของข้อความ | การฝึกพนักงานใช้ 'DRILL' (ข่าวฝึก)" },
+
+  // ===== บทที่ 2 — วิทยุโทรเลข =====
+  { ch:2, q:"การส่งภาษาไทยคละกับสากล นำหน้าด้วยอะไร?", opts:["TH TH / EN EN","ท ท / EG EG","TT / EE","ไทย ไทย / สากล สากล"], ans:1, exp:"นำหน้าอักษรสากลด้วย 'EG EG' และนำหน้าอักษรไทยด้วย 'ท ท' (อักษรแรกของภาษาไทยไม่ต้องนำ ท ท)" },
+  { ch:2, q:"เลขสอบ LL: เลข 9 แทนด้วยอักษรใด?", opts:["A","T","N","V"], ans:2, exp:"เลขสอบ LL: 1=A, 2=U, 3=V, 4=4, 5=5, 6=6, 7=B, 8=D, 9=N, Ø=T (เลข 4,5,6 ใช้เลขจริง)" },
+  { ch:2, q:"DE คือคำย่อแทนคำใด?", opts:["From","This is/จาก","To","Calling"], ans:1, exp:"DE = This is / จาก ใช้คั่นระหว่างนามเรียกขานสถานีถูกเรียกและสถานีเรียก เช่น 730 DE 631 K" },
+  { ch:2, q:"K หมายความว่าอะไร?", opts:["จบการส่ง","คอยก่อน","ส่ง/มา (Go ahead)","ทดสอบ"], ans:2, exp:"K = ส่ง/มา (Go ahead, over) — ใช้ลงท้ายเมื่อจบส่งและรอตอบ ส่วน AR = จบการส่ง (ไม่ต้องตอบ)" },
+  { ch:2, q:"BT ใช้ทำหน้าที่ใด?", opts:["จบข่าว","แยกภาคหัวข่าว/ข้อความ/ท้าย","คอยก่อน","ทดสอบ"], ans:1, exp:"BT = แยกภาค ส่งต่อจากส่วนสุดท้ายของหัวข่าว และต่อจากข้อความข่าว เพื่อแบ่งภาคของข่าว" },
+  { ch:2, q:"AS หมายความว่าอย่างไร?", opts:["ส่งต่อ","คอยก่อน","ทั้งหมดหลังคำว่า","ทั้งหมดก่อนคำว่า"], ans:1, exp:"AS = คอยก่อน | AS+AR = จงคอย/ขอให้คอย | สถานีรับ AS ต้องคอยจนได้ K จึงส่งได้" },
+  { ch:2, q:"AA แตกต่างจาก AB อย่างไร?", opts:["AA=หน้าคำว่า, AB=หลังคำว่า","AA=หลังคำว่า, AB=หน้าคำว่า","AA=ทั้งหมด, AB=บางส่วน","ทั้งคู่หมายเหมือนกัน"], ans:1, exp:"AA = ทั้งหมดหลังคำว่า (All After) | AB = ทั้งหมดก่อนคำว่า (All Before)" },
+  { ch:2, q:"ลำดับเร่งด่วน Z (FLASH) คือ?", opts:["ปกติ","ด่วน","ด่วนมาก","ด่วนที่สุด"], ans:3, exp:"Z=FLASH ด่วนที่สุด | O=IMMEDIATE ด่วนมาก | P=PRIORITY ด่วน | R=ROUTINE ปกติ" },
+  { ch:2, q:"ZBO 3P 2R หมายถึงข่าวกี่ฉบับ ระดับใดบ้าง?", opts:["3 ปกติ + 2 ด่วน","3 ด่วน + 2 ปกติ","5 ด่วนรวมกัน","3 ฉบับเท่านั้น"], ans:1, exp:"ZBO + 3P 2R = 'ข้าพเจ้ามีข่าวด่วน 3 ฉบับ และข่าวปกติ 2 ฉบับ ถึงท่าน'" },
+  { ch:2, q:"สัญญาณทดสอบส่งอย่างไร?", opts:["AR AR AR + นาม","VVV ชุดละ 3 ตัว ไม่เกิน 3 ชุด + นาม + AR","TEST TEST TEST","K K K + นาม"], ans:1, exp:"VVV VVV VVV (3 ตัวต่อชุด ไม่เกิน 3 ชุด) ตามด้วยนามเรียกขานและ AR — ตัวอย่าง: VVV VVV VVV 852 AR" },
+  { ch:2, q:"QRK ของท่าน 4 หมายความว่า?", opts:["เลวมาก","พอใช้","ดี","ดีเยี่ยม"], ans:2, exp:"QRK 1-5: 1=เลวมาก, 2=เลว, 3=พอใช้, 4=ดี, 5=ดีเยี่ยม" },
+  { ch:2, q:"QAR ใช้ในกรณีใด?", opts:["มีอันตรายจะชน","ขอหยุดฟังในความถี่เฝ้าฟัง","มีข่าวกี่ฉบับ","อ่านได้ระดับใด"], ans:1, exp:"QAR = ข้าพเจ้าจะหยุดฟังในความถี่เฝ้าฟังเป็นเวลา.....นาที ได้หรือไม่" },
+  { ch:2, q:"QRS หมายความว่าอย่างไร?", opts:["ขอเพิ่มกำลังส่ง","ขอลดกำลังส่ง","ขอให้ส่งช้าลง","ขอให้หยุดส่ง"], ans:2, exp:"QRS = ข้าพเจ้าจะส่งให้ช้าลงอีกได้หรือไม่ / จงส่งให้ช้าลงอีก (...คำต่อนาที)" },
+  { ch:2, q:"การห้ามที่ห้ามในการส่งข่าวคือ?", opts:["เปลี่ยนข่าวระหว่าง precedence ถึง BT ตัวสุดท้าย","ใช้นามเรียกขาน","ส่งเลขที่ข่าว","ใช้สัญญาณ Q"], ans:0, exp:"ห้ามเปลี่ยนแปลงข่าวตั้งแต่เริ่มลำดับความเร่งด่วนจนถึงแยกภาค (BT) ตัวสุดท้าย คำย่อจะส่งเป็นคำธรรมดาไม่ได้" },
+
+  // ===== บทที่ 3 — วิทยุโทรศัพท์ =====
+  { ch:3, q:"RSVP ในเทคนิคการพูดทางวิทยุย่อมาจาก?", opts:["Reply-Speed-Volume-Pitch","Rhythm-Speed-Volume-Pitch","Receive-Send-Volume-Procedure","Read-Speak-Voice-Procedure"], ans:1, exp:"RSVP = Rhythm (จังหวะ), Speed (ความเร็ว), Volume (ความดัง), Pitch (ระดับเสียง)" },
+  { ch:3, q:"ความเร็วในการพูดทางวิทยุควรเป็นอย่างไร?", opts:["เร็วกว่าการสนทนาปกติ","เท่าๆ กับการสนทนา","ช้ากว่าการสนทนาเล็กน้อย","ช้ามากเป็นคำต่อคำ"], ans:2, exp:"พูดให้ช้ากว่าการสนทนากันตามปกติเล็กน้อย เพื่อให้ผู้รับจดบันทึกได้ทัน" },
+  { ch:3, q:"ระดับเสียง (Pitch) ที่เหมาะสมคือ?", opts:["สูงกว่าการสนทนาเล็กน้อย","ต่ำกว่าปกติ","สูงมากๆ","เท่ากับปกติ"], ans:0, exp:"ใช้ระดับเสียงสูงกว่าการสนทนากันตามปกติเล็กน้อย เพื่อเพิ่มความชัดเจนของเสียงให้แจ่มใสขึ้น" },
+  { ch:3, q:"การใช้ความดังเสียงในการพูดทางวิทยุที่ถูกต้อง?", opts:["ตะโกนให้ดัง","พูดเบาๆ เข้าไมโครโฟน","พูดดังกว่าปกติ 2 เท่า","ใช้เสียงปกติ"], ans:1, exp:"พูดด้วยเสียงเบาๆ เข้าที่ไมโครโฟน — ห้ามตะโกน เพราะจะเกิดเสียงเพี้ยน (ใช้ Whisper Facility ได้)" },
+  { ch:3, q:"อุปกรณ์ใดดีกว่าลำโพงในที่เสียงดัง?", opts:["ลำโพงสเตอริโอ","Headset แบบมี Noise Cancelling Microphone","วิทยุติดรถ","ไมโครโฟนแบบไร้สาย"], ans:1, exp:"Headset แบบมีตัวตัดเสียงรบกวนที่ไมโครโฟน (Noise Cancelling) ดีกว่าลำโพง เพราะให้เสียงสัญญาณดังเข้าหูผู้ใช้โดยตรง" },
+  { ch:3, q:"Pressel หมายถึงอะไร?", opts:["ปุ่มเปิด/ปิดเครื่อง","สวิทช์กดพูด-ปล่อยฟัง","ปุ่มปรับความดัง","ปุ่มเปลี่ยนความถี่"], ans:1, exp:"Pressel = สวิทช์ Press-to-Talk กดพูด-ปล่อยฟัง ควรปล่อยมือขณะหยุดพูดเพื่อเปิดโอกาสสถานีอื่นแทรก" },
+  { ch:3, q:"ROGER แตกต่างจาก WILCO อย่างไร?", opts:["ROGER=จะปฏิบัติ, WILCO=ทราบ","ROGER=ทราบ, WILCO=จะปฏิบัติตาม","ทั้งคู่เหมือนกัน","ใช้พร้อมกันได้"], ans:1, exp:"ROGER = ทราบแล้ว (ได้รับข่าว) | WILCO = Will Comply จะปฏิบัติตาม | ห้ามใช้ ROGER WILCO พร้อมกัน เพราะ WILCO รวม ROGER อยู่แล้ว" },
+  { ch:3, q:"OVER ใช้ในกรณีใด?", opts:["จบส่ง รอตอบ","จบติดต่อ ไม่ต้องตอบ","ทราบ","ส่งซ้ำ"], ans:0, exp:"OVER = เปลี่ยน (จบส่ง รอตอบ) | OUT = เลิก (จบติดต่อ ไม่ต้องตอบ) | ห้ามใช้ OVER OUT พร้อมกัน" },
+  { ch:3, q:"คำใดใช้สั่งให้ทวนข้อความที่ส่ง?", opts:["REPEAT","SAY AGAIN","REPLAY","RESTATE"], ans:1, exp:"SAY AGAIN = ขอให้ทวน — ห้ามใช้ REPEAT (ใช้ในงานปืนใหญ่/ทหาร) | I SAY AGAIN = จะส่งซ้ำ" },
+  { ch:3, q:"USE FULL CALL SIGNS สั่งโดยใคร?", opts:["พนักงานวิทยุ","นายทหารเรือ","NCS (Net Control Station)","หัวหน้าสถานี"], ans:2, exp:"NCS (สถานีบังคับข่าย) เป็นผู้สั่งให้ใช้ FULL/ABBREVIATED CALL SIGNS หรือ PROCEDURE ตามสถานการณ์" },
+  { ch:3, q:"การเทียบเวลานับถอยหลังเริ่มจาก?", opts:["20 วินาที","15 วินาที, 10 วินาที, 5-4-3-2-1","30 วินาที","นับถอยจาก 60"], ans:1, exp:"นับ One Five Seconds → One Zero Seconds → Five Four Three Two One → TIME ..." },
+  { ch:3, q:"การแจ้งกริด (GRID) ส่งอย่างไร?", opts:["ส่งเป็นคำเดียว","ส่งเป็นอักขระทีละตัว มีหยุดชั่วขณะระหว่างกลุ่มทิศ","ส่งเป็นเลขคู่","ส่งภาษาธรรมดา"], ans:1, exp:"การแจ้งกริดส่งเป็นอักขระทีละตัวและตัวอักษรทั้งหมดต้องอ่านออกเสียง — มีหยุดชั่วขณะระหว่างกลุ่มคำแสดงทิศ นำด้วยคำว่า 'GRID'" },
+  { ch:3, q:"คำสั่ง SILENCE ต้องพูดกี่ครั้ง?", opts:["1 ครั้ง","2 ครั้ง","3 ครั้งหรือมากกว่า","5 ครั้ง"], ans:2, exp:"SILENCE พูด 3 ครั้งหรือมากกว่า ตามด้วยความถี่/ตัวกำหนดความถี่ + 'ALL NETS' (ถ้าทุกข่าย) — สั่งหยุดส่งทันที" },
+
+  // ===== บทที่ 4 — สถานีสื่อสาร =====
+  { ch:4, q:"แบบฟอร์ม สสท.ทร.1 คืออะไร?", opts:["บัญชีข่าวส่ง","กระดาษทำงานประจำข่าย","กระดาษเขียนข่าว","สมุดเดินเครื่อง"], ans:1, exp:"สสท.ทร.1 = กระดาษทำงานประจำข่าย | สสท.ทร.2 = บัญชีข่าวส่ง | สสท.ทร.3 = บัญชีข่าวรับ" },
+  { ch:4, q:"แบบฟอร์ม สสท.ทร.8 คืออะไร?", opts:["บัญชีข่าวรับ","กระดาษเขียนข่าวราชนาวี","สมุดเดินเครื่อง","สมุดประวัติประจำเครื่อง"], ans:1, exp:"สสท.ทร.8 = กระดาษเขียนข่าวราชนาวี | สสท.ทร.6 = สมุดเดินเครื่อง" },
+  { ch:4, q:"กระดาษเขียนข่าวราชนาวี ใช้ฟอนต์ใด?", opts:["TH Sarabun New ขนาด 14","TH SarabunPSK ขนาด 16 (ข้อความ)","Cordia New ขนาด 14","Angsana New ขนาด 16"], ans:1, exp:"TH SarabunPSK ขนาด 20 (หัวเรื่อง), 16 (ข้อความข่าว), 12 (รายละเอียด)" },
+  { ch:4, q:"ประเภทสถานีสื่อสารใน ทร. มีกี่ประเภท?", opts:["2","3","4","5"], ans:2, exp:"ประเภทสถานี: ศูนย์ข่าว (ศข.), หน่วยสื่อสารพิเศษ (นสพ.), สถานีสื่อสารเรือ, สถานีสื่อสารอากาศยาน" },
+  { ch:4, q:"เครื่องจ่ายไฟฟ้าของสถานีสื่อสารอากาศยานต้องเป็นแบบใด?", opts:["ขนาดใหญ่ น้ำหนักมาก","ความถี่ต่ำ กำลังต่ำ","ความถี่สูง กำลังดันสูง ขนาดเล็ก น้ำหนักเบา","ใช้ AC 220V"], ans:2, exp:"เครื่องจ่ายกำลังไฟฟ้าของสถานีอากาศยานมีลักษณะเฉพาะ: ความถี่สูง, กำลังดันสูง, ขนาดเล็ก น้ำหนักเบา เพื่อเหมาะกับยุทธวิธี" },
+  { ch:4, q:"การเบิก/ส่งคืนพัสดุสายสื่อสารใช้แบบพิมพ์ของหน่วยใด?", opts:["สสท.ทร.","พธ.ทร. (กรมพลาธิการ)","ทร.","กกบ."], ans:1, exp:"ใช้แบบพิมพ์ใบเบิก/พัสดุของ พธ.ทร. (กรมพลาธิการทหารเรือ) — กกบ.สนผ.สสท.ทร. รับผิดชอบพัสดุสายสื่อสาร" },
+  { ch:4, q:"หน่วยใดเป็น 'หน่วยจ่าย' พัสดุสายสื่อสารของ ทร.?", opts:["พธ.ทร.","สสท.ทร.","กกบ.","กฝร."], ans:1, exp:"หน่วยเบิก (หน่วยต่างๆ) → สสท.ทร. (หน่วยจ่าย) | สสท.ทร. มี 3 หน่วยรับผิดชอบ: มว.คลังสื่อสาร, กนผ.สนผ., กสส.สปก." },
+  { ch:4, q:"หน่วย NCS ในข่ายมีบทบาทใด?", opts:["รับข่าวอย่างเดียว","สถานีบังคับข่าย — สั่งการการสื่อสาร","ส่งสัญญาณทดสอบ","กระจายข่าวให้พันธมิตร"], ans:1, exp:"NCS (Net Control Station) สถานีบังคับข่ายในการสั่งการให้ใช้ระเบียบเต็ม/ย่อ การปรับความถี่ การห้ามใช้ ฯลฯ" },
+
+  // ===== บทที่ 5 — รักษาความปลอดภัย =====
+  { ch:5, q:"การรักษาความปลอดภัยทางการสื่อสารแบ่งเป็นกี่ประเภท?", opts:["2","3","4","5"], ans:1, exp:"3 ประเภท: 1) ในการส่งข่าว 2) ทางการรหัส 3) เกี่ยวกับสถานที่ทางการสื่อสาร" },
+  { ch:5, q:"ความมุ่งหมายของการ รปภ.การส่งข่าวคือป้องกันสิ่งใด?", opts:["การโจรกรรม","การดักรับ การวิเคราะห์การรับ-ส่งข่าว และการลวงเลียน","การรบกวนความถี่","การชนกันของเรือ"], ans:1, exp:"ป้องกันมิให้ผู้ไม่มีอำนาจหน้าที่ได้ล่วงรู้ หรือรอดพ้นจากการดักรับ การวิเคราะห์การรับ-ส่งข่าว และการลวงเลียน" },
+  { ch:5, q:"ต้องสำรวจตรวจสอบวัสดุลับทางการสื่อสารบ่อยแค่ไหน?", opts:["ทุกเดือน","ทุก 3 เดือน","ทุก 6 เดือน","ทุกปี"], ans:2, exp:"ทุก 6 เดือน หรือเมื่อมีการเปลี่ยนตัวนายทะเบียนวัสดุลับทางการสื่อสาร" },
+  { ch:5, q:"ข้อใดต่อไปนี้เป็นการละเมิด รปภ.สื่อสาร?", opts:["ใช้นามเรียกขานตามที่กำหนด","ใช้ชื่อหน่วยเป็นนามเรียกขาน","เก็บวัสดุลับในที่ปลอดภัย","เข้ารหัสข่าวลับก่อนส่ง"], ans:1, exp:"การใช้ชื่อหน่วยเป็นนามเรียกขานเป็นการละเมิด — ทำให้ฝ่ายตรงข้ามรู้หน่วยทันที" },
+  { ch:5, q:"การละเมิด รปภ.สื่อสาร โดยไม่เจตนา เป็นความผิดหรือไม่?", opts:["ไม่เป็นความผิด","เป็นความผิดเฉพาะเมื่อเกิดความเสียหาย","เป็นความผิด ไม่ว่าเจตนาหรือไม่ และไม่ว่าเสียหายหรือไม่","เป็นความผิดเฉพาะกรณีเจตนา"], ans:2, exp:"การละเมิดโดยเจตนาหรือไม่เจตนา และไม่ว่าจะเกิดความเสียหายหรือไม่ ถือเป็นความผิดทั้งสิ้น ลงทัณฑ์ทางวินัยหรืออาญาได้" },
+  { ch:5, q:"รถวิทยุเฝ้าฟัง (Radio Monitoring) มีหน้าที่อะไร?", opts:["เก็บภาษีคลื่นความถี่","ตรวจสอบการละเมิดการรักษาความปลอดภัยทางการสื่อสาร","ส่งสัญญาณแจ้งภัย","ติดต่อพันธมิตร"], ans:1, exp:"รถวิทยุเฝ้าฟังใช้ตรวจสอบการละเมิดการรักษาความปลอดภัย เพื่อค้นหาว่ามีการเปิดเผยข้อมูลโดยไม่ตั้งใจหรือไม่" },
+  { ch:5, q:"มาตรา 512-513 พูดถึงระบบใด?", opts:["ระบบเสียงตามสาย","Data Link และ Tactical Data Link","ระบบโทรศัพท์","ระบบอินเทอร์เน็ต"], ans:1, exp:"512 = Data Link (เชื่อมโยงข้อมูลอัตโนมัติ) | 513 = Tactical Data Link (ทางยุทธวิธีอัตโนมัติ)" },
+  { ch:5, q:"การส่งข่าวลับทางวิทยุโดยไม่เข้าประมวลลับ ถือว่า?", opts:["ปกติทำได้","เป็นการละเมิด รปภ.สื่อสาร","ทำได้ในยามฉุกเฉิน","ทำได้กับพันธมิตรเท่านั้น"], ans:1, exp:"การส่งข่าวที่มีชั้นลับทางวิทยุโดยไม่เข้าประมวลลับหรือรหัส เป็นตัวอย่างการละเมิด รปภ.สื่อสาร" },
+  { ch:5, q:"ข้อใดไม่ใช่การละเมิด รปภ.สื่อสาร?", opts:["ฝ่าฝืนการห้ามใช้วิทยุ","สนทนาส่วนตัวระหว่างพนักงานวิทยุ","ทวนข้อความรหัสเป็นข้อความธรรมดา","ใช้นามเรียกขานที่ได้รับมอบหมาย"], ans:3, exp:"การใช้นามเรียกขานที่ได้รับมอบหมายเป็นการปฏิบัติที่ถูกต้อง ส่วนข้ออื่นเป็นการละเมิด รปภ.สื่อสาร" },
+  { ch:5, q:"514 Physical Security คือ?", opts:["ความปลอดภัยทางสารสนเทศ","ความปลอดภัยทางวัตถุ — การป้องกันทางกายภาพ","ความปลอดภัยทางคลื่น","ความปลอดภัยของบุคลากร"], ans:1, exp:"Physical Security (ทางวัตถุ) คือการป้องกันทางกายภาพต่อสถานที่ อุปกรณ์ และวัสดุลับทางการสื่อสาร" }
+];
+
+const referenceData = [
+  { title:"📨 ลำดับความเร่งด่วน 4 ระดับ + เวลาปฏิบัติ", rows:[
+    ["Z (FLASH) ⭐","ด่วนที่สุด — ≤ 10 นาที"],
+    ["O (IMMEDIATE)","ด่วนมาก — 30 นาที-1 ชม."],
+    ["P (PRIORITY)","ด่วน — 1-6 ชม."],
+    ["R (ROUTINE)","ปกติ — 3 ชม.-เริ่มงานวันใหม่"],
+    ["💡 ข่าวธุรการ","สูงสุดได้แค่ 'ด่วน' (P)"]
+  ]},
+  { title:"📡 3 วิธีการสื่อสารทางวิทยุ", rows:[
+    ["1. Receipt","ฝ่ายรับตอบรับทุกฉบับ"],
+    ["Receipt ข้อดี","เชื่อถือได้ แก้คำผิด"],
+    ["Receipt ข้อเสีย","เปิดเผยที่ตั้ง/หน่วย"],
+    ["2. Intercept","ฝ่ายดักรับไม่ตอบ"],
+    ["Intercept สถานะ","ทร.ไทยยังไม่มีใช้"],
+    ["3. Broadcast ⭐","ฝั่งให้เรือ ไม่มีตอบรับ"],
+    ["Broadcast ข้อดี","รปภ. ปกปิดที่ตั้งเรือ"]
+  ]},
+  { title:"🌐 ข่ายเรือ-ฝั่ง 3 ข่าย", rows:[
+    ["หลัก","ระยะไกล กำลังสูง"],
+    ["รอง","รัศมี 500 ไมล์ กำลังต่ำ"],
+    ["ประจำท้องถิ่น","~50 ไมล์ ใช้ VHF/UHF"],
+    ["💡 Ship-Shore Series","Harmonic เช่น 2088, 4176, 8352"]
+  ]},
+  { title:"🔤 Prosigns สำคัญ (โทรเลข)", rows:[
+    ["DE","This is / จาก"],
+    ["K ⭐","ส่ง/มา (Go ahead)"],
+    ["AR","จบการส่ง"],
+    ["AS","คอยก่อน"],
+    ["AS+AR","จงคอย"],
+    ["BT","แยกภาค"],
+    ["AA","ทั้งหมดหลังคำว่า"],
+    ["AB","ทั้งหมดก่อนคำว่า"],
+    ["C","ถูกต้อง (CHARLIE)"],
+    ["EEEEEEEE","CORRECTION ขอแก้"]
+  ]},
+  { title:"🎙️ PROWORDS (วิทยุโทรศัพท์)", rows:[
+    ["THIS IS","จาก"],
+    ["OVER ⭐","เปลี่ยน (จบส่ง รอตอบ)"],
+    ["OUT ⭐","เลิก (ไม่ต้องตอบ)"],
+    ["ROGER","ทราบแล้ว"],
+    ["WILCO","จะปฏิบัติตาม"],
+    ["SAY AGAIN","ขอทวน"],
+    ["I SAY AGAIN","จะส่งซ้ำ"],
+    ["CORRECT","ถูกต้อง"],
+    ["CORRECTION","ขอแก้"],
+    ["DISREGARD THIS-OUT","ยกเลิก"],
+    ["BREAK","แยกภาค"],
+    ["EXEMPT","ยกเว้น"]
+  ]},
+  { title:"🎤 RSVP — เทคนิคพูดวิทยุ", rows:[
+    ["R","Rhythm — จังหวะ"],
+    ["S","Speed — ช้ากว่าสนทนาเล็กน้อย"],
+    ["V","Volume — เสียงเบาเข้าไมค์"],
+    ["P","Pitch — สูงกว่าสนทนาเล็กน้อย"],
+    ["💡 Headset","Noise Cancelling Microphone"],
+    ["💡 Pressel","ปล่อยมือขณะหยุดพูด"]
+  ]},
+  { title:"🌍 โซนเวลาโลก (24 โซน)", rows:[
+    ["Z (ZERO)","GMT/UTC/ZULU — กรีนิช 0°"],
+    ["A-M (ยกเว้น J)","ทางตะวันออก -1 ถึง -12"],
+    ["N-Y","ทางตะวันตก +1 ถึง +12"],
+    ["1 โซน","15° ครอบคลุม / 1 ชม."],
+    ["International Date Line","180° (กลางโซน 12)"],
+    ["ข้ามตะวันตก","สูญเสีย 1 วัน"],
+    ["ข้ามตะวันออก","ได้เพิ่ม 1 วัน"]
+  ]},
+  { title:"📋 แบบฟอร์ม สสท.ทร.", rows:[
+    ["สสท.ทร.1","กระดาษทำงานประจำข่าย"],
+    ["สสท.ทร.2","บัญชีข่าวส่ง"],
+    ["สสท.ทร.3","บัญชีข่าวรับ"],
+    ["สสท.ทร.6","สมุดเดินเครื่อง"],
+    ["สสท.ทร.8 ⭐","กระดาษเขียนข่าวราชนาวี"],
+    ["💡 ฟอนต์","TH SarabunPSK"],
+    ["ขนาด 20","หัวเรื่อง"],
+    ["ขนาด 16","ข้อความข่าว"],
+    ["ขนาด 12","รายละเอียด"]
+  ]},
+  { title:"🔐 รปภ.การสื่อสาร 3 ประเภท", rows:[
+    ["1.","ในการส่งข่าว"],
+    ["2.","ทางการรหัส"],
+    ["3.","เกี่ยวกับสถานที่ทางการสื่อสาร"],
+    ["💡 ป้องกัน","ดักรับ + วิเคราะห์ + ลวงเลียน"],
+    ["⏰ ตรวจสอบวัสดุลับ","ทุก 6 เดือน"],
+    ["📋 Data Link","มาตรา 512"],
+    ["🎯 Tactical Data Link","มาตรา 513"],
+    ["🏛️ Physical Security","มาตรา 514"]
+  ]},
+  { title:"🚫 ตัวอย่างการละเมิด รปภ.สื่อสาร", rows:[
+    ["❌","เปิดเผยความถี่และเวลาส่งข่าว"],
+    ["❌","ใช้ชื่อหน่วยเป็นนามเรียกขาน"],
+    ["❌","สนทนาเรื่องส่วนตัว"],
+    ["❌","ส่งข่าวลับทางวิทยุไม่เข้ารหัส"],
+    ["❌","ส่งข่าวลับที่สุดทางสายไม่เข้ารหัส"],
+    ["❌","ฝ่าฝืนการห้ามใช้วิทยุ"],
+    ["❌","ทวนรหัสเป็นข้อความธรรมดา"],
+    ["❌","ส่งกำหนดเดินทางบุคคลสำคัญ"],
+    ["💡","ผิด ไม่ว่าเจตนา/เสียหายหรือไม่"]
+  ]},
+  { title:"🔢 เลขสอบ (LL) — ภาษาไทย", rows:[
+    ["1 = A","6 = 6"],
+    ["2 = U","7 = B"],
+    ["3 = V","8 = D"],
+    ["4 = 4","9 = N"],
+    ["5 = 5","Ø = T"],
+    ["💡","เลข 4, 5, 6 ใช้เลขจริง"]
+  ]},
+  { title:"🔤 ภาษาคละกัน (ทร.ไทย)", rows:[
+    ["EG EG","นำหน้าอักษรสากล"],
+    ["ท ท","นำหน้าอักษรไทย"],
+    ["💡","อักษรแรกของภาษาไทยไม่ต้องนำ ท ท"],
+    ["📌","ใช้เฉพาะใน ทร.ไทยเท่านั้น"]
+  ]}
+];
+
+// ===== STATE =====
+let fcCards = [], fcIndex = 0, fcFlipped = false;
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+
+// ===== INIT =====
+function init() {
+  document.getElementById('subjectIcon').textContent = '⚓';
+  document.getElementById('subjectName').textContent = 'ระเบียบปฏิบัติการสื่อสารราชนาวี';
+  document.getElementById('overviewLabel').textContent = 'เนื้อหา ' + chapters.length + ' บท — คลิกการ์ดเพื่อดูรายละเอียด';
+
+  // Build chapter filters
+  const chNums = [...new Set(flashcards.map(c => c.ch))].sort((a,b)=>a-b);
+  const fcSel = document.getElementById('fcChapterFilter');
+  const qzSel = document.getElementById('quizChapterFilter');
+  chNums.forEach(n => {
+    const ch = chapters.find(c => c.num === n);
+    const label = ch ? `บทที่ ${n} — ${ch.title}` : `บทที่ ${n}`;
+    fcSel.innerHTML += `<option value="${n}">${label}</option>`;
+    qzSel.innerHTML += `<option value="${n}">${label}</option>`;
+  });
+
+  renderChapters();
+  renderReference();
+  initFlashcards();
+}
+
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===== CHAPTERS =====
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = chapters.map(c => {
+    const detailHTML = (c.detail||[]).map(d => `
+      <div style="margin-top:10px">
+        <div style="font-size:10px;font-weight:600;color:#FCD34D;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:4px">${d.h}</div>
+        <div style="font-size:12px;color:var(--white);line-height:1.7;opacity:.85">${(d.b||'').split('|').map(s=>`<p style="margin-bottom:3px">• ${s.trim()}</p>`).join('')}</div>
+      </div>
+    `).join('');
+    const topicsHTML = (c.topics||[]).map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const summaryHTML = c.summary ? `<div style="font-size:12px;color:#FCD34D;margin-bottom:10px;line-height:1.5;font-style:italic;opacity:.85">${c.summary}</div>` : '';
+    return `
+      <div class="chapter-card" onclick="this.querySelector('.ch-detail').style.display=this.querySelector('.ch-detail').style.display==='none'?'block':'none'; this.querySelector('.ch-toggle').textContent=this.querySelector('.ch-detail').style.display==='none'?'▼ คลิกดูรายละเอียด':'▲ ซ่อน'">
+        <div class="ch-num">บทที่ ${c.num}</div>
+        <div class="ch-title">${c.title}</div>
+        ${summaryHTML}
+        <div class="ch-topics">${topicsHTML}</div>
+        ${detailHTML ? `<div class="ch-detail" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${detailHTML}</div><div class="ch-toggle" style="font-size:10px;color:var(--muted);margin-top:8px">▼ คลิกดูรายละเอียด</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+function initFlashcards(filter='all') {
+  fcCards = filter === 'all' ? [...flashcards] : flashcards.filter(c => String(c.ch) === String(filter));
+  fcIndex = 0;
+  renderCard();
+}
+function filterFlashcards() {
+  initFlashcards(document.getElementById('fcChapterFilter').value);
+}
+function shuffleCards() {
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIndex=0; renderCard();
+}
+function resetCards() { fcIndex=0; renderCard(); }
+function renderCard() {
+  if(!fcCards.length) return;
+  const card = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardChapterLabel').textContent = `บทที่ ${card.ch}`;
+  document.getElementById('cardChapterLabel2').textContent = `บทที่ ${card.ch} — คำตอบ`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${fcCards.length}`;
+  document.getElementById('cardProgressFill').style.width = ((fcIndex+1)/fcCards.length*100).toFixed(0)+'%';
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('cardInner').classList.toggle('flipped',fcFlipped); }
+function nextCard() { if(fcIndex<fcCards.length-1){ fcIndex++; renderCard(); } }
+function prevCard() { if(fcIndex>0){ fcIndex--; renderCard(); } }
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterFilter').value;
+  const count = parseInt(document.getElementById('quizCount').value);
+  let pool = chFilter==='all' ? [...quizData] : quizData.filter(q => String(q.ch)===String(chFilter));
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(count,pool.length));
+  quizQuestions=pool; quizIndex=0; quizScore=0;
+  document.getElementById('quizStartScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='none';
+  document.getElementById('quizActiveScreen').style.display='block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if(quizIndex>=quizQuestions.length){ showResult(); return; }
+  quizAnswered=false;
+  const q=quizQuestions[quizIndex];
+  const total=quizQuestions.length;
+  document.getElementById('quizQLabel').textContent=`${quizIndex+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width=(quizIndex/total*100).toFixed(0)+'%';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+  document.getElementById('quizChapterTag').textContent=`บทที่ ${q.ch}`;
+  document.getElementById('quizQText').textContent=q.q;
+  document.getElementById('quizExplanation').classList.remove('visible');
+  document.getElementById('quizNextBtn').style.display='none';
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-option" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span>
+    </div>`).join('');
+}
+function answerQuiz(idx) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizQuestions[quizIndex];
+  if(idx===q.ans) quizScore++;
+  document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) el.classList.add('wrong');
+  });
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<strong>${idx===q.ans?'✓ ถูกต้อง':'✗ ไม่ถูกต้อง'}</strong> — ${q.exp}`;
+  exp.classList.add('visible');
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function showResult() {
+  document.getElementById('quizActiveScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='block';
+  const total=quizQuestions.length;
+  const pct=Math.round(quizScore/total*100);
+  document.getElementById('resultScore').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=quizScore;
+  document.getElementById('resWrong').textContent=total-quizScore;
+  document.getElementById('resTotal').textContent=total;
+  let grade,color;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม — พร้อมสอบ!';color='var(--green)';}
+  else if(pct>=60){grade='📘 ผ่าน — ทบทวนเพิ่มเติม';color='var(--gold)';}
+  else{grade='📖 ต้องทบทวน — ศึกษาเนื้อหาอีกครั้ง';color='var(--red)';}
+  const el=document.getElementById('resultGrade');
+  el.textContent=grade; el.style.color=color;
+}
+
+// ===== REFERENCE =====
+function renderReference() {
+  const grid=document.getElementById('refGrid');
+  if(!referenceData||!referenceData.length){ grid.innerHTML='<p style="color:var(--muted)">ยังไม่มีตารางอ้างอิง</p>'; return; }
+  grid.innerHTML=referenceData.map(sec=>`
+    <div class="ref-card">
+      <div class="ref-title">${sec.title||sec.t}</div>
+      <table class="ref-table">
+        ${(sec.rows||[]).map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td></tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+
+init();
+
+</script>
+</body>
+</html>

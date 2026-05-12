@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การสื่อสารสากล — สสท.ทร. พ.ศ.2568</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    /* ===== Memory-Optimized Color Palette =====
+       งานวิจัยทางจิตวิทยาสีสำหรับการเรียนรู้:
+       - Teal/Cyan = สีเย็น ช่วยสมาธิและความจำระยะยาว
+       - Amber/Gold = สีอุ่น เป็นจุดเน้น (von Restorff effect — ช่วยจำสิ่งที่แตกต่าง)
+       - Sage Green = สีบวก ลดความเครียด ใช้สำหรับคำตอบถูก
+       - Soft Coral = สีแดงนุ่ม ไม่กระตุ้นความเครียด ใช้สำหรับคำตอบผิด
+       - Off-white บน Warm Navy = ลดอาการตาล้าจากการอ่านนาน */
+
+    --navy: #0F1B2E;        /* warm dark navy - ลดความเย็นเกินไป สบายตา */
+    --navy2: #1A2942;       /* card background, slightly elevated */
+    --blue: #1E3A6E;        /* deep blue - secondary surfaces */
+    --blue2: #14B8A6;       /* teal - main interactive (button) — ช่วยสมาธิ */
+    --cyan: #5EEAD4;        /* soft teal - primary accent — สบายตา ตื่นตัวอ่อน */
+    --cyan2: #A7F3D0;       /* very soft teal - subtitles/labels */
+    --gold: #FCD34D;        /* warm amber - memory cue ⭐ */
+    --gold2: #FEF3C7;       /* soft amber - highlight text */
+    --green: #86EFAC;       /* sage green - success, calm reinforcement */
+    --red: #FCA5A5;         /* soft coral - error, gentle */
+    --orange: #FDBA74;      /* soft orange - warning */
+    --white: #F1F5F9;       /* off-white - main text (ไม่ขาวจัด ลดตาล้า) */
+    --muted: #94A3B8;       /* cool gray - secondary text */
+    --card: rgba(167,243,208,0.04);  /* very subtle teal tint on cards */
+    --border: rgba(94,234,212,0.18); /* soft teal border */
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== HEADER ===== */
+  .app-header {
+    background: var(--navy2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    flex-shrink: 0;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px -2px rgba(94,234,212,0.4);
+  }
+  .logo-text { font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .logo-sub { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+  .nav-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    padding: 8px 0;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+  }
+  .nav-tab:hover { background: var(--card); color: var(--white); }
+  .nav-tab.active { background: rgba(94,234,212,0.15); border-color: var(--cyan); color: var(--cyan); font-weight: 600; }
+
+  /* ===== MAIN ===== */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== CHAPTER OVERVIEW ===== */
+  .section-title {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--cyan); text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .chapters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .chapter-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .chapter-card:hover { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 8px 24px -8px rgba(94,234,212,0.25); }
+  .chapter-card:hover::before { opacity: 1; }
+  .ch-num { font-size: 10px; color: var(--cyan); font-weight: 600; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .ch-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+  .ch-topics { display: flex; flex-wrap: wrap; gap: 5px; }
+  .topic-tag {
+    font-size: 10px; padding: 2px 8px; border-radius: 20px;
+    background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.25);
+    color: var(--cyan2);
+  }
+
+  /* ===== FLASHCARD ===== */
+  .flashcard-controls {
+    display: flex; gap: 10px; align-items: center;
+    margin-bottom: 1.5rem; flex-wrap: wrap;
+  }
+  .fc-filter {
+    padding: 7px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid var(--border); background: var(--card);
+    color: var(--white); cursor: pointer; font-family: 'Sarabun', sans-serif;
+  }
+  .fc-filter option { background: var(--navy2); }
+  .btn {
+    padding: 8px 18px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.15s; font-family: 'Sarabun', sans-serif;
+  }
+  .btn-primary { background: var(--blue2); color: var(--navy); font-weight: 700; }
+  .btn-primary:hover { background: var(--cyan); color: var(--navy); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--white); border-color: var(--cyan); }
+  .btn-green { background: var(--green); color: var(--navy); }
+  .btn-red { background: var(--red); color: white; }
+
+  .card-stage {
+    perspective: 1200px;
+    height: 300px;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+  }
+  .card-inner {
+    position: relative; width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute; width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    padding: 2rem;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  .card-front {
+    background: linear-gradient(135deg, var(--navy2), #1E3A6E);
+    border: 1px solid var(--border);
+  }
+  .card-back {
+    background: linear-gradient(135deg, #0E2620, #1A4D3D);
+    border: 1px solid rgba(134,239,172,0.3);
+    transform: rotateY(180deg);
+  }
+  .card-chapter-label {
+    font-size: 10px; letter-spacing: 0.1em; color: var(--cyan); font-weight: 600;
+    text-transform: uppercase; margin-bottom: 1rem; opacity: 0.8;
+  }
+  .card-question { font-size: 18px; font-weight: 600; line-height: 1.5; max-width: 680px; }
+  .card-hint { font-size: 12px; color: var(--muted); margin-top: 1.5rem; }
+  .card-answer { font-size: 16px; line-height: 1.6; max-width: 680px; }
+  .card-answer .highlight { color: var(--gold); font-weight: 700; text-shadow: 0 0 12px rgba(252,211,77,0.25); }
+  .card-answer .code { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--cyan2); }
+
+  .card-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .card-progress {
+    flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;
+  }
+  .card-progress-fill { height: 100%; background: var(--cyan); border-radius: 4px; transition: width 0.3s; }
+  .card-counter { font-size: 12px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; }
+
+  /* ===== QUIZ ===== */
+  .quiz-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .quiz-progress-bar {
+    flex: 1; height: 6px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden;
+  }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--blue2)); transition: width 0.4s; }
+  .quiz-q-label { font-size: 11px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; white-space: nowrap; }
+  .quiz-score-badge {
+    background: rgba(244,161,0,0.15); border: 1px solid rgba(244,161,0,0.3);
+    padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: var(--gold2);
+  }
+
+  .quiz-question {
+    background: linear-gradient(135deg, rgba(94,234,212,0.04), rgba(20,184,166,0.06));
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem 2rem; margin-bottom: 1.2rem;
+  }
+  .quiz-chapter-tag {
+    font-size: 10px; color: var(--cyan); letter-spacing: 0.1em; font-weight: 600;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .quiz-q-text { font-size: 17px; font-weight: 600; line-height: 1.5; }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+  .quiz-option {
+    padding: 14px 18px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 14px; line-height: 1.5; transition: all 0.15s;
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+  }
+  .quiz-option:hover:not(.disabled) { border-color: var(--cyan); background: rgba(94,234,212,0.08); transform: translateX(2px); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(134,239,172,0.14); color: var(--green); box-shadow: 0 0 0 1px rgba(134,239,172,0.3); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(252,165,165,0.10); color: var(--red); }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; font-family: 'IBM Plex Mono', monospace;
+    background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  }
+
+  .quiz-explanation {
+    background: rgba(0,180,216,0.07); border: 1px solid rgba(0,180,216,0.2);
+    border-radius: 8px; padding: 1rem 1.2rem; font-size: 13px; line-height: 1.7;
+    margin-bottom: 1.2rem; display: none;
+  }
+  .quiz-explanation.visible { display: block; }
+  .quiz-explanation strong { color: var(--cyan2); }
+
+  .quiz-result {
+    text-align: center; padding: 3rem 2rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+  }
+  .result-score { font-size: 64px; font-weight: 700; color: var(--gold2); line-height: 1; margin-bottom: 0.5rem; }
+  .result-label { font-size: 14px; color: var(--muted); margin-bottom: 2rem; }
+  .result-grade { font-size: 24px; font-weight: 600; margin-bottom: 2rem; }
+  .result-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; }
+  .stat-lbl { font-size: 11px; color: var(--muted); }
+  .green-text { color: var(--green); }
+  .red-text { color: var(--red); }
+  .gold-text { color: var(--gold2); }
+
+  /* ===== REFERENCE ===== */
+  .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .ref-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem;
+  }
+  .ref-title { font-size: 13px; font-weight: 600; color: var(--cyan2); margin-bottom: 10px; }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ref-table td { padding: 5px 8px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: top; }
+  .ref-table td:first-child { color: var(--muted); width: 40%; }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .ref-table .val { color: var(--white); font-weight: 500; }
+  .ref-table .mono { font-family: 'IBM Plex Mono', monospace; color: var(--cyan2); font-size: 11px; }
+
+  /* ===== HOME PAGE ===== */
+  .home-hero {
+    text-align: center;
+    padding: 3rem 1rem 2.5rem;
+    background: radial-gradient(ellipse at top, rgba(0,180,216,0.12), transparent 60%);
+    border-bottom: 1px solid var(--border);
+    margin: -2rem -2rem 2.5rem;
+  }
+  .home-title { font-size: 32px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .home-subtitle { color: var(--muted); font-size: 14px; max-width: 640px; margin: 0 auto; line-height: 1.7; }
+  .home-badge {
+    display: inline-block;
+    background: rgba(244,161,0,0.15);
+    border: 1px solid rgba(244,161,0,0.3);
+    color: var(--gold2);
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 2rem;
+  }
+  .subject-card {
+    background: linear-gradient(145deg, var(--navy2), rgba(26,74,138,0.3));
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+  }
+  .subject-card.disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    background: var(--card);
+  }
+  .subject-card:not(.disabled):hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -10px rgba(94,234,212,0.5);
+  }
+  .subject-card::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 40%);
+    pointer-events: none;
+    transition: opacity 0.3s;
+    opacity: 0;
+  }
+  .subject-card:not(.disabled):hover::after { opacity: 1; }
+  .subj-icon {
+    width: 50px; height: 50px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue2));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+  .subject-card.disabled .subj-icon {
+    background: var(--card);
+    border: 1px dashed var(--border);
+  }
+  .subj-name { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .subj-desc { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; margin-bottom: 12px; }
+  .subj-meta {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--cyan2);
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .subj-meta span { display: flex; align-items: center; gap: 5px; }
+  .subj-status-tag {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .status-active { background: rgba(6,214,160,0.18); color: var(--green); border: 1px solid rgba(6,214,160,0.4); }
+  .status-coming { background: rgba(136,153,187,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+  .home-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .home-stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .home-stat-num { font-size: 26px; font-weight: 700; color: var(--cyan); font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.02em; }
+  .home-stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ===== SUBJECT HERO / BREADCRUMB ===== */
+  .subject-hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb-back {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'Sarabun', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .breadcrumb-back:hover { color: var(--cyan); border-color: var(--cyan); }
+  .subject-hero-info { flex: 1; }
+  .subject-hero-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+  .subject-hero-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .home-view, .subject-view { display: none; }
+  .home-view.active, .subject-view.active { display: block; }
+
+  /* ===== CHAPTER DETAIL MODAL ===== */
+  .chapter-card {
+    position: relative;
+  }
+  .chapter-card::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    color: var(--cyan);
+    opacity: 0;
+    transition: opacity 0.2s;
+    font-size: 11px;
+  }
+  .chapter-card:hover::after {
+    content: '👁 คลิกดูรายละเอียด';
+    opacity: 0.7;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 46, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+    animation: fadeIn 0.2s ease-out;
+  }
+  .modal-overlay.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card {
+    background: var(--navy2);
+    border: 1px solid var(--cyan);
+    border-radius: 14px;
+    max-width: 820px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 0;
+    box-shadow: 0 20px 60px -10px rgba(94,234,212,0.4);
+    animation: slideUp 0.3s ease-out;
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-header {
+    padding: 1.5rem 1.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(20,184,166,0.05));
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+  .modal-ch-num { font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .modal-ch-title { font-size: 22px; font-weight: 700; line-height: 1.3; margin-bottom: 10px; color: var(--white); }
+  .modal-ch-summary { font-size: 13px; color: var(--cyan2); line-height: 1.7; margin-bottom: 8px; }
+  .modal-ch-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .modal-ch-topics .topic-tag { font-size: 10px; }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--white);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
+
+  .modal-body { padding: 1.5rem 1.8rem 2rem; }
+  .modal-section {
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    background: rgba(94,234,212,0.04);
+    border-left: 3px solid var(--cyan);
+    border-radius: 8px;
+  }
+  .modal-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .modal-section-body {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.8;
+  }
+  .modal-section-body .highlight-key {
+    color: var(--cyan);
+    font-weight: 600;
+  }
+  .modal-empty {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .main { padding: 1rem; }
+    .app-header { padding: 0 1rem; }
+    .card-question { font-size: 15px; }
+    .quiz-q-text { font-size: 15px; }
+    .result-score { font-size: 48px; }
+    .home-hero { margin: -1rem -1rem 1.5rem; padding: 2rem 1rem; }
+    .home-title { font-size: 24px; }
+    .subject-hero { flex-wrap: wrap; }
+  }
+</style>
+<style>
+  :root { --subject-accent: #5EEAD4; --subject-dim: rgba(94,234,212,0.15); --subject-border: rgba(94,234,212,0.3); }
+  .nav-tab.active { background:rgba(94,234,212,0.15);border-color:#5EEAD4;color:#5EEAD4;font-weight:600; }
+  .btn-primary { background:#5EEAD4;color:var(--navy);font-weight:700; }
+  .btn-primary:hover { filter:brightness(1.1);transform:translateY(-1px); }
+  .card-chapter-label { color:#5EEAD4; }
+  .quiz-score-badge { color:#5EEAD4;background:rgba(94,234,212,0.15);border-color:rgba(94,234,212,0.3); }
+  .ref-title { color:#5EEAD4; }
+  .back-btn { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);text-decoration:none;font-size:16px;transition:all .15s;flex-shrink:0; }
+  .back-btn:hover { color:var(--white);border-color:#5EEAD4; }
+  .topic-tag { background:rgba(94,234,212,0.15);border-color:rgba(94,234,212,0.3);color:#5EEAD4; }
+  .chapter-card:hover { border-color:#5EEAD4;box-shadow:0 8px 24px -8px rgba(0,0,0,.35); }
+  .card-front { border-color:rgba(94,234,212,0.3); }
+  .quiz-progress-fill { background:linear-gradient(90deg,#5EEAD4,#5EEAD488); }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-logo">
+    <a href="home.html" class="back-btn" title="กลับหน้าหลัก">←</a>
+    <div class="logo-icon" id="subjectIcon">📡</div>
+    <div>
+      <div class="logo-text" id="subjectName">วิชา</div>
+      <div class="logo-sub">สสท.ทร. พ.ศ.2568</div>
+    </div>
+  </div>
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('overview',this)">📚 ภาพรวมบท</button>
+    <button class="nav-tab" onclick="showScreen('flashcard',this)">🃏 Flashcard</button>
+    <button class="nav-tab" onclick="showScreen('quiz',this)">📝 ข้อสอบฝึกหัด</button>
+    <button class="nav-tab" onclick="showScreen('reference',this)">📋 ตารางอ้างอิง</button>
+  </nav>
+</header>
+
+<main class="main">
+
+<section id="screen-overview" class="screen active">
+  <p class="section-title" id="overviewLabel">เนื้อหา — คลิกเพื่อดูรายละเอียด</p>
+  <div class="chapters-grid" id="chaptersGrid"></div>
+</section>
+
+<section id="screen-flashcard" class="screen">
+  <p class="section-title">ท่องจำแนวคิดสำคัญ</p>
+  <div class="flashcard-controls">
+    <select class="fc-filter" id="fcChapterFilter" onchange="filterFlashcards()">
+      <option value="all">ทุกบท</option>
+    </select>
+    <button class="btn btn-ghost" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-primary" onclick="resetCards()">↺ เริ่มใหม่</button>
+    <span class="card-counter" id="fcCounter">1 / 1</span>
+  </div>
+  <div class="card-stage" onclick="flipCard()">
+    <div class="card-inner" id="cardInner">
+      <div class="card-face card-front">
+        <div class="card-chapter-label" id="cardChapterLabel"></div>
+        <div class="card-question" id="cardQuestion"></div>
+        <div class="card-hint">คลิกเพื่อดูคำตอบ</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-chapter-label" id="cardChapterLabel2"></div>
+        <div class="card-answer" id="cardAnswer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-nav">
+    <button class="btn btn-ghost" onclick="prevCard()">← ก่อนหน้า</button>
+    <div class="card-progress"><div class="card-progress-fill" id="cardProgressFill"></div></div>
+    <button class="btn btn-primary" onclick="nextCard()">ถัดไป →</button>
+  </div>
+</section>
+
+<section id="screen-quiz" class="screen">
+  <p class="section-title">ข้อสอบฝึกหัด</p>
+  <div id="quizStartScreen">
+    <div style="max-width:560px;margin:0 auto;text-align:center;padding:3rem 1rem">
+      <div style="font-size:56px;margin-bottom:1rem">📝</div>
+      <h2 style="font-size:22px;font-weight:600;margin-bottom:.5rem">เริ่มทำข้อสอบ</h2>
+      <p style="color:var(--muted);margin-bottom:2rem;line-height:1.7">เลือกบทและจำนวนข้อที่ต้องการ</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem">
+        <select class="fc-filter" id="quizChapterFilter">
+          <option value="all">ทุกบท (สุ่มผสม)</option>
+        </select>
+        <select class="fc-filter" id="quizCount">
+          <option value="10">10 ข้อ</option>
+          <option value="20" selected>20 ข้อ</option>
+          <option value="30">30 ข้อ</option>
+          <option value="999">ทั้งหมด</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="font-size:15px;padding:12px 32px" onclick="startQuiz()">เริ่มทำข้อสอบ</button>
+    </div>
+  </div>
+  <div id="quizActiveScreen" style="display:none">
+    <div class="quiz-header">
+      <span class="quiz-q-label" id="quizQLabel">1 / 20</span>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:0%"></div></div>
+      <span class="quiz-score-badge" id="quizScoreBadge">0 คะแนน</span>
+    </div>
+    <div class="quiz-question">
+      <div class="quiz-chapter-tag" id="quizChapterTag"></div>
+      <div class="quiz-q-text" id="quizQText"></div>
+    </div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <div class="quiz-explanation" id="quizExplanation"></div>
+    <div style="display:flex;justify-content:flex-end">
+      <button class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none">ข้อถัดไป →</button>
+    </div>
+  </div>
+  <div id="quizResultScreen" style="display:none">
+    <div class="quiz-result">
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-label">คะแนนรวม</div>
+      <div class="result-grade" id="resultGrade"></div>
+      <div class="result-stats">
+        <div class="stat-item"><div class="stat-num green-text" id="resCorrect">0</div><div class="stat-lbl">ถูก</div></div>
+        <div class="stat-item"><div class="stat-num red-text" id="resWrong">0</div><div class="stat-lbl">ผิด</div></div>
+        <div class="stat-item"><div class="stat-num gold-text" id="resTotal">0</div><div class="stat-lbl">ทั้งหมด</div></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="startQuiz()">ทำอีกครั้ง</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('quizStartScreen').style.display='block';document.getElementById('quizResultScreen').style.display='none'">เปลี่ยนชุดข้อสอบ</button>
+        <a href="home.html" class="btn btn-ghost">← กลับหน้าหลัก</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screen-reference" class="screen">
+  <p class="section-title">ตารางอ้างอิงด่วน</p>
+  <div class="ref-grid" id="refGrid"></div>
+</section>
+
+</main>
+
+<script>
+
+// ===== DATA =====
+const chapters = [
+  { num:1, title:"คำและคำนิยามศัพท์", 
+    summary:"รวมนิยามศัพท์มาตรฐานจาก ITU เป็น 'พจนานุกรมฐาน' ที่ทุกบทอ้างอิง แบ่งเป็น 6 หมวดหมู่",
+    topics:["โทรคมนาคม","คลื่นวิทยุ","บริการวิทยุ","EPIRB","SART","DSC"],
+    detail:[
+      {h:"101 คำทั่วไป (General Terms)", b:"โทรคมนาคม — การส่ง แพร่คลื่น หรือรับ ด้วยเครื่องหมาย สัญญาณ ตัวหนังสือ ภาพ เสียง โดยทางสาย วิทยุ ทัศนะ หรือระบบแม่เหล็กไฟฟ้า | คลื่นวิทยุ (Radio Waves) — คลื่นแม่เหล็กไฟฟ้าความถี่ต่ำกว่า 3,000 GHz แพร่ในอวกาศโดยไม่ต้องใช้ตัวนำ | UTC — Coordinated Universal Time เวลามาตรฐานสากล เทียบเท่า GMT ลองจิจูด 0° | EPIRB — Emergency Position Indicating Radio Beacon สถานีประภาคารวิทยุชี้บอกตำแหน่งฉุกเฉิน | SART — Search And Rescue Radar Transponder แสดงสัญญาณบนจอ X-Band Radar"},
+      {h:"102 การบริหารความถี่", b:"การจัดสรรแถบความถี่ (Allocation) — กำหนดในตารางให้ใช้กับบริการสื่อสาร | การแบ่งสรรความถี่ (Allotment) — แบ่งช่องความถี่สำหรับหน่วยบริหารใช้ | การกำหนดความถี่ (Assignment) — กำหนดให้สถานีวิทยุได้ใช้ความถี่ภายใต้เงื่อนไข"},
+      {h:"103 บริการทางวิทยุ", b:"บริการสำคัญ: บริการเคลื่อนที่ทางทะเล, บริการดาวเทียมเคลื่อนที่ทางทะเล, บริการดำเนินงานท่าเรือ, บริการเพื่อความปลอดภัย (Safety Service) — ใช้เพื่ออำนวยความปลอดภัยแก่ชีวิตมนุษย์และทรัพย์สิน"},
+      {h:"104 สถานีวิทยุ", b:"สถานีในเรือ (Ship Station) — สถานีเคลื่อนที่ทางทะเลในเรือที่มิได้จอดถาวร | สถานีบนฝั่ง (Coast Station) — สถานีบนบกในบริการเคลื่อนที่ทางทะเล | สถานีในยานช่วยชีวิต (Survival Craft Station) — บนเรือชูชีพ แพชูชีพ ใช้เพื่อการช่วยชีวิตเท่านั้น"},
+      {h:"105-107 SAR / การแพร่คลื่น", b:"SAR (Search and Rescue) — การค้นหาและช่วยเหลือทางทะเล | การสื่อสารสาธารณะ (Public Correspondence) — โทรคมนาคมที่เปิดรับสาธารณะ | รหัสมอร์ส — ยังคงกำหนดไว้แต่ไม่ใช้งานในระบบ GMDSS แล้ว"}
+    ]
+  },
+  { num:2, title:"ข้อกำหนดที่ใช้ในการสื่อสารทางวิทยุ", 
+    summary:"ครอบคลุมย่านความถี่วิทยุทั้งหมดตาม ITU และบทบาทของ ITU ในการกำกับดูแลโทรคมนาคมระหว่างประเทศ",
+    topics:["ความถี่ VLF-EHF","ITU","3 ภูมิภาค","การแบ่งสรรความถี่"],
+    detail:[
+      {h:"201 ย่านความถี่ ITU", b:"VLF 3-30 kHz | LF 30-300 kHz | MF 300-3,000 kHz | HF (Short Wave) 3-30 MHz | VHF 30-300 MHz | UHF 300-3,000 MHz | SHF 3-30 GHz | EHF 30-300 GHz | สูตร: ความยาวคลื่น (ม.) = 300,000,000 ÷ ความถี่ (Hz)"},
+      {h:"ITU — องค์กรกำกับดูแล", b:"ITU (International Telecommunication Union) — องค์กรชำนาญพิเศษของ UN มีสมาชิก 194 ประเทศ สำนักงานใหญ่ที่กรุงเจนีวา ไทยเข้าสมาชิก 20 เมษายน 2426 | 3 ภาคส่วน: ITU-R (บริหารความถี่), ITU-T (มาตรฐานโทรคมนาคม), ITU-D (พัฒนาโทรคมนาคม)"},
+      {h:"202-204 การแบ่งสรรความถี่", b:"ITU แบ่งโลกเป็น 3 เขต: Region 1 (ยุโรป อัฟริกา ตะวันออกกลาง), Region 2 (อเมริกา), Region 3 (เอเชีย-แปซิฟิก) — ไทยอยู่ใน Region 3 | กสทช. เป็นหน่วยบริหารจัดสรรความถี่ในไทย"}
+    ]
+  },
+  { num:3, title:"การแสดงชื่อสถานี", 
+    summary:"กำหนดนามเรียกขานและ MMSI 9 หลักสำหรับระบุสถานีวิทยุทุกสถานีในบริการเคลื่อนที่ทางทะเล",
+    topics:["นามเรียกขาน","MMSI 9 หลัก","MID 567 ไทย","DSC"],
+    detail:[
+      {h:"301-302 นามเรียกขาน", b:"ทุกสถานีต้องส่งนามเรียกขานทุกครั้งที่ส่ง ห้ามส่งโดยไม่มีชื่อ | ต้องส่งอย่างน้อยชั่วโมงละ 1 ครั้ง | ไทย: HSA-HSZ และ E2A-E2Z | ทร.ใช้ HSX HSY HSZ | ทบ.ใช้ HSH | ทอ.ใช้ HSU | ยกเว้น: EPIRB และสถานีในยานช่วยชีวิตที่ส่งแจ้งภัยอัตโนมัติ"},
+      {h:"304 MMSI", b:"MMSI (Maritime Mobile Service Identity) — หมายเลข 9 หลักแทนนามเรียกขานในระบบ DSC/GMDSS | 3 หลักแรก = MID (Maritime Identification Digit) | MID ไทย: 567 (โทรศัพท์), 456 (TELEX/NBDP) | รหัสท้าย: XXX000 = A3/A4, XXXX00 = A2, XXXXX0 = A1 | ร.ล.จักรีนฤเบศร = 567004000 | Bangkok Radio = 005671000"}
+    ]
+  },
+  { num:4, title:"เอกสารบริการ", 
+    summary:"เอกสารอ้างอิงมาตรฐาน ITU ที่สถานีวิทยุในเรือต้องมีประจำสถานีเพื่ออ้างอิงความถี่และระเบียบปฏิบัติ",
+    topics:["List of Ship Stations","List of Coast Stations","Radio Regulations"],
+    detail:[
+      {h:"401-402 เอกสารบริการ ITU", b:"List 1 — ทำเนียบความถี่ระหว่างประเทศ | List 4 — ทำเนียบสถานีบนฝั่ง (Coast Stations) | List 5 — ทำเนียบสถานีในเรือ (Ship Stations) | List 6 — ทำเนียบสถานีวิทยุหาตำบลที่และบริการพิเศษ | ITU ออก Amendments (ฉบับแก้ไข) เป็นระยะ สถานีต้องอัปเดตอยู่เสมอ"}
+    ]
+  },
+  { num:5, title:"ระเบียบปฏิบัติบริการเคลื่อนที่ทางทะเล", 
+    summary:"ครอบคลุมอำนาจนายเรือ ประกาศนียบัตรพนักงานวิทยุ 4 ชั้น และชั่วโมงทำงานของสถานีวิทยุในเรือ",
+    topics:["REC1/REC2","GOC","ROC","ชั่วโมงทำงาน","ตรวจสถานี"],
+    detail:[
+      {h:"501 อำนาจนายเรือ", b:"บริการสื่อสารทั้งหมดอยู่ภายใต้อำนาจนายเรือ | นายเรือดูแลให้ปฏิบัติตาม Radio Regulations ของ ITU | การดักรับข่าวสารที่ไม่ได้ส่งถึงตนแล้วเปิดเผยโดยไม่รับอนุญาต เป็นความผิดทางกฎหมายอย่างร้ายแรง"},
+      {h:"502-503 ประกาศนียบัตรพนักงานวิทยุ", b:"REC 1 — วิทยุอิเล็กทรอนิกส์ชั้นหนึ่ง ซ่อมบำรุงได้เต็มระบบ | REC 2 — วิทยุอิเล็กทรอนิกส์ชั้นสอง ซ่อมโดยเปลี่ยนชิ้นส่วน | GOC — General Operator Certificate ปฏิบัติการ GMDSS ทุกพื้นที่ทะเล | ROC — Restricted Operator Certificate เฉพาะพื้นที่ VHF สถานีฝั่ง"},
+      {h:"507 ชั่วโมงทำงาน", b:"ประเภทที่ 1: 24 ชั่วโมง (H24) | ประเภทที่ 2: 16 ชั่วโมง (H16) | ประเภทที่ 3: 8 ชั่วโมง (H8) | ประเภทที่ 4: น้อยกว่าประเภทที่ 3 | ห้ามปิดสถานีจนกว่าดำเนินการเรื่องสัญญาณแจ้งภัยเสร็จสิ้น"}
+    ]
+  },
+  { num:6, title:"การติดต่อสื่อสารสากล ทางวิทยุโทรศัพท์", 
+    summary:"หลักการ ลำดับความสำคัญการสื่อสาร 9 ระดับ วลีมาตรฐาน IMO SMCP และการจัดทำ Radio Log",
+    topics:["VHF CH16","IMO SMCP","Radio Log","ลำดับ 9 ระดับ"],
+    detail:[
+      {h:"601 ลำดับความสำคัญการสื่อสาร 9 ระดับ", b:"1.MAYDAY-แจ้งภัย | 2.PAN PAN-ฉุกเฉิน | 3.SECURITE-ความปลอดภัย | 4.การหาทิศ | 5.การเดินเรือ/ควบคุมอากาศยาน SAR | 6.อุตุนิยมวิทยาทางราชการ | 7.กฎบัตรสหประชาชาติ | 8.ข่าวบริการโทรคมนาคม | 9.ข่าวอื่นๆ | CH16 = 156.800 MHz ความถี่สากลเรียกขาน"},
+      {h:"602 IMO SMCP", b:"IMO Standard Marine Communication Phrases — ลดปัญหาด้านภาษา | Message Markers: Question/Answer, Instruction, Advice, Request, Information, Warning, Intention | ให้เหตุผลด้วยคำว่า 'reason' เท่านั้น | หากต้องการให้ฝ่ายตรงข้ามใช้ SMCP พูดว่า 'Please use IMO Standard Marine Communication Phrases.'"},
+      {h:"Radio Log", b:"บันทึก: ชื่อเรือ/ใบอนุญาต | ความถี่เฝ้าฟัง | เวลา UTC/ท้องถิ่น | ข่าวแจ้งภัย/ฉุกเฉิน | ชื่อพนักงานเฝ้ายาม | เวลาเข้า-ออกท่าเรือ | เหตุขัดข้องการสื่อสาร"}
+    ]
+  },
+  { num:7, title:"ระเบียบปฏิบัติการสื่อสารแจ้งภัย", 
+    summary:"ครอบคลุมสัญญาณ MAYDAY/PAN PAN/SECURITE ความถี่แจ้งภัย 39 ความถี่ ระบบ DSC และ EPIRB",
+    topics:["MAYDAY","PAN PAN","SECURITE","39 ความถี่","DSC CH70","EPIRB 406MHz"],
+    detail:[
+      {h:"701 กล่าวทั่วไป", b:"ใช้ในบริการเคลื่อนที่ทางทะเลและระหว่างสถานีในอากาศยานกับสถานีทางทะเล | GMDSS เต็มรูปแบบ 1 กุมภาพันธ์ 2535 | ต้องพูดช้าๆ ชัดถ้อยชัดคำเมื่อส่งสัญญาณแจ้งภัย"},
+      {h:"702-703 ความถี่แจ้งภัย", b:"VHF CH16: 156.800 MHz | VHF CH70 (DSC): 156.525 MHz | MF โทรศัพท์: 2182 kHz | MF DSC: 2187.5 kHz | NAVTEX หลัก: 518 kHz | NAVTEX ท้องถิ่น: 490 kHz | EPIRB ดาวเทียม: 406-406.1 MHz | EPIRB อากาศยาน: 121.5 MHz | HF: 4125, 6215, 8291, 12290, 16420 kHz"},
+      {h:"704-705 สัญญาณแจ้งภัย 3 ระดับ", b:"MAYDAY — เรือ/อากาศยานกำลังประสบภัยร้ายแรง ต้องการช่วยทันที (Distress) | PAN PAN — ข่าวเร่งด่วนเกี่ยวกับความปลอดภัยเรือหรือชีวิต ยังไม่ถึงขั้น MAYDAY (Urgency) | SECURITE — ข่าวความปลอดภัยการเดินเรือหรือคำเตือนอากาศ (Safety)"},
+      {h:"709 DSC — Digital Selective Calling", b:"ส่งสัญญาณดิจิตอลอัตโนมัติบน CH70 (156.525 MHz) | ประกอบด้วย MMSI + ตำแหน่ง GPS + ลักษณะเหตุฉุกเฉิน | False Distress Alert — ต้องยกเลิกทันทีและติดต่อ MRCC"},
+      {h:"713 อนุสัญญา SAR", b:"กำหนดให้ประเทศต่างๆ ต้องจัดตั้ง RCC (Rescue Coordination Center) ประสานงานค้นหาช่วยเหลือในพื้นที่รับผิดชอบ"}
+    ]
+  },
+  { num:8, title:"ระบบ GMDSS", 
+    summary:"ประวัติจากโศกนาฏกรรมไททานิค พื้นที่ทะเล A1-A4 อุปกรณ์ที่ต้องมีตามพื้นที่ COSPAS-SARSAT NAVTEX และ EPIRB",
+    topics:["Sea Area A1-A4","COSPAS-SARSAT","NAVTEX","SSAS","SART","AIS-SART"],
+    detail:[
+      {h:"801 ประวัติ GMDSS", b:"เริ่มจากไททานิค เมษายน 2455 — ผู้เสียชีวิตกว่า 1,500 คน → ประชุม 13 ประเทศ → SOLAS 1914 → พัฒนาต่อ SOLAS 1927, 1948, 1960, 1974 → IMO พัฒนา GMDSS → แก้ไข SOLAS 1974 → บังคับใช้ 1 ก.พ. 2535 → เต็มระบบ 1 ก.พ. 2542"},
+      {h:"803 พื้นที่ทะเล (Sea Area)", b:"A1 — ในรัศมี VHF-DSC สถานีชายฝั่ง ~30 NM | A2 — นอก A1 ในรัศมี MF-DSC ~150-300 NM | A3 — นอก A1/A2 ในรัศมีดาวเทียม INMARSAT (~70°N–70°S) | A4 — ขั้วโลก นอกครอบคลุมทั้งหมด"},
+      {h:"810 COSPAS-SARSAT", b:"เริ่ม 1979 ร่วมแคนาดา ฝรั่งเศส สหรัฐฯ (SARSAT) + รัสเซีย (COSPAS) | ความถี่: 406-406.1 MHz | 3 ระบบ: LEOSAR (850-1,000 km, แม่นยำ 2-5 km), GEOSAR (36,000 km, แม่นยำ 50-100 m), MEOSAR (19,000-24,000 km) | สาย: Beacon→ดาวเทียม→LUT→MCC→RCC/MRCC"},
+      {h:"812-815 EPIRB / SART / AIS-SART", b:"EPIRB — ลงทะเบียนที่ www.406registration.com | Float-free (ลอยน้ำอัตโนมัติ) และ Manual | SART — 9 GHz (X-Band) แสดงบนจอเรดาร์ | AIS-SART — ส่งสัญญาณ AIS ถึงเรือทุกลำในรัศมี"},
+      {h:"813 NAVTEX", b:"518 kHz — NBDP ภาษาอังกฤษ ระหว่างประเทศ | 490 kHz — ภาษาท้องถิ่น | ข่าวประกอบด้วย: รหัสสถานี (B1), รหัสประเภทข่าว (B2), หมายเลขข่าว (B3B4)"}
+    ]
+  },
+  { num:9, title:"การสื่อสารที่สำคัญ", 
+    summary:"ดาวเทียม Inmarsat รุ่น I-5 ถึง I-8 บริการ ELERA และ Global Xpress ระบบ AIS และ VTMIS",
+    topics:["Inmarsat I-5 ถึง I-8","ELERA","Global Xpress","AIS","VTMIS"],
+    detail:[
+      {h:"901 Inmarsat", b:"I-5 — 5 ดวง Ka-band, Global Xpress (GX) 50 Mbps DL | I-6 — Hybrid L+Ka, ELERA+GX | I-7 — เริ่มดำเนินการ 2568 | I-8 — เริ่มดำเนินการ 2569 | ELERA — L-band สำหรับ IoT | Global Xpress — Ka-band 50 Mbps DL, 5 Mbps UL | ORCHESTRA — Hybrid GEO+LEO+5G | Inmarsat-C — Store-and-Forward 600 bps ไม่มีเสียง | SafetyNET — EGC ส่ง MSI ถึงเรือในพื้นที่ NAVAREA"},
+      {h:"902 AIS", b:"Automatic Identification System — รับ-ส่งข้อมูลเรือ (ชื่อ MMSI ตำแหน่ง ความเร็ว ทิศทาง สินค้า) | ความถี่: VHF CH87B (161.975 MHz) และ CH88B (162.025 MHz) | Class A: บังคับสำหรับเรือ 300 GRT+ ระหว่างประเทศ, เรือโดยสาร, สินค้า 500 GRT+ | Class B: เรือขนาดเล็ก แนะนำให้ใช้"},
+      {h:"903 VTMIS", b:"Vessel Traffic Management and Information System — ควบคุมการจราจรและความปลอดภัยทางทะเล คล้าย Air Traffic Control ทางน้ำ | ศูนย์ควบคุมเห็นเรือทุกลำ Real-time ผ่าน AIS, Radar, CCTV"}
+    ]
+  },
+  { num:10, title:"สัญญาณปฏิบัติการ Q และคำย่อ", 
+    summary:"สัญญาณ Q ชุด QOA-QQZ สำรองสำหรับบริการเคลื่อนที่ทางทะเล วิธีใช้ และสัญญาณที่ใช้บ่อย",
+    topics:["QRA","QRK","QOA-QQZ","คำย่อมาตรฐาน"],
+    detail:[
+      {h:"1001 กล่าวนำ", b:"ชุด QOA-QQZ สำรองสำหรับบริการเคลื่อนที่ทางทะเลโดยเฉพาะ | ส่งเป็นคำถามโดยเติม '?' (โทรเลข) หรือ 'RQ' (โทรศัพท์) | ยืนยัน = 'C' (CHARLIE) | ปฏิเสธ = 'NO' | เวลาทั้งหมดใช้ UTC"},
+      {h:"สัญญาณ Q ที่ใช้บ่อย", b:"QRA — ชื่อเรือ/สถานี | QRB — ระยะห่าง | QRG — ความถี่ที่แน่นอน | QRH — ความถี่เปลี่ยนแปลง | QRI — ระดับเสียงการส่ง | QRK — ความสะดวกอ่านสัญญาณ (1-5) | QRL — ยังมีธุระอยู่หรือ | QRM — ถูกรบกวน (1-5) | QRN — ถูกไฟฟ้าสถิตรบกวน | QRO — เพิ่มกำลังส่ง | QRP — ลดกำลังส่ง | QRT — หยุดส่ง | QRU — มีอะไรสำหรับฉัน | QRV — พร้อมแล้วหรือ | QRX — เรียกอีกเมื่อใด | QRZ — ใครเรียกฉัน | QSA — ความแรงสัญญาณ (1-5) | QSL — ตอบรับได้หรือไม่ | QTH — ตำแหน่ง | QTR — เวลาที่ถูกต้อง"}
+    ]
+  },
+  { num:11, title:"พระราชบัญญัติและราชกิจจานุเบกษา", 
+    summary:"พ.ร.บ.วิทยุคมนาคม พ.ศ.2498 ใบอนุญาต 9 ประเภท อายุใบอนุญาต บทลงโทษ และบทบาทของ กสทช.",
+    topics:["พ.ร.บ.วิทยุ 2498","ใบอนุญาต 9 ประเภท","กสทช.","โทษทางกฎหมาย"],
+    detail:[
+      {h:"1101 พ.ร.บ.วิทยุคมนาคม พ.ศ.2498", b:"ประกาศใช้ 22 มกราคม 2498 โดยรัชกาลที่ 9 ยกเลิก พ.ร.บ.วิทยุสื่อสารทุกฉบับก่อนหน้า (2478-2497) | ใบอนุญาต 9 ประเภท: ทำ(180วัน), มี(1ปี), ใช้(ตลอดอายุ), นำเข้า(180วัน), นำออก(30วัน), ค้า(1ปี/ซ่อม5ปี), ตั้งสถานี(ตลอดเวลาใช้), พนักงาน(5ปี), รับข่าวโฆษณา(1ปี) | ม.16: ห้ามส่งข้อความเท็จที่เสียหายต่อชาติ | ม.17: ห้ามดักรับข่าวแล้วเปิดเผย"},
+      {h:"1102 ประกาศ กสทช.", b:"กสทช. (คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ) — กำกับดูแลกิจการวิทยุในปัจจุบัน แทนกรมไปรษณีย์โทรเลข | รับผิดชอบการจัดสรร MMSI ให้หน่วยเรือไทย ควบคุมการใช้ความถี่ และการอนุญาตใช้เครื่องวิทยุคมนาคม"}
+    ]
+  }
+];
+
+const flashcards = [
+  // Chapter 1
+  { ch:1, q:"โทรคมนาคม (Telecommunication) คืออะไร?", a:"การส่ง การแพร่คลื่น หรือการรับใด ๆ ด้วยเครื่องหมาย สัญญาณ ตัวหนังสือ ภาพและเสียง <span class='highlight'>โดยทางสาย วิทยุ ทัศนะ หรือระบบแม่เหล็กไฟฟ้า</span>" },
+  { ch:1, q:"คลื่นวิทยุ (Radio Waves) คืออะไร?", a:"คลื่นแม่เหล็กไฟฟ้าที่มีความถี่ต่ำกว่า <span class='highlight'>3,000 GHz</span> และแพร่ไปในอวกาศโดยไม่ต้องใช้ตัวนำที่ทำขึ้น" },
+  { ch:1, q:"UTC ย่อมาจากอะไร และมีความหมายอย่างไร?", a:"<span class='highlight'>Coordinated Universal Time</span> — เวลามาตรฐานสากล เทียบเท่า GMT (Greenwich Mean Time) เส้นเมริเดียนแรก ลองจิจูด 0 องศา" },
+  { ch:1, q:"สถานีในยานช่วยชีวิต (Survival Craft Station) ตั้งอยู่ที่ใด?", a:"ตั้งอยู่บน<span class='highlight'>เรือชูชีพ แพชูชีพ หรือเครื่องมือช่วยชีวิต</span> ใช้เฉพาะในการช่วยชีวิตเท่านั้น" },
+  { ch:1, q:"EPIRB ย่อมาจากอะไร?", a:"<span class='highlight'>Emergency Position Indicating Radio Beacon</span> — สถานีประภาคารวิทยุชี้บอกตำแหน่งที่ฉุกเฉิน เพื่อช่วยในการคนหาและกู้ภัย" },
+  { ch:1, q:"SART ย่อมาจากอะไร?", a:"<span class='highlight'>Search And Rescue Radar Transponder</span> — อุปกรณ์ที่แสดงสัญญาณบนจอ Radar X-Band เพื่อช่วยในการค้นหา" },
+  // Chapter 2
+  { ch:2, q:"ความถี่ VHF ครอบคลุมช่วงใด?", a:"<span class='class code'>30 – 300 MHz</span>\n(Very High Frequency) หรือเรียกว่า Metric Wave\nย่อตามเมตริกว่า B.m" },
+  { ch:2, q:"ความถี่ HF (Short Wave) ครอบคลุมช่วงใด?", a:"<span class='code'>3 – 30 MHz</span>\n(High Frequency / Short Wave)\nเรียกว่า Decametric Wave (B.dam)" },
+  { ch:2, q:"ITU ย่อมาจากอะไร และมีกี่ประเทศสมาชิก?", a:"<span class='highlight'>International Telecommunication Union</span>\nสหภาพโทรคมนาคมระหว่างประเทศ\nมีสมาชิก <span class='highlight'>194 ประเทศ</span> สำนักงานใหญ่ที่กรุงเจนีวา สวิตเซอร์แลนด์" },
+  { ch:2, q:"ITU แบ่งการดำเนินงานออกเป็นกี่ภาคส่วน และมีอะไรบ้าง?", a:"3 ภาคส่วน:\n• <span class='highlight'>ITU-R</span> — บริหารความถี่วิทยุ\n• <span class='highlight'>ITU-T</span> — กำหนดมาตรฐานโทรคมนาคม\n• <span class='highlight'>ITU-D</span> — พัฒนาโทรคมนาคม" },
+  { ch:2, q:"ประเทศไทยเข้าเป็นสมาชิก ITU เมื่อใด?", a:"เข้าเป็นสมาชิกตั้งแต่ <span class='highlight'>20 เมษายน 2426</span>" },
+  // Chapter 3
+  { ch:3, q:"MMSI ย่อมาจากอะไร และประกอบด้วยตัวเลขกี่ตัว?", a:"<span class='highlight'>Maritime Mobile Service Identity</span>\nประกอบด้วยตัวเลข <span class='highlight'>9 ตัว</span>\nตัวเลข 3 ตัวแรกคือ MID (Maritime Identification Digit) แสดงสัญชาติ" },
+  { ch:3, q:"MID ของประเทศไทยสำหรับวิทยุโทรศัพท์คืออะไร?", a:"MID ของไทย (วิทยุโทรศัพท์) = <span class='highlight code'>567</span>\nMID ของไทย (TELEX/NBDP) = <span class='code'>456</span>\nตัวอย่าง: ร.ล.อุดมเดช มีหมายเลข MMSI = <span class='code'>567020100</span>" },
+  { ch:3, q:"MMSI ที่ลงท้ายด้วย 000 (เลขศูนย์ 3 ตัว) หมายความว่าอย่างไร?", a:"เรือลำนั้นเดินทางในพื้นที่ทะเลเขต <span class='highlight'>A3 และ A4</span>\nตัวอย่าง: ร.ล.จักรีนฤเบศร คือ <span class='code'>567 004 000</span>" },
+  { ch:3, q:"นามเรียกขานของประเทศไทยเริ่มต้นด้วยอักษรใด?", a:"ไทยใช้ชุด <span class='highlight'>HSA – HSZ</span> และ <span class='highlight'>E2A – E2Z</span>\n• ทร. ใช้ HSX HSY HSZ\n• ทบ. ใช้ HSH\n• ทอ. ใช้ HSU" },
+  // Chapter 5
+  { ch:5, q:"ประกาศนียบัตรพนักงานวิทยุมีกี่ชั้น และมีอะไรบ้าง?", a:"4 ชั้น:\n• <span class='highlight'>REC 1</span> — วิทยุอิเล็กทรอนิกส์ชั้นหนึ่ง\n• <span class='highlight'>REC 2</span> — วิทยุอิเล็กทรอนิกส์ชั้นสอง\n• <span class='highlight'>GOC</span> — พนักงานวิทยุประเภทท่วไป\n• <span class='highlight'>ROC</span> — พนักงานวิทยุประเภทจำกัด" },
+  { ch:5, q:"GOC ย่อมาจากอะไร? ต้องมีคุณสมบัติอย่างไร?", a:"<span class='highlight'>General Operator Certificate</span>\nต้องมีความรู้ปฏิบัติ GMDSS, รับ-ส่งวิทยุโทรศัพท์และเทเล็กซ์ได้, รู้ข้อบังคับวิทยุ, มีความรู้ภาษาของ ITU" },
+  { ch:5, q:"ROC ย่อมาจากอะไร? ใช้กับเรือที่เดินทางในเขตใด?", a:"<span class='highlight'>Restricted Operator Certificate</span>\nใช้กับเรือในเขตรับ-ส่งวิทยุ <span class='highlight'>VHF ของสถานีฝั่ง</span> (พื้นที่จำกัด)" },
+  { ch:5, q:"สถานีในเรือประเภทที่ 1 เปิดบริการกี่ชั่วโมง?", a:"เปิดบริการ <span class='highlight'>24 ชั่วโมง</span>\nประเภทที่ 2 = 16 ชั่วโมง\nประเภทที่ 3 = 8 ชั่วโมง" },
+  // Chapter 6
+  { ch:6, q:"CH16 ย่านความถี่ VHF คือความถี่เท่าไร?", a:"<span class='highlight code'>156.800 MHz</span>\nเป็นความถี่สากลสำหรับ: แจ้งภัย, ฉุกเฉิน, ความปลอดภัย, และการเรียกขาน" },
+  { ch:6, q:"IMO SMCP ย่อมาจากอะไร?", a:"<span class='highlight'>IMO Standard Marine Communication Phrases</span>\nวลีมาตรฐานการสื่อสารทางทะเลขององค์การทางทะเลระหว่างประเทศ ใช้ลดปัญหาอุปสรรคด้านภาษา" },
+  { ch:6, q:"ลำดับความสำคัญการสื่อสาร อันดับ 1 คืออะไร?", a:"<span class='highlight'>การสื่อสารแจ้งภัย (Distress Communications)</span>\nได้แก่ การเรียกแจ้งภัย ข่าวแจ้งภัย การรับและส่งข่าวแจ้งภัย" },
+  { ch:6, q:"Radio Log ต้องบันทึกอะไรบ้าง (หลัก)?", a:"• ชื่อเรือ เอกสารจดทะเบียน\n• ความถี่ที่เฝ้าฟัง\n• เวลา UTC และเวลาท้องถิ่น\n• ข้าวแจ้งภัย/ฉุกเฉิน\n• เวลาเข้า-ออกท่าเรือ\n• ชื่อพนักงานเฝ้ายาม" },
+  // Chapter 7
+  { ch:7, q:"สัญญาณ MAYDAY ใช้ในกรณีใด?", a:"ใช้เมื่อเกิด <span class='highlight'>อันตรายร้ายแรงและใกล้เข้ามา</span> (Imminent Grave Danger)\nเรือหรือบุคคลในอันตรายและต้องการความช่วยเหลือทันที" },
+  { ch:7, q:"PAN PAN ใช้ในกรณีใด?", a:"<span class='highlight'>การสื่อสารฉุกเฉิน (Urgency Communication)</span>\nเมื่อมีข่าวสำคัญมากเกี่ยวกับความปลอดภัยของเรือหรือบุคคล ยังไม่ถึงขั้น MAYDAY" },
+  { ch:7, q:"SECURITE ใช้ในกรณีใด?", a:"<span class='highlight'>การสื่อสารเพื่อความปลอดภัย (Safety Communication)</span>\nสำหรับข่าวอุตุนิยมวิทยา คำเตือนการเดินเรือ อุปสรรคในการเดินเรือ" },
+  { ch:7, q:"CH70 ใช้ทำอะไร?", a:"<span class='code'>156.525 MHz</span> (CH70)\nใช้สำหรับ <span class='highlight'>Digital Selective Calling (DSC)</span>\nส่งสัญญาณแจ้งภัยและสัญญาณเพื่อความปลอดภัยแบบดิจิตอล" },
+  { ch:7, q:"EPIRB ย่าน 406 MHz ทำงานอย่างไร?", a:"ส่งสัญญาณผ่าน <span class='highlight'>ดาวเทียม COSPAS-SARSAT</span>\nมีข้อมูล MMSI ของเรือ + พิกัด GPS\nแจ้งตำแหน่งไปยัง MRCC โดยอัตโนมัติ" },
+  // Chapter 8
+  { ch:8, q:"GMDSS ย่อมาจากอะไร? เริ่มใช้บังคับเมื่อใด?", a:"<span class='highlight'>Global Maritime Distress and Safety System</span>\nเริ่มบังคับใช้ <span class='highlight'>1 กุมภาพันธ์ 2535</span> และใช้เต็มระบบ 1 กุมภาพันธ์ 2542" },
+  { ch:8, q:"พื้นที่ทะเล A1 คืออะไร?", a:"พื้นที่ที่อยู่ในระยะครอบคลุมของ <span class='highlight'>สถานีชายฝั่ง VHF</span> ที่ส่งสัญญาณ DSC\nโดยทั่วไประยะประมาณ <span class='highlight'>30 ไมล์ทะเล</span> จากสถานีชายฝั่ง" },
+  { ch:8, q:"พื้นที่ทะเล A3 คืออะไร?", a:"พื้นที่นอกเหนือ A1, A2 ซึ่งอยู่ในระยะครอบคลุมของ <span class='highlight'>ดาวเทียมคางฟ้า INMARSAT</span>\nส่วนใหญ่คือพื้นที่ระหว่างละติจูด 70°N – 70°S" },
+  { ch:8, q:"NAVTEX ใช้ความถี่ใด?", a:"<span class='highlight code'>518 kHz</span> — ส่งข่าวสารแจ้งเตือน อุตุนิยมวิทยา การเดินเรือ ด้วย NBDP ภาษาอังกฤษ\n<span class='code'>490 kHz</span> — ใช้ส่งข่าวเป็นภาษาท้องถิ่น" },
+  { ch:8, q:"COSPAS-SARSAT คืออะไร?", a:"ระบบดาวเทียมค้นหาและกู้ภัย ใช้ความถี่ <span class='highlight'>406 MHz</span>\nรับสัญญาณจาก EPIRB และ PLB ส่งต่อไปยัง LUT → MCC → RCC" },
+  // Chapter 9
+  { ch:9, q:"Inmarsat-5 (I-5) มีดาวเทียมกี่ดวง?", a:"<span class='highlight'>5 ดวง</span>: F1 F2 F3 F4 F5\nใช้ย่านความถี่ <span class='highlight'>Ka-band</span>\nให้บริการ Global Xpress (GX) ความเร็วสูง Download 50 Mbps" },
+  { ch:9, q:"AIS ย่อมาจากอะไร? ใช้ทำอะไร?", a:"<span class='highlight'>Automatic Identification System</span>\nระบบแสดงตนอัตโนมัติ รับ-ส่งข้อมูลเรือ (ชื่อ ตำแหน่ง ความเร็ว ทิศทาง)\nทำให้เรือต่างๆ มองเห็นกันได้แบบ Real-time" },
+  { ch:9, q:"VTMIS ย่อมาจากอะไร?", a:"<span class='highlight'>Vessel Traffic Management and Information System</span>\nระบบควบคุมการจราจรและความปลอดภัยทางทะเล คล้ายกับ Air Traffic Control แต่เป็นทางน้ำ" },
+  { ch:9, q:"INMARSAT ORCHESTRA คืออะไร?", a:"เครือข่าย Hybrid ของ Inmarsat รวม:\n• <span class='highlight'>GEO</span> (ดาวเทียมคางฟ้า)\n• <span class='highlight'>LEO</span> (ดาวเทียมวงโคจรต่ำ)\n• <span class='highlight'>5G</span> บนพื้นโลก\nเพื่อให้บริการเชื่อมต่อที่รวดเร็วและมีประสิทธิภาพสูงสุด" },
+  // Chapter 10
+  // Chapter 4
+  { ch:4, q:"List 4 ของ ITU คืออะไร?", a:"<span class='highlight'>ทำเนียบสถานีบนฝั่ง (List of Coast Stations)</span>\nใช้อ้างอิงความถี่ ชั่วโมงทำงาน และบริการของสถานีชายฝั่งทั่วโลก" },
+  { ch:4, q:"List 5 ของ ITU คืออะไร?", a:"<span class='highlight'>ทำเนียบสถานีในเรือ (List of Ship Stations)</span>\nมี MMSI นามเรียกขาน และข้อมูลเรือ" },
+  { ch:4, q:"เอกสาร Amendments ของ ITU คืออะไร?", a:"ฉบับแก้ไข Radio Regulations ที่ ITU ออกเป็นระยะ\nสถานีต้องอัปเดตอยู่เสมอ <span class='highlight'>ห้ามใช้เอกสารล้าสมัย</span>" },
+  // Chapter 11
+  { ch:11, q:"พ.ร.บ.วิทยุคมนาคม ประกาศใช้วันที่เท่าไร?", a:"<span class='highlight'>22 มกราคม พ.ศ.2498</span>\nโดยรัชกาลที่ 9 ยกเลิก พ.ร.บ.วิทยุสื่อสารทุกฉบับก่อนหน้า (2478–2497)" },
+  { ch:11, q:"มาตรา 16 ของ พ.ร.บ.วิทยุ 2498 ห้ามสิ่งใด?", a:"ห้ามส่ง<span class='highlight'>ข้อความอันเป็นเท็จ</span>ที่อาจก่อให้เกิดความเสียหายแก่ประเทศชาติ" },
+  { ch:11, q:"มาตรา 17 ของ พ.ร.บ.วิทยุ 2498 ห้ามสิ่งใด?", a:"ห้อง<span class='highlight'>ดักรับข่าวที่ไม่ได้ส่งถึงตน</span> แล้วนำไปเปิดเผยโดยมิได้รับอนุญาต ถือเป็นความผิดร้ายแรง" },
+
+  // ==========================================================================
+  // ===== FLASHCARDS เชิงลึก (เพิ่มเติม) — รายละเอียดและจุดที่ควรจำ =====
+  // ==========================================================================
+
+  // ----- บทที่ 1 — คำนิยามศัพท์ (เชิงลึก) -----
+  { ch:1, q:"แยกความต่าง: Allocation / Allotment / Assignment", a:"<span class='highlight'>Allocation</span> = จัดสรรในตาราง ITU ให้บริการ\n<span class='highlight'>Allotment</span> = แบ่งช่องให้หน่วยบริหารใช้\n<span class='highlight'>Assignment</span> = กำหนดให้สถานีนั้นใช้ความถี่\n<span class='code'>💡 จำ: A→A→A = ใหญ่→กลาง→เล็ก</span>" },
+  { ch:1, q:"ICAO ตั้งขึ้นเพื่อจุดประสงค์ใด?", a:"<span class='highlight'>International Civil Aviation Organization</span>\nวางระเบียบ-ข้อบังคับสำหรับการบินพลเรือนระหว่างประเทศ\nเป็นองค์การชำนาญพิเศษของ UN\n<span class='code'>💡 ICAO ดูทางอากาศ, IMO ดูทางทะเล</span>" },
+  { ch:1, q:"IMO ตั้งขึ้นเพื่ออะไร?", a:"<span class='highlight'>International Maritime Organization</span>\nสร้างความร่วมมือเพื่อกำหนดมาตรฐาน-ข้อบังคับ\nเรื่องความปลอดภัยการเดินเรือ และคุ้มครองสิ่งแวดล้อมทางทะเล\nเป็นผู้พัฒนาระบบ GMDSS, SMCP" },
+  { ch:1, q:"IAMSAR Manual คืออะไร?", a:"<span class='highlight'>International Aeronautical and Maritime Search and Rescue Manual</span>\nคู่มือมาตรฐานสากลสำหรับ SAR ทั้งทางอากาศและทะเล\n<span class='code'>💡 IAMSAR = ICAO + IMO ร่วมกันจัดทำ</span>" },
+  { ch:1, q:"Telemetry vs Radiotelemetry?", a:"<span class='highlight'>Telemetry</span> = การวัด-บันทึกระยะไกลโดยอัตโนมัติด้วยโทรคมนาคมใดๆ\n<span class='highlight'>Radiotelemetry</span> = ใช้คลื่นวิทยุเป็นตัวกลาง\n<span class='highlight'>Space Telemetry</span> = ส่งผลการวัดจากสถานีอวกาศ" },
+  { ch:1, q:"Tropospheric Scatter คืออะไร?", a:"การแพร่คลื่นวิทยุโดยการกระจาย\nเกิดจาก<span class='highlight'>ความไม่สม่ำเสมอ</span>ในบรรยากาศชั้น<span class='highlight'>โทรโพสเฟียร์</span>\nใช้สื่อสาร UHF/SHF ระยะกลาง 100-300 km" },
+  { ch:1, q:"Single-Sideband Emission แบ่งเป็น 3 ชนิด?", a:"<span class='highlight'>1. Full Carrier</span> — ส่งคลื่นพาห์เต็ม\n<span class='highlight'>2. Reduced Carrier</span> — ลดคลื่นพาห์ ใช้ดีมอดได้\n<span class='highlight'>3. Suppressed Carrier</span> — ตัดคลื่นพาห์ ไม่ใช้ดีมอด (ประหยัดสุด)" },
+  { ch:1, q:"กำลังคลื่นพาห์ (Carrier Power) วัดอย่างไร?", a:"กำลังเฉลี่ยที่ส่งให้สายอากาศใน <span class='highlight'>1 วัฏจักรของความถี่วิทยุ</span> โดย<span class='highlight'>ไม่มีการผสมคลื่น</span>\nต่างจาก Peak Envelope Power ที่วัดที่จุดสูงสุดของรูปคลื่นผสม" },
+  { ch:1, q:"Radar คืออะไร?", a:"ระบบวิทยุหาตำบลที่ โดยเปรียบเทียบ<span class='highlight'>สัญญาณที่ส่งออก</span>กับ<span class='highlight'>สัญญาณสะท้อนกลับ</span>\nหาระยะและทิศทางของวัตถุ ย่าน X-Band (9 GHz) ใช้บนเรือ" },
+  { ch:1, q:"Safety Service มีลักษณะอย่างไร?", a:"บริการเพื่อ<span class='highlight'>อำนวยความปลอดภัยแก่ชีวิตมนุษย์และทรัพย์สิน</span>\nลำดับความสำคัญสูงมากในทุกการสื่อสาร\nรวมถึง: GMDSS, EPIRB, NAVTEX, SafetyNET" },
+  { ch:1, q:"Radiolocation vs Radionavigation?", a:"<span class='highlight'>Radionavigation</span> = หาตำแหน่งเพื่อการเดินเรือ/อากาศ + แจ้งเตือนสิ่งกีดขวาง\n<span class='highlight'>Radiolocation</span> = หาตำแหน่งเพื่อจุดประสงค์อื่นๆ ที่ไม่ใช่เดินเรือ" },
+  { ch:1, q:"Public Correspondence คืออะไร?", a:"<span class='highlight'>การสื่อสารสาธารณะ</span> — โทรคมนาคมที่ต้องเปิดรับให้สาธารณชนใช้บริการ\nสถานีบนฝั่งจึงต้องส่ง 'Traffic List' แจ้งข่าวที่มีถึงเรือทุกลำ" },
+
+  // ----- บทที่ 2 — ความถี่ ITU (เชิงลึก) -----
+  { ch:2, q:"ย่านความถี่ครบทั้งหมด (8 ย่าน)", a:"<span class='code'>VLF: 3-30 kHz</span>\n<span class='code'>LF: 30-300 kHz</span>\n<span class='code'>MF: 300-3,000 kHz</span>\n<span class='code'>HF: 3-30 MHz</span> (Short Wave)\n<span class='code'>VHF: 30-300 MHz</span>\n<span class='code'>UHF: 300-3,000 MHz</span>\n<span class='code'>SHF: 3-30 GHz</span>\n<span class='code'>EHF: 30-300 GHz</span>\n<span class='highlight'>💡 จำ: ขึ้นทีละ 10 เท่า, ตั้งแต่ 3</span>" },
+  { ch:2, q:"สูตรหาความยาวคลื่น", a:"<span class='highlight'>λ (m) = 300,000,000 ÷ ความถี่ (Hz)</span>\nหรือเขียนสั้นๆ: <span class='code'>λ (m) = 300 ÷ ความถี่ (MHz)</span>\nตัวอย่าง: 27 MHz → λ = 300/27 ≈ 11 ม. (ย่าน HF)" },
+  { ch:2, q:"3 ภาคส่วนของ ITU", a:"<span class='highlight'>ITU-R</span> = Radiocommunication — บริหารความถี่วิทยุ\n<span class='highlight'>ITU-T</span> = Telecommunication Standardization — กำหนดมาตรฐาน\n<span class='highlight'>ITU-D</span> = Telecommunication Development — พัฒนาในประเทศกำลังพัฒนา" },
+  { ch:2, q:"ITU มี 3 Regions อะไรบ้าง?", a:"<span class='highlight'>Region 1</span> = ยุโรป + อัฟริกา + ตะวันออกกลาง\n<span class='highlight'>Region 2</span> = อเมริกา\n<span class='highlight'>Region 3</span> = เอเชีย-แปซิฟิก (ไทยอยู่ที่นี่)\n<span class='code'>💡 ไทย = R3</span>" },
+  { ch:2, q:"VHF แพร่กระจายแบบใด?", a:"<span class='highlight'>Line-of-Sight (เส้นสายตา)</span>\nจึงจำกัดในระยะที่มองเห็นได้ ~30 NM จากชายฝั่ง\nเป็นเหตุผลที่ Sea Area A1 = รัศมี VHF ~30 NM" },
+  { ch:2, q:"HF แพร่กระจายแบบใด?", a:"<span class='highlight'>Sky Wave</span> — สะท้อนจากชั้นไอโอโนสเฟียร์\nสื่อสารระยะไกลข้ามมหาสมุทรได้\nใช้ใน HF Distress: 4125, 6215, 8291, 12290, 16420 kHz" },
+  { ch:2, q:"ITU สำนักงานใหญ่อยู่ที่ใด?", a:"<span class='highlight'>กรุงเจนีวา ประเทศสวิตเซอร์แลนด์</span>\nตั้งขึ้นปี 1865 (เก่าที่สุดในระบบ UN)\nไทยเข้าเป็นสมาชิกตั้งแต่ <span class='highlight'>20 เมษายน 2426</span>\nปัจจุบันมีสมาชิก <span class='highlight'>194 ประเทศ</span>" },
+  { ch:2, q:"กสทช. คือใคร?", a:"<span class='highlight'>คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ</span>\nเป็นหน่วยบริหารจัดสรรความถี่ในไทย\nออกใบอนุญาตและจัดสรร MMSI ให้เรือไทย" },
+
+  // ----- บทที่ 3 — MMSI / นามเรียกขาน (เชิงลึก) -----
+  { ch:3, q:"การถอดรหัส MMSI 9 หลัก", a:"<span class='code'>567 + XXXXXX</span>\n• 3 หลักแรก = <span class='highlight'>MID</span> (สัญชาติ)\n• 6 หลักถัดไป = หมายเลขเฉพาะ\n• ลงท้าย<span class='highlight'> 0 = A1</span>, <span class='highlight'>00 = A2</span>, <span class='highlight'>000 = A3/A4</span>" },
+  { ch:3, q:"MID ของไทย 2 ค่า", a:"<span class='highlight code'>567</span> = วิทยุโทรศัพท์ (Voice/DSC)\n<span class='highlight code'>456</span> = TELEX/NBDP\n<span class='code'>💡 จำ: 567 เสียง, 456 ตัวอักษร</span>" },
+  { ch:3, q:"MMSI สถานีฝั่งเริ่มต้นอย่างไร?", a:"<span class='code'>00 + MID + 4 หลัก</span> = <span class='highlight'>00567XXXX</span>\nตัวอย่าง: Bangkok Radio = <span class='code'>005671000</span>\n💡 สังเกต: ขึ้นต้น <span class='highlight'>00</span> ตามด้วย MID" },
+  { ch:3, q:"MMSI กลุ่มเรือ (Group)", a:"<span class='code'>0 + MID + 5 หลัก</span> = <span class='highlight'>0567XXXXX</span>\nใช้สำหรับการเรียกหมู่เรือพร้อมกัน เช่น กองเรือเดียวกัน หรือเรือในเส้นทางเดียวกัน" },
+  { ch:3, q:"นามเรียกขานของกองทัพไทย", a:"ไทยใช้ชุด <span class='highlight'>HSA-HSZ</span> และ <span class='highlight'>E2A-E2Z</span>\n• <span class='highlight'>ทร.</span> ใช้ <span class='code'>HSX HSY HSZ</span>\n• <span class='highlight'>ทบ.</span> ใช้ <span class='code'>HSH</span>\n• <span class='highlight'>ทอ.</span> ใช้ <span class='code'>HSU</span>\n<span class='code'>💡 X-Y-Z=ทร., H=ทบ., U=ทอ.</span>" },
+  { ch:3, q:"กฎการส่งนามเรียกขาน", a:"• ทุกการส่งต้องระบุนามเรียกขาน <span class='highlight'>ห้ามส่งโดยไม่ระบุ</span>\n• อย่างน้อย<span class='highlight'>ชั่วโมงละ 1 ครั้ง</span>\n• แนะนำในช่วง <span class='highlight'>5 นาทีก่อน-หลังต้นชั่วโมง</span>" },
+  { ch:3, q:"ใครได้รับยกเว้นนามเรียกขาน?", a:"<span class='highlight'>EPIRB</span> และ <span class='highlight'>สถานีในยานช่วยชีวิต</span>ที่ส่งสัญญาณแจ้งภัยอัตโนมัติ\nเหตุผล: มี MMSI/HEX ID ฝังในตัวสัญญาณแล้ว" },
+  { ch:3, q:"ตัวอย่าง MMSI ในกองทัพเรือไทย", a:"<span class='code'>567 004 000</span> = ร.ล.จักรีนฤเบศร (A3/A4)\n<span class='code'>567 020 100</span> = ร.ล.อุดมเดช (A2)\n💡 หมายเลขลงท้ายเป็นตัวบ่งชี้พื้นที่ทะเลที่เรือเดินทาง" },
+
+  // ----- บทที่ 4 — เอกสารบริการ -----
+  { ch:4, q:"เอกสาร List ของ ITU ทั้ง 4 รายการ", a:"<span class='highlight'>List 1</span> — ทำเนียบความถี่ระหว่างประเทศ (IFL)\n<span class='highlight'>List 4</span> — ทำเนียบสถานีบนฝั่ง (Coast Stations)\n<span class='highlight'>List 5</span> — ทำเนียบสถานีในเรือ (Ship Stations)\n<span class='highlight'>List 6</span> — ทำเนียบสถานีวิทยุหาตำบลที่และบริการพิเศษ" },
+  { ch:4, q:"ใครออก Radio Regulations?", a:"<span class='highlight'>ITU</span> เป็นผู้ออกข้อบังคับวิทยุ\nผูกพันสมาชิก 194 ประเทศ\nเป็นกฎหมายระหว่างประเทศที่ครอบคลุมการใช้คลื่นวิทยุทุกด้าน" },
+  { ch:4, q:"Amendments คืออะไร?", a:"<span class='highlight'>ฉบับแก้ไขเพิ่มเติม</span> Radio Regulations ที่ ITU ออกเป็นระยะ\nสถานีต้องอัปเดตอยู่เสมอ <span class='highlight'>ห้ามใช้เอกสารล้าสมัย</span>\nเพราะอาจใช้ความถี่ผิดและถูกตอบโต้ทางกฎหมาย" },
+  { ch:4, q:"List 4 มีข้อมูลอะไรบ้าง?", a:"ทำเนียบสถานีบนฝั่ง — มี:\n• ชื่อสถานีชายฝั่ง\n• <span class='highlight'>ความถี่ที่ใช้</span>\n• <span class='highlight'>ชั่วโมงทำงาน</span>\n• <span class='highlight'>บริการที่ให้</span>\nใช้อ้างอิงเพื่อให้เรือสามารถติดต่อได้" },
+
+  // ----- บทที่ 5 — ระเบียบปฏิบัติ -----
+  { ch:5, q:"4 ชั้นประกาศนียบัตรพนักงานวิทยุ", a:"<span class='highlight'>REC 1</span> = ช่างวิทยุชั้น 1 — ซ่อมเต็มระบบได้\n<span class='highlight'>REC 2</span> = ช่างวิทยุชั้น 2 — ซ่อมโดยเปลี่ยนชิ้นส่วน\n<span class='highlight'>GOC</span> = General Operator — ทุกพื้นที่ A1-A4\n<span class='highlight'>ROC</span> = Restricted Operator — เฉพาะ VHF ชายฝั่ง" },
+  { ch:5, q:"ชั่วโมงทำงานสถานีในเรือ 4 ประเภท", a:"<span class='highlight code'>ประเภท 1: H24</span> (24 ชม.)\n<span class='highlight code'>ประเภท 2: H16</span> (16 ชม.)\n<span class='highlight code'>ประเภท 3: H8</span> (8 ชม.)\n<span class='highlight code'>ประเภท 4: <H8</span> (น้อยกว่า 8 ชม.)\n💡 จำ: 24 / 16 / 8 / น้อยกว่า 8" },
+  { ch:5, q:"อำนาจของนายเรือต่อสถานีวิทยุ", a:"<span class='highlight'>นายเรือมีอำนาจสูงสุด</span>เหนือบริการสื่อสารทั้งหมด\nต้องดูแลให้ปฏิบัติตาม Radio Regulations ของ ITU\nอนุญาตหรือสั่งห้ามการส่งใดๆ ก็ได้ตามดุลยพินิจ" },
+  { ch:5, q:"VRP คืออะไร?", a:"<span class='highlight'>VHF Radiotelephone Practices and Procedures Regulations</span>\nระเบียบกำกับการใช้วิทยุโทรศัพท์ VHF\nครอบคลุมการเฝ้าฟัง CH16 และวิธีปฏิบัติงาน" },
+  { ch:5, q:"ระยะการเฝ้าฟัง CH16 ก่อนถอนสมอ", a:"ต้องเฝ้าฟัง <span class='highlight'>อย่างน้อย 15 นาที</span>ก่อนถอนสมอ/ออกจากท่า\nและ<span class='highlight'>ห้ามปิดเครื่อง</span>จนกว่าทอดสมอ/เทียบท่าเสร็จสิ้นปลอดภัย" },
+  { ch:5, q:"ขณะจอดเทียบท่า กำลังส่งจำกัดเท่าไร?", a:"บางประเทศจำกัดที่ <span class='highlight'>ไม่เกิน 1 วัตต์</span>\nเพื่อลดการรบกวนสถานีอื่นในท่าเรือเดียวกัน\n(ปกติ VHF เรือใช้ 25 วัตต์)" },
+  { ch:5, q:"เกณฑ์ต้องมีสมุดบันทึกทางการ", a:"เรือจดทะเบียน <span class='highlight'>ระวางขับน้ำ ≥ 50 ตัน</span>\nต้องมีสมุดบันทึกทางการ:\n• รายละเอียดเครื่องสื่อสาร\n• การบำรุงรักษาแบตเตอรี่" },
+  { ch:5, q:"ใครออกประกาศนียบัตรพนักงานวิทยุ?", a:"<span class='highlight'>รัฐบาลของประเทศที่สถานีนั้นสังกัด</span>\n(ประเทศไทย: กสทช. ออกให้)\nต้องผ่านการอบรมและสอบตามหลักสูตร ITU" },
+  { ch:5, q:"การปิดสถานีในเรือทำได้เมื่อใด?", a:"<span class='highlight'>เมื่อดำเนินการเรื่องสัญญาณแจ้งภัยทุกรายการเสร็จสิ้นแล้ว</span>\nห้ามปิดเฉยๆ แม้พนักงานหมดเวร — ต้องส่งต่อหรือดำเนินการแจ้งภัยก่อน" },
+
+  // ----- บทที่ 6 — VHF / Procedures -----
+  { ch:6, q:"ลำดับความสำคัญการสื่อสาร 9 ระดับ", a:"<span class='highlight'>1.</span> MAYDAY (แจ้งภัย)\n<span class='highlight'>2.</span> PAN PAN (ฉุกเฉิน)\n<span class='highlight'>3.</span> SECURITE (ความปลอดภัย)\n<span class='highlight'>4.</span> การหาทิศ\n<span class='highlight'>5.</span> เดินเรือ/ควบคุม SAR\n<span class='highlight'>6.</span> อุตุนิยมวิทยาทางราชการ\n<span class='highlight'>7.</span> กฎบัตรสหประชาชาติ\n<span class='highlight'>8.</span> ข่าวบริการโทรคมนาคม\n<span class='highlight'>9.</span> ข่าวอื่นๆ" },
+  { ch:6, q:"กฎการเรียกขาน 3-2-3", a:"เรียก <span class='highlight'>3 ครั้ง</span> ห่างกัน <span class='highlight'>2 นาที</span>\nถ้าไม่ตอบ ต้องรอ <span class='highlight'>3 นาที</span>จึงเรียกใหม่\n<span class='code'>💡 จำ 3-2-3</span>" },
+  { ch:6, q:"DE ใน NATO Phonetic ออกเสียงอย่างไร?", a:"<span class='highlight'>DELTA ECHO</span>\nใช้แทน 'This is' ในกรณียุ่งยากด้านภาษา\nรูปแบบเรียก: [นามเรียกฝ่ายถูกเรียก 3 ครั้ง] DE [นามเรียกฝ่ายเรียก 3 ครั้ง]" },
+  { ch:6, q:"คำที่ใช้ขอให้ทวนข้อความ", a:"<span class='highlight'>SAY AGAIN</span>\n❌ ห้ามใช้ 'REPEAT' (เพราะใช้กันในงานปืนใหญ่/ทหาร)\n❌ ห้ามใช้ 'ONCE MORE'" },
+  { ch:6, q:"พร้อม/ไม่พร้อมรับข่าวพูดอย่างไร?", a:"พร้อม → <span class='highlight'>GO AHEAD</span>\nไม่พร้อม → <span class='highlight'>STAND BY...</span> (ตามด้วยจำนวนนาที)\nลงท้ายด้วย <span class='highlight'>OVER</span> เสมอ" },
+  { ch:6, q:"การเรียกถึงทุกสถานีใช้วลีอะไร?", a:"<span class='highlight'>ALL SHIPS, ALL SHIPS, ALL SHIPS</span>\nหรือ <span class='highlight'>ALL STATIONS, ALL STATIONS, ALL STATIONS</span>\nใช้เมื่อสถานีฝั่งจะกระจายข่าว/ Traffic List" },
+  { ch:6, q:"IMO SMCP Message Markers (8 รายการ)", a:"1. <span class='highlight'>Question</span> / Answer\n2. <span class='highlight'>Instruction</span>\n3. <span class='highlight'>Advice</span>\n4. <span class='highlight'>Request</span>\n5. <span class='highlight'>Information</span>\n6. <span class='highlight'>Warning</span>\n7. <span class='highlight'>Intention</span>\n8. <span class='highlight'>Reason</span> (ใช้แทน because)" },
+  { ch:6, q:"คำให้เหตุผลใน SMCP คืออะไร?", a:"<span class='highlight'>Reason</span> เท่านั้น\n❌ ห้ามใช้ because, due to, since\n✓ เช่น '...negative, reason: tide is too strong'" },
+  { ch:6, q:"วลีเปลี่ยนช่องความถี่", a:"SMCP มาตรฐาน: <span class='highlight'>SWITCH TO (VHF CHANNEL) ...</span>\nทั่วไป: 'Change to...' หรือ 'Go to...'\nไม่สามารถเปลี่ยน: <span class='highlight'>VHF CHANNEL ... UNABLE</span>\nแนะนำช่องอื่น: <span class='highlight'>VHF CHANNELS AVAILABLE: ...</span>" },
+  { ch:6, q:"Radio Log ต้องบันทึกอะไรบ้าง (Checklist)", a:"☐ ชื่อเรือ + เอกสารจดทะเบียน\n☐ ระวางขับน้ำรวม (GRT)\n☐ ความถี่เฝ้าฟัง\n☐ เวลา UTC + เวลาท้องถิ่น\n☐ ข่าวแจ้งภัย/ฉุกเฉิน\n☐ ชื่อพนักงาน + เวลาเข้า-ออกเวร\n☐ เวลาเข้า-ออกท่าเรือ\n☐ เหตุขัดข้องการสื่อสาร" },
+
+  // ----- บทที่ 7 — แจ้งภัย -----
+  { ch:7, q:"3 สัญญาณแจ้งภัย-ดวน-ปลอดภัย", a:"<span class='highlight'>MAYDAY</span> = อันตรายร้ายแรง ต้องการช่วยทันที\n<span class='highlight'>PAN PAN</span> = ฉุกเฉิน ยังไม่ถึง MAYDAY (panne ภาษาฝรั่งเศส)\n<span class='highlight'>SECURITE</span> = ความปลอดภัยทั่วไป (อุตุฯ คำเตือน)\n💡 ทั้ง 3 ต้องพูดทวน 3 ครั้งนำการเรียก" },
+  { ch:7, q:"PAN PAN มาจากภาษาอะไร?", a:"<span class='highlight'>ภาษาฝรั่งเศส</span> — 'panne' แปลว่า ขัดข้อง/พัง\nออกเสียง 'PANNE' (ไม่ใช่ 'PAN' แบบอังกฤษ)\nต้องพูดทวน 3 ครั้ง" },
+  { ch:7, q:"MAYDAY RELAY ใช้กรณีใด?", a:"เมื่อสถานีอื่นได้รับ MAYDAY แล้ว<span class='highlight'>ส่งต่อ</span>\nโดยเฉพาะเมื่อเรือต้นเหตุไม่สามารถส่งซ้ำเองได้\nรูปแบบ: 'MAYDAY-RELAY This is [สถานีเรา], Following received from [เรือประสบภัย]...'" },
+  { ch:7, q:"การขนส่งทางการแพทย์ใช้คำอะไร?", a:"<span class='highlight'>MAYDEECAL</span> (ออกเสียงภาษาฝรั่งเศสของ medical)\nนำด้วย PAN PAN แล้วตามด้วย MAYDEECAL\nตามอนุสัญญาเจนีวา ปี 1949" },
+  { ch:7, q:"ความถี่ HF Distress 5 ความถี่", a:"<span class='code'>4125 kHz</span>\n<span class='code'>6215 kHz</span>\n<span class='code'>8291 kHz</span>\n<span class='code'>12290 kHz</span>\n<span class='code'>16420 kHz</span>\n💡 จำเลข: 4-6-8-12-16 (ราว 2 เท่า)" },
+  { ch:7, q:"ความถี่แจ้งภัยทั้งหมด", a:"<span class='highlight'>VHF CH16</span>: 156.800 MHz (โทรศัพท์)\n<span class='highlight'>VHF CH70</span>: 156.525 MHz (DSC)\n<span class='highlight'>MF</span>: 2182 kHz (โทรศัพท์)\n<span class='highlight'>MF DSC</span>: 2187.5 kHz\n<span class='highlight'>EPIRB</span>: 406-406.1 MHz\n<span class='highlight'>EPIRB เก่า</span>: 121.5 MHz\n<span class='highlight'>NAVTEX</span>: 518/490 kHz" },
+  { ch:7, q:"DSC 4 Categories ของข่าวสาร", a:"<span class='highlight'>1. Distress</span> — แจ้งภัย\n<span class='highlight'>2. Urgency</span> — ดวน\n<span class='highlight'>3. Safety</span> — ความปลอดภัย\n<span class='highlight'>4. Routine</span> — ทั่วไป\nเลือกได้บนแป้นเครื่อง DSC" },
+  { ch:7, q:"DSC 4 Call Types", a:"<span class='highlight'>1. Distress call</span>\n<span class='highlight'>2. All ships call</span>\n<span class='highlight'>3. Individual station call</span>\n<span class='highlight'>4. Semi-automatic/Automatic</span>" },
+  { ch:7, q:"MRCC คืออะไร?", a:"<span class='highlight'>Maritime Rescue Coordination Center</span>\nศูนย์ประสานงานค้นหา-ช่วยเหลือทางทะเล\nรับสัญญาณแจ้งภัยและสั่งการช่วยเหลือ\n💡 RCC = ทุก SAR, MRCC = เฉพาะทางทะเล" },
+  { ch:7, q:"จัดการ False DSC Distress Alert อย่างไร?", a:"<span class='highlight'>ยกเลิกสัญญาณทันที</span>\nและ <span class='highlight'>ติดต่อ MRCC</span> แจ้งว่าไม่มีเหตุฉุกเฉินจริง\n❌ ห้ามปิดเครื่อง — ปล่อยให้ MRCC ติดต่อกลับได้" },
+  { ch:7, q:"สัญญาณ EPIRB MF/HF ผสมเสียง 1300 Hz", a:"ปล่อยคลื่น <span class='highlight'>1.0–1.2 วินาที</span>\nสลับช่วงเงียบ <span class='highlight'>1.0–1.2 วินาที</span>\nตามด้วยอักษรมอร์ส B + นามเรียกขาน" },
+  { ch:7, q:"สัญญาณวิทยุโทรศัพท์แจ้งเหตุ 2 เสียง", a:"<span class='highlight'>2200 Hz</span> + <span class='highlight'>1300 Hz</span> สลับกัน\nความยาวเสียงละ <span class='highlight'>¼ วินาที (250 ms)</span>\nนำหน้าสัญญาณแจ้งภัยในย่าน MF" },
+  { ch:7, q:"สัญญาณเตือนการเดินเรือ", a:"เสียง <span class='highlight'>2200 Hz</span> ส่งหยุดสลับห้วงละ ¼ วินาที\nสถานีฝั่งส่งต่อเนื่อง <span class='highlight'>5 วินาที</span>\nนำคำเตือนการเดินเรือสำคัญในย่าน MF" },
+
+  // ----- บทที่ 8 — GMDSS -----
+  { ch:8, q:"ประวัติ GMDSS โดยย่อ", a:"<span class='highlight'>เม.ย. 2455</span> — ไททานิคอับปาง (>1,500 คน)\n→ SOLAS 1914, 1927, 1948, 1960, 1974\n→ IMO พัฒนา GMDSS\n<span class='highlight'>1 ก.พ. 2535</span> — เริ่มใช้บางส่วน\n<span class='highlight'>1 ก.พ. 2542</span> — ใช้เต็มระบบ" },
+  { ch:8, q:"พื้นที่ทะเล A1-A4 ครบ", a:"<span class='highlight'>A1</span> = รัศมี VHF-DSC ~30 NM\n<span class='highlight'>A2</span> = MF-DSC ~150-300 NM\n<span class='highlight'>A3</span> = INMARSAT GEO (70°N–70°S)\n<span class='highlight'>A4</span> = ขั้วโลก นอกครอบคลุมทั้งหมด\n💡 จำ: 30 → 150 → 70° → ขั้วโลก" },
+  { ch:8, q:"ระบบดาวเทียม COSPAS-SARSAT", a:"<span class='highlight'>COSPAS</span> = ระบบของรัสเซีย (เดิมโซเวียต)\n<span class='highlight'>SARSAT</span> = สหรัฐฯ + แคนาดา + ฝรั่งเศส\nเริ่มปี <span class='highlight'>1979</span>\nความถี่: <span class='highlight'>406-406.1 MHz</span>\n💡 จำ: 4 ประเทศก่อตั้ง" },
+  { ch:8, q:"3 ระบบดาวเทียม COSPAS-SARSAT", a:"<span class='highlight'>LEOSAR</span>: 850-1,000 km, แม่นยำ 2-5 km (Doppler)\n<span class='highlight'>GEOSAR</span>: 36,000 km, มองเห็นทันที (ต้องมี GPS)\n<span class='highlight'>MEOSAR</span>: 19,000-24,000 km, ผสานทั้งสอง" },
+  { ch:8, q:"สายการทำงาน COSPAS-SARSAT", a:"<span class='highlight'>Beacon → ดาวเทียม → LUT → MCC → RCC/MRCC</span>\n• LUT = Local User Terminal\n• MCC = Mission Control Center\n• RCC = Rescue Coordination Center" },
+  { ch:8, q:"EPIRB ลงทะเบียนที่ไหน?", a:"<span class='highlight code'>www.406registration.com</span>\nเป็นเว็บกลางของ Cospas-Sarsat\nต้องลงทะเบียน <span class='highlight'>HEX ID/UIN</span> เพื่อให้ MRCC ติดต่อเจ้าของเรือได้" },
+  { ch:8, q:"NAVTEX 2 ความถี่", a:"<span class='highlight code'>518 kHz</span> = ภาษาอังกฤษ ระหว่างประเทศ\n<span class='highlight code'>490 kHz</span> = ภาษาท้องถิ่น\nใช้ <span class='highlight'>NBDP</span> (Narrow Band Direct Printing)" },
+  { ch:8, q:"NAVTEX Message Format", a:"<span class='highlight'>B1</span> = รหัสสถานีต้นทาง\n<span class='highlight'>B2</span> = รหัสประเภทข่าว\n<span class='highlight'>B3B4</span> = หมายเลขข่าว (ติดตามข่าวที่ขาดหาย)" },
+  { ch:8, q:"SART vs AIS-SART", a:"<span class='highlight'>SART</span> = ส่งสัญญาณ <span class='code'>X-Band Radar (9 GHz)</span>\nแสดงเป็นจุดบนจอเรดาร์\n\n<span class='highlight'>AIS-SART</span> = ส่งสัญญาณ <span class='code'>VHF AIS</span>\nเรือทุกลำที่มี AIS Receiver มองเห็นได้" },
+  { ch:8, q:"EPIRB Float-free vs Manual", a:"<span class='highlight'>Float-free</span> — มี Hydrostatic Release ลอยน้ำและเปิดเองเมื่อเรือจม\n<span class='highlight'>Manual</span> — ต้องกดปุ่มเปิดเอง\n💡 ทั้งคู่ส่งสัญญาณ 406 MHz ไปยัง COSPAS-SARSAT" },
+  { ch:8, q:"SSAS คืออะไร?", a:"<span class='highlight'>Ship Security Alert System</span>\nระบบแจ้งเตือนด้านความปลอดภัยของเรือ\nส่งสัญญาณ<span class='highlight'>ลับ</span>ถึงเจ้าหน้าที่บนฝั่งกรณีโจรสลัด/ถูกจี้\n(โจรสลัดไม่รู้ว่าส่งไป)" },
+  { ch:8, q:"GMDSS ทำให้แตกต่างจากระบบเก่าอย่างไร?", a:"แทนการพึ่ง<span class='highlight'>คนเฝ้าฟัง</span>ตลอดเวลา\nเปลี่ยนเป็น<span class='highlight'>ระบบอัตโนมัติแจ้งภัย</span>\nผ่าน DSC + EPIRB + NAVTEX + Inmarsat" },
+
+  // ----- บทที่ 9 — Inmarsat / AIS / VTMIS -----
+  { ch:9, q:"Inmarsat รุ่น I-5 ถึง I-8", a:"<span class='highlight'>I-5</span> — Ka-band, GX, 5 ดวง\n<span class='highlight'>I-6</span> — Hybrid L+Ka, ELERA+GX\n<span class='highlight'>I-7</span> — เริ่ม พ.ศ.2568\n<span class='highlight'>I-8</span> — เริ่ม พ.ศ.2569" },
+  { ch:9, q:"Inmarsat ELERA vs Global Xpress", a:"<span class='highlight'>ELERA</span> = L-band สำหรับ IoT, ความเชื่อถือสูง\n<span class='highlight'>Global Xpress (GX)</span> = Ka-band\n• Download 50 Mbps\n• Upload 5 Mbps" },
+  { ch:9, q:"Inmarsat ORCHESTRA คืออะไร?", a:"<span class='highlight'>เครือข่าย Hybrid</span> ผสาน:\n• <span class='highlight'>GEO</span> (ดาวเทียมคางฟ้า)\n• <span class='highlight'>LEO</span> (ดาวเทียมวงโคจรต่ำ)\n• <span class='highlight'>5G</span> บนพื้นโลก\nเพื่อความเร็วและประสิทธิภาพสูงสุด" },
+  { ch:9, q:"Inmarsat-C คืออะไร?", a:"<span class='highlight'>Store-and-Forward</span> ความเร็ว <span class='highlight'>600 bps</span>\n<span class='highlight'>ไม่มีเสียง</span> ส่งเป็นข้อความ-ข้อมูลเท่านั้น\nรองรับ GMDSS, SSAS, SafetyNET" },
+  { ch:9, q:"SafetyNET คืออะไร?", a:"<span class='highlight'>EGC (Enhanced Group Call)</span> ของ Inmarsat-C\nส่ง <span class='highlight'>MSI</span> (Maritime Safety Information):\n• คำเตือนการเดินเรือ\n• พยากรณ์อากาศ\n• คำเตือน Piracy\nถึงเรือใน NAVAREA ที่กำหนด" },
+  { ch:9, q:"AIS Class A vs Class B", a:"<span class='highlight'>Class A</span>: <span class='highlight'>บังคับ</span> สำหรับ\n• เรือ ≥ 300 GRT (ระหว่างประเทศ)\n• เรือโดยสาร\n• เรือสินค้า ≥ 500 GRT\n\n<span class='highlight'>Class B</span>: เรือเล็ก แนะนำให้ใช้ ไม่บังคับ" },
+  { ch:9, q:"AIS ใช้ความถี่ใด?", a:"VHF <span class='highlight code'>CH87B (161.975 MHz)</span>\nVHF <span class='highlight code'>CH88B (162.025 MHz)</span>\nใช้สองช่องพร้อมกัน เพื่อแบ่งการรับ-ส่ง" },
+  { ch:9, q:"AIS ส่งข้อมูลอะไรบ้าง?", a:"• <span class='highlight'>MMSI</span>\n• ชื่อเรือ\n• <span class='highlight'>ตำแหน่ง GPS</span>\n• ความเร็ว (SOG)\n• ทิศทาง (Heading/COG)\n• ขนาดเรือ\n• ประเภทสินค้า\n• ปลายทาง + ETA" },
+  { ch:9, q:"VTMIS คืออะไร?", a:"<span class='highlight'>Vessel Traffic Management and Information System</span>\nระบบควบคุมการจราจรและความปลอดภัยทางทะเล\n<span class='highlight'>คล้าย Air Traffic Control แต่ทางน้ำ</span>\nรวม AIS + Radar + CCTV ในศูนย์เดียว" },
+
+  // ----- บทที่ 10 — สัญญาณ Q (ครบทุกตัว) -----
+  { ch:10, q:"กฎการใช้สัญญาณ Q", a:"• ชุด <span class='highlight'>QOA-QQZ</span> สำรองสำหรับบริการเคลื่อนที่ทางทะเล\n• เป็นคำถามเติม <span class='highlight'>'?'</span> (โทรเลข) หรือ <span class='highlight'>'RQ'</span> (โทรศัพท์)\n• ยืนยัน = <span class='highlight'>'C' (CHARLIE)</span>\n• ปฏิเสธ = <span class='highlight'>'NO'</span>\n• เวลาใช้ <span class='highlight'>UTC เสมอ</span>" },
+  { ch:10, q:"Q Code ชุด A-G", a:"<span class='highlight'>QRA</span> = ชื่อสถานี/เรือคืออะไร?\n<span class='highlight'>QRB</span> = ระยะห่างเท่าไร?\n<span class='highlight'>QRG</span> = ความถี่ที่แน่นอน?\n<span class='highlight'>QRH</span> = ความถี่เปลี่ยนไหม? (drift)" },
+  { ch:10, q:"Q Code ชุด I-N", a:"<span class='highlight'>QRI</span> = ระดับเสียงการส่ง\n<span class='highlight'>QRK</span> = ความสะดวกอ่านสัญญาณ (1-5)\n<span class='highlight'>QRL</span> = ยังมีธุระอยู่ไหม?\n<span class='highlight'>QRM</span> = ถูกรบกวน Man-made (1-5)\n<span class='highlight'>QRN</span> = ถูกไฟฟ้าสถิตรบกวน" },
+  { ch:10, q:"Q Code ชุด O-T", a:"<span class='highlight'>QRO</span> = ให้เพิ่มกำลังส่ง?\n<span class='highlight'>QRP</span> = ให้ลดกำลังส่ง?\n<span class='highlight'>QRT</span> = ให้หยุดส่ง?" },
+  { ch:10, q:"Q Code ชุด U-Z", a:"<span class='highlight'>QRU</span> = มีอะไรสำหรับฉัน?\n<span class='highlight'>QRV</span> = ท่านพร้อมหรือไม่?\n<span class='highlight'>QRX</span> = จะเรียกอีกเมื่อใด?\n<span class='highlight'>QRZ</span> = ใครกำลังเรียกฉัน?" },
+  { ch:10, q:"Q Code ชุด S-T", a:"<span class='highlight'>QSA</span> = ความแรงสัญญาณเท่าใด? (1-5)\n<span class='highlight'>QSL</span> = ตอบรับ/ยืนยันได้ไหม?\n<span class='highlight'>QTH</span> = ตำแหน่ง/ที่ตั้งของท่าน?\n<span class='highlight'>QTR</span> = เวลาที่ถูกต้อง?" },
+  { ch:10, q:"มาตรา 1-5 ใช้กับ Q ตัวใดบ้าง?", a:"<span class='highlight'>QRK</span> — ความสะดวกอ่านสัญญาณ\n<span class='highlight'>QRM</span> — รบกวน Man-made\n<span class='highlight'>QSA</span> — ความแรงสัญญาณ\n💡 1 = แย่มาก, 5 = ดีมาก" },
+
+  // ----- บทที่ 11 — กฎหมาย -----
+  { ch:11, q:"พ.ร.บ.วิทยุคมนาคม พ.ศ.2498 — ข้อมูลพื้นฐาน", a:"ประกาศใช้ <span class='highlight'>22 มกราคม 2498</span> (ค.ศ.1955)\nโดย<span class='highlight'>รัชกาลที่ 9</span>\nยกเลิก พ.ร.บ.วิทยุสื่อสารทุกฉบับก่อนหน้า (2478-2497)" },
+  { ch:11, q:"ใบอนุญาต 9 ประเภท + อายุ", a:"1. <span class='highlight'>ทำ</span> = 180 วัน\n2. <span class='highlight'>มี</span> = 1 ปี\n3. <span class='highlight'>ใช้</span> = ตลอดอายุเครื่อง\n4. <span class='highlight'>นำเข้า</span> = 180 วัน\n5. <span class='highlight'>นำออก</span> = 30 วัน\n6. <span class='highlight'>ค้า</span> = 1 ปี (ซ่อม=5ปี)\n7. <span class='highlight'>ตั้งสถานี</span> = ตลอดเวลาใช้\n8. <span class='highlight'>พนักงาน</span> = 5 ปี\n9. <span class='highlight'>รับข่าวโฆษณา</span> = 1 ปี" },
+  { ch:11, q:"สรุป มาตรา 16 vs 17", a:"<span class='highlight'>มาตรา 16</span>: ห้ามส่ง<span class='highlight'>ข้อความเท็จ</span>ที่เสียหายแก่ชาติ\n<span class='highlight'>มาตรา 17</span>: ห้าม<span class='highlight'>ดักรับข่าวที่ไม่ได้ส่งถึงตน</span> แล้วเปิดเผย\n💡 16 = เท็จ | 17 = ดักรับ" },
+  { ch:11, q:"ก่อน กสทช. หน่วยงานใดดูแลกิจการวิทยุ?", a:"<span class='highlight'>กรมไปรษณีย์โทรเลข</span>\nปัจจุบันเปลี่ยนมาเป็น <span class='highlight'>กสทช.</span>\n(คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ)" },
+  { ch:11, q:"กสทช. รับผิดชอบอะไรบ้าง?", a:"• จัดสรร<span class='highlight'>ความถี่</span>\n• จัดสรร<span class='highlight'>MMSI</span>ให้เรือไทย\n• จัดสรร<span class='highlight'>นามเรียกขาน</span>\n• ออก<span class='highlight'>ใบอนุญาต</span>เครื่องวิทยุ 9 ประเภท\n• ตรวจสถานีวิทยุ" },
+  { ch:11, q:"ใบอนุญาตประเภทใดมีอายุนานที่สุด?", a:"<span class='highlight'>ใบอนุญาตใช้</span> + <span class='highlight'>ตั้งสถานี</span> = ตลอดอายุ/ตลอดเวลาใช้\n<span class='highlight'>พนักงาน + ค้า(ซ่อม)</span> = 5 ปี\n<span class='highlight'>นำออก</span> = สั้นที่สุด 30 วัน" },
+    { ch:10, q:"QRA หมายความว่าอะไร?", a:"คำถาม: <span class='highlight'>เรือ (หรือสถานี) ของท่านชื่ออะไร?</span>\nคำตอบ: ชื่อสถานีหรือเรือของฉันคือ..." },
+  { ch:10, q:"QRK หมายความว่าอะไร?", a:"คำถาม: <span class='highlight'>ความสะดวกในการอ่านสัญญาณของข้าพเจ้าเป็นเท่าใด?</span>\nใช้มาตรา 1-5 (1=แย่มาก, 5=ดีมาก)" },
+  { ch:10, q:"สัญญาณ Q ชุด QOA–QQZ สำรองไว้ใช้กับบริการใด?", a:"สำรองไว้สำหรับ <span class='highlight'>บริการเคลื่อนที่ทางทะเล</span> (Maritime Mobile Service) เท่านั้น" },
+  { ch:10, q:"QRB หมายความว่าอะไร?", a:"คำถาม: ท่านอยู่ห่างจากสถานีของข้าพเจ้าประมาณเท่าใด?\nคำตอบ: ระยะห่างประมาณ... <span class='highlight'>ไมล์ทะเล (หรือกิโลเมตร)</span>" },
+];
+
+const quizData = [
+  // ===== บทที่ 1 — คำและคำนิยามศัพท์ (10 ข้อ) =====
+  { ch:1, q:"คลื่นแม่เหล็กไฟฟ้าที่มีความถี่ต่ำกว่า 3,000 GHz เรียกว่าอะไร?", opts:["คลื่นอัลตราโซนิก","คลื่นวิทยุ (Radio Waves)","คลื่นซับโซนิก","คลื่นอินฟราเรด"], ans:1, exp:"คลื่นวิทยุ (Radio Waves) = คลื่นแม่เหล็กไฟฟ้าความถี่ต่ำกว่า 3,000 GHz แพร่ในอวกาศโดยไม่ต้องใช้ตัวนำ" },
+  { ch:1, q:"UTC ย่อมาจากอะไร?", opts:["Universal Telephone Code","Coordinated Universal Time","Universal Technical Communication","United Telecommunications Committee"], ans:1, exp:"UTC = Coordinated Universal Time เวลามาตรฐานสากล เทียบเท่า GMT เส้นเมริเดียนแรก ลองจิจูด 0°" },
+  { ch:1, q:"EPIRB ย่อมาจากอะไร?", opts:["Emergency Position Indicating Radio Beacon","Emergency Preparedness Information Radio Broadcast","Electronic Position Indicating Radio Buoy","Emergency Protocol for International Radio Beaconing"], ans:0, exp:"EPIRB = Emergency Position Indicating Radio Beacon สถานีประภาคารวิทยุชี้บอกตำแหน่งฉุกเฉิน" },
+  { ch:1, q:"SART ย่อมาจากอะไร?", opts:["Safety And Rescue Transponder","Search And Rescue Radar Transponder","Signal And Radio Transmitter","Satellite And Radio Tracker"], ans:1, exp:"SART = Search And Rescue Radar Transponder แสดงสัญญาณบนจอ X-Band Radar เพื่อช่วยการค้นหา" },
+  { ch:1, q:"สถานีในยานช่วยชีวิต (Survival Craft Station) ตั้งอยู่ที่ใด?", opts:["สถานีฝั่ง","เรือชูชีพ แพชูชีพ หรือเครื่องมือช่วยชีวิต","เรือดำน้ำ","เรือบรรทุกเครื่องบิน"], ans:1, exp:"Survival Craft Station ตั้งอยู่บนเรือชูชีพ แพชูชีพ หรืออุปกรณ์ช่วยชีวิต ใช้เฉพาะเพื่อการช่วยชีวิตเท่านั้น" },
+  { ch:1, q:"การจัดสรรแถบความถี่ (Allocation) คืออะไร?", opts:["การกำหนดให้สถานีวิทยุใช้ความถี่","การกำหนดในตารางให้บริการสื่อสารทางวิทยุ","การแบ่งช่องความถี่ให้หน่วยบริหาร","การวัดความแรงของสัญญาณ"], ans:1, exp:"Allocation = การกำหนดในตารางให้ใช้กับบริการสื่อสารทางวิทยุบนพื้นโลกหรือในอวกาศ ภายใต้เงื่อนไขที่กำหนด" },
+  { ch:1, q:"บริการเพื่อความปลอดภัย (Safety Service) มีวัตถุประสงค์อะไร?", opts:["ส่งข่าวสารพาณิชย์","อำนวยความปลอดภัยแก่ชีวิตมนุษย์และทรัพย์สิน","ส่งข้อมูลอุตุนิยมวิทยา","ติดต่อระหว่างเรือ"], ans:1, exp:"Safety Service = บริการที่ใช้เพื่ออำนวยความปลอดภัยแก่ชีวิตมนุษย์และทรัพย์สิน มีลำดับความสำคัญสูงมาก" },
+  { ch:1, q:"Radar คืออะไร?", opts:["ระบบดาวเทียมนำทาง","ระบบวิทยุหาตำบลที่โดยเปรียบเทียบสัญญาณส่งออกกับสัญญาณสะท้อนกลับ","ระบบรับส่งข้อความดิจิตอล","เครื่องรับโทรศัพท์ทางทะเล"], ans:1, exp:"Radar = ระบบวิทยุหาตำบลที่ โดยการเปรียบเทียบสัญญาณที่ส่งออกไปกับสัญญาณที่สะท้อนกลับมา เพื่อหาระยะและทิศทาง" },
+  { ch:1, q:"การแบ่งสรรความถี่ (Allotment) แตกต่างจาก Allocation อย่างไร?", opts:["Allotment คือกว้างกว่า","Allotment คือแบ่งช่องให้หน่วยบริหารใช้ ไม่ใช่กำหนดในตาราง","ทั้งสองเหมือนกันทุกประการ","Allotment ใช้กับดาวเทียมเท่านั้น"], ans:1, exp:"Allotment = แบ่งช่องความถี่ที่กำหนดไว้ในแผนสำหรับหน่วยบริหารใช้ ต่างจาก Allocation ที่เป็นการกำหนดในตารางระหว่างประเทศ" },
+  { ch:1, q:"SAR ในบริบทการเดินเรือย่อมาจากอะไร?", opts:["Signal And Radio","Search And Rescue","Satellite Alerting Response","Safety And Reliability"], ans:1, exp:"SAR = Search and Rescue การค้นหาและช่วยเหลือผู้ประสบภัยทางทะเล" },
+
+  // ===== บทที่ 2 — ข้อกำหนดที่ใช้ในการสื่อสารทางวิทยุ (10 ข้อ) =====
+  { ch:2, q:"ความถี่ VHF ครอบคลุมช่วงใด?", opts:["3-30 MHz","30-300 MHz","300-3000 MHz","3-30 GHz"], ans:1, exp:"VHF (Very High Frequency) = 30-300 MHz เรียกว่า Metric Wave สถานีวิทยุ FM อยู่ในช่วงนี้" },
+  { ch:2, q:"ITU มีสมาชิกกี่ประเทศ?", opts:["167 ประเทศ","174 ประเทศ","194 ประเทศ","202 ประเทศ"], ans:2, exp:"ปัจจุบัน ITU มีสมาชิก 194 ประเทศ สำนักงานใหญ่ที่กรุงเจนีวา ประเทศสวิตเซอร์แลนด์" },
+  { ch:2, q:"ประเทศไทยเข้าเป็นสมาชิก ITU เมื่อใด?", opts:["20 เมษายน 2400","20 เมษายน 2426","1 มกราคม 2450","15 สิงหาคม 2488"], ans:1, exp:"ไทยเข้าเป็นสมาชิก ITU ตั้งแต่ 20 เมษายน 2426 นับเป็นสมาชิกที่เก่าแก่มาก" },
+  { ch:2, q:"ITU-R ทำหน้าที่อะไร?", opts:["กำหนดมาตรฐานโทรคมนาคม","พัฒนาโทรคมนาคม","บริหารความถี่วิทยุ","ออกใบอนุญาตพนักงานวิทยุ"], ans:2, exp:"ITU-R = Radiocommunication Sector ทำหน้าที่บริหารความถี่วิทยุและกำหนดมาตรฐานระบบวิทยุ" },
+  { ch:2, q:"ประเทศไทยอยู่ใน ITU Region ใด?", opts:["Region 1","Region 2","Region 3","Region 4"], ans:2, exp:"ไทยอยู่ใน Region 3 (เอเชีย-แปซิฟิก) ร่วมกับประเทศในเอเชียและแปซิฟิก" },
+  { ch:2, q:"ย่านความถี่ MF ครอบคลุมช่วงใด?", opts:["30-300 kHz","300-3000 kHz","3-30 MHz","30-300 MHz"], ans:1, exp:"MF (Medium Frequency) = 300-3,000 kHz ใช้สำหรับการสื่อสารทางทะเลระยะกลาง รวมถึงความถี่ 2182 kHz" },
+  { ch:2, q:"สูตรคำนวณความยาวคลื่น (เมตร) คืออะไร?", opts:["ความถี่ × 300,000,000","300,000,000 ÷ ความถี่ (Hz)","ความถี่ ÷ 300,000,000","300,000 × ความถี่"], ans:1, exp:"ความยาวคลื่น (เมตร) = 300,000,000 ÷ ความถี่ (Hz) หรือ 300 ÷ ความถี่ (MHz)" },
+  { ch:2, q:"ย่านความถี่ SHF ครอบคลุมช่วงใด?", opts:["300-3,000 MHz","3-30 GHz","30-300 GHz","300-3,000 GHz"], ans:1, exp:"SHF (Super High Frequency) = 3-30 GHz ใช้ในระบบ VSAT และดาวเทียมสื่อสาร" },
+  { ch:2, q:"ย่านความถี่ HF (Short Wave) ครอบคลุมช่วงใด?", opts:["300 kHz - 3 MHz","3-30 MHz","30-300 MHz","300-3,000 MHz"], ans:1, exp:"HF (High Frequency) หรือ Short Wave = 3-30 MHz ใช้สำหรับการสื่อสารทางไกลข้ามมหาสมุทร" },
+  { ch:2, q:"ITU-T ทำหน้าที่อะไร?", opts:["บริหารความถี่วิทยุ","กำหนดมาตรฐานโทรคมนาคม","พัฒนาโทรคมนาคม","ออกใบอนุญาต"], ans:1, exp:"ITU-T = Telecommunication Standardization Sector กำหนดมาตรฐานโทรคมนาคม เช่น มาตรฐาน PSTN DSL" },
+
+  // ===== บทที่ 3 — การแสดงชื่อสถานี (10 ข้อ) =====
+  { ch:3, q:"MMSI ของประเทศไทยสำหรับวิทยุโทรศัพท์ขึ้นต้นด้วยตัวเลขอะไร (MID)?", opts:["456","567","576","657"], ans:1, exp:"MID (Maritime Identification Digit) ของไทยสำหรับวิทยุโทรศัพท์คือ 567 ส่วน TELEX/NBDP คือ 456" },
+  { ch:3, q:"MMSI ประกอบด้วยตัวเลขกี่ตัว?", opts:["7 ตัว","8 ตัว","9 ตัว","10 ตัว"], ans:2, exp:"MMSI (Maritime Mobile Service Identity) ประกอบด้วยตัวเลข 9 ตัว โดย 3 ตัวแรกคือ MID บ่งบอกสัญชาติ" },
+  { ch:3, q:"ร.ล.จักรีนฤเบศร มี MMSI ลงท้ายด้วยเลขศูนย์ 3 ตัว หมายความว่าอะไร?", opts:["เดินทางในพื้นที่ A1","เดินทางในพื้นที่ A2","เดินทางในพื้นที่ A3 และ A4","สถานีฝั่งเท่านั้น"], ans:2, exp:"MMSI ลงท้าย XXX000 = เรือเดินทางในพื้นที่ A3 และ A4 (ไกลชายฝั่ง ต้องใช้ดาวเทียม)" },
+  { ch:3, q:"นามเรียกขานของกองทัพเรือไทย (ทร.) ใช้ชุดใด?", opts:["HSA HSB HSC","HSH HSI HSJ","HSX HSY HSZ","E2X E2Y E2Z"], ans:2, exp:"กองทัพเรือไทยใช้ชุดนามเรียกขาน HSX, HSY, HSZ" },
+  { ch:3, q:"MMSI ของสถานีฝั่ง (Coast Station) ขึ้นต้นด้วยอะไร?", opts:["567XXXXXX","00567XXXX","0567XXXXX","567000XXX"], ans:1, exp:"MMSI สถานีฝั่งไทยขึ้นต้นด้วย 00567 รวมเป็น 9 หลัก เช่น Bangkok Radio = 005671000" },
+  { ch:3, q:"สถานีวิทยุต้องส่งนามเรียกขานบ่อยแค่ไหน?", opts:["ทุก 30 นาที","อย่างน้อยชั่วโมงละ 1 ครั้ง","ทุก 2 ชั่วโมง","ทุก 4 ชั่วโมง"], ans:1, exp:"ต้องส่งนามเรียกขานอย่างน้อยชั่วโมงละ 1 ครั้ง ควรส่งในช่วง 5 นาทีก่อน-หลังต้นชั่วโมง" },
+  { ch:3, q:"MID ของไทยสำหรับ TELEX/NBDP คือเท่าไร?", opts:["456","567","576","645"], ans:0, exp:"MID ไทย TELEX/NBDP = 456, MID ไทย วิทยุโทรศัพท์ = 567" },
+  { ch:3, q:"MMSI กลุ่มเรือ (Group of Ships) ขึ้นต้นด้วยอะไร?", opts:["567XXXXXX","00567XXXX","0567XXXXX","567000XXX"], ans:2, exp:"MMSI กลุ่มเรือขึ้นต้นด้วย 0567 (เลขศูนย์ 1 ตัวนำ) รวมเป็น 9 หลัก" },
+  { ch:3, q:"สถานีใดได้รับการยกเว้นไม่ต้องมีนามเรียกขาน?", opts:["สถานีในเรือทุกลำ","EPIRB และสถานียานช่วยชีวิตที่ส่งแจ้งภัยอัตโนมัติ","สถานีบนฝั่ง","เรือสำราญขนาดเล็ก"], ans:1, exp:"EPIRB และสถานีในยานช่วยชีวิตที่ส่งสัญญาณแจ้งภัยอัตโนมัติ ได้รับการยกเว้นไม่ต้องมีนามเรียกขาน" },
+  { ch:3, q:"นามเรียกขานของกองทัพอากาศไทย (ทอ.) ใช้ชุดใด?", opts:["HSH","HSU","HSX","E2A"], ans:1, exp:"กองทัพอากาศไทย (ทอ.) ใช้ชุดนามเรียกขาน HSU" },
+
+  // ===== บทที่ 4 — เอกสารบริการ (10 ข้อ) =====
+  { ch:4, q:"List 4 ของ ITU คืออะไร?", opts:["ทำเนียบความถี่ระหว่างประเทศ","ทำเนียบสถานีบนฝั่ง (Coast Stations)","ทำเนียบสถานีในเรือ (Ship Stations)","ทำเนียบดาวเทียม"], ans:1, exp:"List 4 = ทำเนียบสถานีบนฝั่ง (List of Coast Stations) ใช้อ้างอิงความถี่และข้อมูลสถานีชายฝั่งทั่วโลก" },
+  { ch:4, q:"List 5 ของ ITU คืออะไร?", opts:["ทำเนียบความถี่ระหว่างประเทศ","ทำเนียบสถานีบนฝั่ง","ทำเนียบสถานีในเรือ (Ship Stations)","ทำเนียบดาวเทียม"], ans:2, exp:"List 5 = ทำเนียบสถานีในเรือ (List of Ship Stations) มี MMSI นามเรียกขาน และข้อมูลเรือ" },
+  { ch:4, q:"List 1 ของ ITU คืออะไร?", opts:["ทำเนียบความถี่ระหว่างประเทศ","ทำเนียบสถานีบนฝั่ง","ทำเนียบสถานีในเรือ","ทำเนียบวิทยุสมัครเลน"], ans:0, exp:"List 1 = ทำเนียบความถี่ระหว่างประเทศ (International Frequency List) ใช้อ้างอิงการจัดสรรความถี่" },
+  { ch:4, q:"List 6 ของ ITU คืออะไร?", opts:["ทำเนียบดาวเทียม","ทำเนียบสถานีวิทยุหาตำบลที่และบริการพิเศษ","ทำเนียบความถี่แจ้งภัย","ทำเนียบพนักงานวิทยุ"], ans:1, exp:"List 6 = ทำเนียบสถานีวิทยุหาตำบลที่และบริการพิเศษ ใช้สำหรับการนำทาง" },
+  { ch:4, q:"สถานีวิทยุในเรือต้องปฏิบัติต่อเอกสาร Amendments อย่างไร?", opts:["ไม่ต้องสนใจ","อัปเดตอยู่เสมอเมื่อ ITU ออกฉบับแก้ไข","รออัปเดตทุก 5 ปี","ขึ้นอยู่กับดุลยพินิจนายเรือ"], ans:1, exp:"ITU ออก Amendments (ฉบับแก้ไข) เป็นระยะ สถานีต้องอัปเดตเอกสารอยู่เสมอให้เป็นฉบับปัจจุบัน" },
+  { ch:4, q:"Radio Regulations ของ ITU คืออะไร?", opts:["กฎหมายวิทยุของแต่ละประเทศ","ข้อบังคับวิทยุระหว่างประเทศที่ผูกพันสมาชิก ITU","คู่มือปฏิบัติการวิทยุ","ข้อกำหนดเทคนิคอุปกรณ์วิทยุ"], ans:1, exp:"Radio Regulations = ข้อบังคับวิทยุระหว่างประเทศที่ผูกพันประเทศสมาชิก ITU ทุกประเทศ ครอบคลุมทุกด้านของการใช้คลื่นวิทยุ" },
+  { ch:4, q:"เอกสารบริการ ITU ที่สถานีวิทยุในเรือต้องมีเพื่ออะไร?", opts:["แสดงต่อเจ้าหน้าที่ตรวจสถานี","อ้างอิงความถี่ นามเรียกขาน และระเบียบปฏิบัติ","ส่งรายงานประจำปี","คำนวณค่าบริการวิทยุ"], ans:1, exp:"เอกสารบริการ ITU ใช้อ้างอิงความถี่ นามเรียกขาน และระเบียบปฏิบัติมาตรฐานระหว่างประเทศ" },
+  { ch:4, q:"ใครเป็นผู้ออก Radio Regulations?", opts:["IMO","ITU","SOLAS","กสทช."], ans:1, exp:"ITU (International Telecommunication Union) เป็นผู้ออก Radio Regulations ที่ผูกพันสมาชิกทั้ง 194 ประเทศ" },
+  { ch:4, q:"เอกสารที่แก้ไขเพิ่มเติม Radio Regulations เรียกว่าอะไร?", opts:["Appendix","Amendment","Addendum","Annex"], ans:1, exp:"เอกสารแก้ไข Radio Regulations เรียกว่า Amendments สถานีต้องอัปเดตอยู่เสมอ" },
+  { ch:4, q:"ทำเนียบสถานีบนฝั่ง (List 4) ให้ข้อมูลอะไรบ้าง?", opts:["รายชื่อพนักงานวิทยุ","ชื่อสถานี ความถี่ ชั่วโมงทำงาน บริการที่ให้","ข้อมูลดาวเทียม","พิกัด GPS ของท่าเรือ"], ans:1, exp:"List 4 มีข้อมูล: ชื่อสถานีชายฝั่ง ความถี่ที่ใช้ ชั่วโมงทำงาน และบริการที่ให้ เพื่อให้เรือสามารถติดต่อได้" },
+
+  // ===== บทที่ 5 — ระเบียบปฏิบัติบริการเคลื่อนที่ทางทะเล (10 ข้อ) =====
+  { ch:5, q:"ประกาศนียบัตร GOC ย่อมาจากอะไร?", opts:["Global Operator Certificate","General Operator Certificate","Government Operator Certificate","Grade One Certificate"], ans:1, exp:"GOC = General Operator Certificate ประกาศนียบัตรพนักงานวิทยุคมนาคมประเภทท่วไป ใช้งานได้ทุกพื้นที่ทะเล" },
+  { ch:5, q:"สถานีในเรือประเภทที่ 2 เปิดบริการกี่ชั่วโมงต่อวัน?", opts:["8 ชั่วโมง","12 ชั่วโมง","16 ชั่วโมง","24 ชั่วโมง"], ans:2, exp:"ประเภทที่ 1 = 24 ชม. | ประเภทที่ 2 = 16 ชม. | ประเภทที่ 3 = 8 ชม. | ประเภทที่ 4 = น้อยกว่าประเภทที่ 3" },
+  { ch:5, q:"ROC ย่อมาจากอะไร?", opts:["Radio Operator Certificate","Restricted Operator Certificate","Regional Operator Certificate","Radar Operator Certificate"], ans:1, exp:"ROC = Restricted Operator Certificate ประกาศนียบัตรพนักงานวิทยุประเภทจำกัด ใช้ได้เฉพาะพื้นที่ VHF สถานีฝั่ง" },
+  { ch:5, q:"REC 1 แตกต่างจาก REC 2 อย่างไร?", opts:["REC 1 ซ่อมได้เฉพาะบางส่วน REC 2 ซ่อมได้เต็มระบบ","REC 1 ซ่อมได้เต็มระบบ REC 2 ซ่อมโดยเปลี่ยนชิ้นส่วน","REC 1 ใช้กับ VHF REC 2 ใช้กับ HF","REC 1 ใช้กับเรือใหญ่ REC 2 ใช้กับเรือเล็ก"], ans:1, exp:"REC 1 = วิทยุอิเล็กทรอนิกส์ชั้นหนึ่ง ซ่อมบำรุงได้เต็มระบบ | REC 2 = ชั้นสอง ซ่อมโดยเปลี่ยนชิ้นส่วนเท่านั้น" },
+  { ch:5, q:"ใครมีอำนาจสูงสุดเหนือบริการสื่อสารทั้งหมดของสถานีในเรือ?", opts:["พนักงานวิทยุ","นายเรือ (Captain/Master)","เจ้าของเรือ","กัปตันท่าเรือ"], ans:1, exp:"บริการสื่อสารทั้งหมดของสถานีในเรืออยู่ภายใต้อำนาจของนายเรือหรือผู้รับผิดชอบเรือ" },
+  { ch:5, q:"การดักรับข่าวสารที่ไม่ได้ส่งถึงตนแล้วเปิดเผย มีผลอย่างไร?", opts:["ไม่มีความผิด","เป็นความผิดทางแพ่ง","เป็นความผิดทางกฎหมายอย่างร้ายแรง","เพียงเตือนด้วยวาจา"], ans:2, exp:"การดักรับข่าวสารที่ไม่ได้ส่งถึงตนแล้วเปิดเผยโดยไม่รับอนุญาต นับเป็นความผิดทางกฎหมายอย่างร้ายแรง" },
+  { ch:5, q:"GOC สามารถปฏิบัติการ GMDSS ในพื้นที่ทะเลใดได้บ้าง?", opts:["เฉพาะ A1","เฉพาะ A1 และ A2","เฉพาะ A1 A2 A3","ทุกพื้นที่ทะเล A1-A4"], ans:3, exp:"GOC (General Operator Certificate) สามารถปฏิบัติการ GMDSS ได้ทุกพื้นที่ทะเล A1 ถึง A4" },
+  { ch:5, q:"สถานีวิทยุในเรือสามารถปิดบริการได้เมื่อใด?", opts:["เมื่อจอดเรือ","เมื่อนายเรือสั่ง","เมื่อดำเนินการเรื่องสัญญาณแจ้งภัยทุกรายการเสร็จสิ้นแล้ว","เมื่อพนักงานวิทยุหมดเวร"], ans:2, exp:"สถานีห้ามปิดบริการจนกว่าจะดำเนินการเกี่ยวกับสัญญาณแจ้งภัยทุกรายการเสร็จสิ้น" },
+  { ch:5, q:"ประกาศนียบัตรพนักงานวิทยุต้องออกหรือรับรองโดยใคร?", opts:["IMO","ITU","รัฐบาลของสถานีนั้นสังกัด","กสทช.เท่านั้น"], ans:2, exp:"พนักงานวิทยุต้องถือประกาศนียบัตรที่ออกหรือรับรองโดยรัฐบาลของสถานีนั้นสังกัด" },
+  { ch:5, q:"สถานีในเรือประเภทที่ 3 เปิดบริการกี่ชั่วโมง?", opts:["4 ชั่วโมง","8 ชั่วโมง","12 ชั่วโมง","16 ชั่วโมง"], ans:1, exp:"ประเภทที่ 3 = H8 คือ 8 ชั่วโมง โดยทั่วไปช่วง 0800-1200 บวกเพิ่มอีก 2+2 ชั่วโมง" },
+
+  // ===== บทที่ 6 — การติดต่อสื่อสารสากล ทางวิทยุโทรศัพท์ (10 ข้อ) =====
+  { ch:6, q:"CH16 มีความถี่เท่าไร?", opts:["156.300 MHz","156.525 MHz","156.800 MHz","162.550 MHz"], ans:2, exp:"CH16 = 156.800 MHz เป็นความถี่สากลสำหรับการแจ้งภัย ฉุกเฉิน ความปลอดภัย และการเรียกขานในย่าน VHF" },
+  { ch:6, q:"IMO SMCP คืออะไร?", opts:["กฎหมายเดินเรือระหว่างประเทศ","วลีมาตรฐานการสื่อสารทางทะเล","ใบอนุญาตพนักงานวิทยุ","ระบบแจ้งภัยอัตโนมัติ"], ans:1, exp:"IMO SMCP = IMO Standard Marine Communication Phrases วลีมาตรฐานการสื่อสารทางทะเล ลดปัญหาด้านภาษา" },
+  { ch:6, q:"ลำดับความสำคัญการสื่อสาร อันดับแรกสูงสุดคืออะไร?", opts:["การสื่อสารฉุกเฉิน (PAN PAN)","การสื่อสารแจ้งภัย (MAYDAY)","การสื่อสารเพื่อความปลอดภัย","การสื่อสารเกี่ยวกับสภาพอากาศ"], ans:1, exp:"ลำดับที่ 1 = Distress Communications (MAYDAY) มีความสำคัญสูงสุด ทุกสถานีต้องให้ทางเสมอ" },
+  { ch:6, q:"หากเรียกขานแล้วไม่มีการตอบรับ ควรรอนานแค่ไหนก่อนเรียกใหม่?", opts:["รอ 1 นาที","รอ 2 นาที","รอ 3 นาที","รอ 5 นาที"], ans:2, exp:"หากเรียก 3 ครั้ง ห่างกัน 2 นาทีแต่ไม่ได้รับตอบ ต้องรอ 3 นาทีจึงจะเรียกใหม่ได้" },
+  { ch:6, q:"ใน IMO SMCP หากต้องการให้ฝ่ายตรงข้ามใช้วลีมาตรฐาน ควรพูดว่าอะไร?", opts:["Use standard phrases","Please use IMO Standard Marine Communication Phrases","Speak slowly please","SMCP only"], ans:1, exp:"พูดว่า 'Please use IMO Standard Marine Communication Phrases.' เพื่อขอให้ฝ่ายตรงข้ามใช้ SMCP" },
+  { ch:6, q:"Radio Log ต้องบันทึกสิ่งใดบ้าง (เลือกที่ถูก)?", opts:["เฉพาะข่าวแจ้งภัย","ชื่อเรือ ความถี่เฝ้าฟัง เวลา UTC ข่าวแจ้งภัย ชื่อพนักงานเฝ้ายาม","เฉพาะเวลาเข้าออกท่าเรือ","ราคาน้ำมันและค่าท่าเรือ"], ans:1, exp:"Radio Log บันทึก: ชื่อเรือ/ใบอนุญาต, ความถี่เฝ้าฟัง, เวลา UTC/ท้องถิ่น, ข่าวแจ้งภัย/ฉุกเฉิน, ชื่อพนักงานเฝ้ายาม, เวลาเข้า-ออกท่าเรือ" },
+  { ch:6, q:"Message Marker ที่ใช้ก่อนแสดงเจตนาใน SMCP คืออะไร?", opts:["Information","Warning","Intention","Advice"], ans:2, exp:"'Intention' ใช้เมื่อแสดงเจตนาหรือแผนที่จะกระทำ ฝ่ายรับตอบด้วย 'Intention-received'" },
+  { ch:6, q:"ลำดับความสำคัญการสื่อสาร PAN PAN อยู่อันดับที่เท่าไร?", opts:["อันดับ 1","อันดับ 2","อันดับ 3","อันดับ 4"], ans:1, exp:"PAN PAN (Urgency) อยู่อันดับ 2 รองจาก MAYDAY (Distress) ซึ่งเป็นอันดับ 1" },
+  { ch:6, q:"การเรียกขานสถานีจะต้องเรียกชื่อสถานีที่เรียกกี่ครั้ง?", opts:["1 ครั้ง","2 ครั้ง","3 ครั้ง","5 ครั้ง"], ans:2, exp:"โดยทั่วไปเรียกชื่อสถานีที่ต้องการ 3 ครั้ง ตามด้วย 'This is' และชื่อสถานีตนเอง 3 ครั้ง" },
+  { ch:6, q:"ใน SMCP การให้เหตุผลใช้คำใด?", opts:["Because","Due to","Reason","Cause"], ans:2, exp:"ใน SMCP ใช้คำว่า 'reason' เท่านั้นสำหรับให้เหตุผล เช่น '...negative, reason: tide is too strong'" },
+
+  // ===== บทที่ 7 — ระเบียบปฏิบัติการสื่อสารแจ้งภัย (10 ข้อ) =====
+  { ch:7, q:"สัญญาณ PAN PAN ใช้ในกรณีใด?", opts:["มีไฟไหม้บนเรือ","เรือกำลังจะจม","มีบุคคลป่วยหนักฉุกเฉิน","พบเรือผิดกฎหมาย"], ans:2, exp:"PAN PAN ใช้สำหรับ Urgency Communication เมื่อมีความฉุกเฉินเกี่ยวกับบุคคลหรือเรือ เช่น คนป่วยหนัก แต่ยังไม่ถึงขั้น MAYDAY" },
+  { ch:7, q:"CH70 ใช้ทำอะไรในระบบ GMDSS?", opts:["เรียกขานทั่วไป","ส่ง DSC แจ้งภัยดิจิตอล","ส่ง NAVTEX","สื่อสารในท่าเรือ"], ans:1, exp:"CH70 (156.525 MHz) ใช้สำหรับ Digital Selective Calling (DSC) ส่งสัญญาณแจ้งภัยแบบดิจิตอลอัตโนมัติ" },
+  { ch:7, q:"EPIRB ย่านความถี่ใดที่ส่งสัญญาณผ่านดาวเทียม COSPAS-SARSAT?", opts:["121.5 MHz","156.8 MHz","406 MHz","518 kHz"], ans:2, exp:"EPIRB 406 MHz ส่งสัญญาณผ่านดาวเทียม COSPAS-SARSAT พร้อมข้อมูล MMSI และพิกัด GPS" },
+  { ch:7, q:"SECURITE ใช้สำหรับสื่อสารเรื่องใด?", opts:["เรือจม","คนตกน้ำ","คำเตือนอุปสรรคการเดินเรือหรืออุตุนิยมวิทยา","ขอความช่วยเหลือทางแพทย์"], ans:2, exp:"SECURITE ใช้สำหรับ Safety Communication — ข่าวอุตุนิยมวิทยา คำเตือนการเดินเรือ อุปสรรคในการเดินเรือ" },
+  { ch:7, q:"ขั้นตอนแรกในการส่ง MAYDAY ทางวิทยุโทรศัพท์คืออะไร?", opts:["ระบุตำแหน่งเรือ","พูด 'MAYDAY MAYDAY MAYDAY' บน CH16","รอให้สถานีตอบรับก่อน","เปิด EPIRB ก่อน"], ans:1, exp:"ขั้นตอนแรก: เปลี่ยนไปที่ CH16 แล้วพูด 'MAYDAY MAYDAY MAYDAY' จากนั้นระบุชื่อเรือ ตำแหน่ง และลักษณะเหตุฉุกเฉิน" },
+  { ch:7, q:"ความถี่ MF สำหรับส่งสัญญาณแจ้งภัยทางวิทยุโทรศัพท์คือเท่าไร?", opts:["490 kHz","518 kHz","2182 kHz","2187.5 kHz"], ans:2, exp:"2182 kHz เป็นความถี่ MF สำหรับวิทยุโทรศัพท์แจ้งภัย ส่วน 2187.5 kHz ใช้สำหรับ MF DSC" },
+  { ch:7, q:"หากส่ง DSC แจ้งภัยโดยไม่ตั้งใจ (False Alert) ควรทำอย่างไร?", opts:["ปิดเครื่องวิทยุทันที","ยกเลิกสัญญาณทันทีและติดต่อ MRCC แจ้งว่าไม่มีเหตุฉุกเฉิน","รอให้สัญญาณหมดเอง","ส่งซ้ำอีกครั้ง"], ans:1, exp:"False Distress Alert ต้องยกเลิกสัญญาณทันที และติดต่อ MRCC เพื่อแจ้งว่าไม่มีเหตุฉุกเฉินจริง" },
+  { ch:7, q:"MRCC ย่อมาจากอะไร?", opts:["Maritime Radio Control Center","Maritime Rescue Coordination Center","Marine Radio Communication Center","Maritime Response and Command Center"], ans:1, exp:"MRCC = Maritime Rescue Coordination Center ศูนย์ประสานงานการค้นหาและช่วยชีวิตทางทะเล" },
+  { ch:7, q:"ความถี่ NAVTEX หลักสำหรับส่งข่าวภาษาอังกฤษคือ?", opts:["490 kHz","518 kHz","2182 kHz","4125 kHz"], ans:1, exp:"518 kHz คือความถี่ NAVTEX หลักสำหรับส่งข่าวภาษาอังกฤษด้วยระบบ NBDP (Narrow Band Direct Printing)" },
+  { ch:7, q:"EPIRB 121.5 MHz ใช้สำหรับอะไร?", opts:["ส่งสัญญาณผ่านดาวเทียม COSPAS-SARSAT","รับโดยอากาศยานค้นหา","ส่ง DSC","ใช้กับ NAVTEX"], ans:1, exp:"EPIRB 121.5 MHz เป็นความถี่เก่า ปัจจุบันรับโดยอากาศยานค้นหาและกู้ภัย ไม่ใช่ดาวเทียม COSPAS-SARSAT" },
+
+  // ===== บทที่ 8 — ระบบ GMDSS (10 ข้อ) =====
+  { ch:8, q:"GMDSS เริ่มใช้บังคับเต็มระบบเมื่อวันที่เท่าไร?", opts:["1 กุมภาพันธ์ 2535","1 มกราคม 2542","1 กุมภาพันธ์ 2542","1 มีนาคม 2540"], ans:2, exp:"GMDSS เริ่มบังคับใช้ 1 ก.พ. 2535 และกำหนดให้เรือทุกลำในเงื่อนไข SOLAS ต้องพร้อมใช้งานเต็มระบบภายใน 1 ก.พ. 2542" },
+  { ch:8, q:"พื้นที่ทะเล A1 ครอบคลุมระยะประมาณกี่ไมล์ทะเลจากสถานีชายฝั่ง?", opts:["10 ไมล์","20 ไมล์","30 ไมล์","50 ไมล์"], ans:2, exp:"พื้นที่ A1 อยู่ในระยะครอบคลุมของสถานีชายฝั่ง VHF-DSC โดยทั่วไปประมาณ 30 ไมล์ทะเล" },
+  { ch:8, q:"NAVTEX ใช้ความถี่หลักเท่าไรในการส่งข่าวภาษาอังกฤษ?", opts:["490 kHz","518 kHz","2182 kHz","4125 kHz"], ans:1, exp:"518 kHz ใช้สำหรับ NAVTEX ส่งข่าวอุตุนิยมวิทยา คำเตือนการเดินเรือ และข่าวด่วนเป็นภาษาอังกฤษ" },
+  { ch:8, q:"COSPAS-SARSAT เริ่มใช้งานเมื่อใด?", opts:["1972","1979","1985","1992"], ans:1, exp:"COSPAS-SARSAT เริ่มใช้งานในปี 1979 ร่วมมือระหว่างแคนาดา ฝรั่งเศส สหรัฐฯ (SARSAT) และรัสเซีย (COSPAS)" },
+  { ch:8, q:"พื้นที่ทะเล A4 อยู่ที่ใด?", opts:["ใกล้ชายฝั่ง 30 NM","ใกล้ชายฝั่ง 150 NM","พื้นที่ดาวเทียม INMARSAT","บริเวณขั้วโลก นอกพื้นที่ A1/A2/A3 ทั้งหมด"], ans:3, exp:"A4 = บริเวณขั้วโลก (Polar Regions) ที่อยู่นอกครอบคลุมของ INMARSAT GEO (เหนือ 70°N หรือใต้ 70°S)" },
+  { ch:8, q:"SART แสดงสัญญาณบน Radar ย่านใด?", opts:["L-band","S-band","X-band (9 GHz)","Ka-band"], ans:2, exp:"SART ทำงานในย่าน X-Band (9 GHz) แสดงเป็นแถบจุดบนจอเรดาร์ของเรือที่กำลังค้นหา" },
+  { ch:8, q:"LEOSAR มีความแม่นยำในการหาตำแหน่งเท่าไร (ไม่มี GPS)?", opts:["100-300 เมตร","50-100 เมตร","2-5 กิโลเมตร","10-20 กิโลเมตร"], ans:2, exp:"LEOSAR (วงโคจรต่ำ) ใช้ Doppler Effect หาตำแหน่ง ความแม่นยำ ~2-5 กิโลเมตร" },
+  { ch:8, q:"Float-free EPIRB ทำงานอย่างไร?", opts:["ต้องกดปุ่มเปิดเอง","ลอยน้ำและเปิดอัตโนมัติเมื่อเรือจม (Hydrostatic Release)","ต้องถอดออกจากเรือก่อน","เปิดอัตโนมัติเมื่อกดปุ่มฉุกเฉิน"], ans:1, exp:"Float-free EPIRB มีระบบ Hydrostatic Release จะลอยออกและเปิดทำงานอัตโนมัติเมื่อเรือจมลงไปในน้ำ" },
+  { ch:8, q:"สายการทำงานของ COSPAS-SARSAT เรียงลำดับถูกต้องคือ?", opts:["Beacon → MRCC → ดาวเทียม → LUT","Beacon → ดาวเทียม → LUT → MCC → RCC","LUT → Beacon → MCC → ดาวเทียม","MCC → Beacon → ดาวเทียม → LUT"], ans:1, exp:"สายการทำงาน: Beacon → ดาวเทียม → LUT (Local User Terminal) → MCC (Mission Control Center) → RCC/MRCC" },
+  { ch:8, q:"AIS-SART แตกต่างจาก SART ทั่วไปอย่างไร?", opts:["ใช้ความถี่ต่างกัน","AIS-SART ส่งสัญญาณ AIS ถึงเรือทุกลำในรัศมี ไม่ใช่ X-Band Radar","AIS-SART ส่งทางดาวเทียม","AIS-SART ใช้แบตเตอรี่น้อยกว่า"], ans:1, exp:"AIS-SART ส่งสัญญาณผ่านระบบ AIS (VHF) ทำให้เรือทุกลำที่มี AIS Transponder รับสัญญาณได้ ต่างจาก SART ที่ใช้ X-Band Radar" },
+
+  // ===== บทที่ 9 — การสื่อสารที่สำคัญ (10 ข้อ) =====
+  { ch:9, q:"AIS ย่อมาจากอะไร?", opts:["Automatic Identification System","Advanced Information System","Automated Integrated Signaling","Aeronautical Identification Service"], ans:0, exp:"AIS = Automatic Identification System ระบบแสดงตนอัตโนมัติ รับ-ส่งข้อมูลเรือแบบ Real-time" },
+  { ch:9, q:"Inmarsat-5 (I-5) ให้บริการในย่านความถี่ใด?", opts:["L-band","C-band","Ka-band","Ku-band"], ans:2, exp:"Inmarsat-5 ใช้ย่านความถี่ Ka-band ให้บริการ Global Xpress (GX) ความเร็ว Download สูงสุด 50 Mbps" },
+  { ch:9, q:"AIS Class A บังคับใช้กับเรือประเภทใด?", opts:["เรือทุกลำ","เรือ 300 GRT+ เดินทางระหว่างประเทศ เรือโดยสาร เรือสินค้า 500 GRT+","เฉพาะเรือทหาร","เรือประมง"], ans:1, exp:"AIS Class A: บังคับสำหรับเรือ 300 GRT+ เดินทางระหว่างประเทศ, เรือโดยสาร, และเรือสินค้า 500 GRT+" },
+  { ch:9, q:"AIS ใช้ความถี่ VHF ช่องใด?", opts:["CH16 และ CH70","CH87B และ CH88B","CH06 และ CH13","CH01 และ CH02"], ans:1, exp:"AIS ใช้ VHF CH87B (161.975 MHz) และ CH88B (162.025 MHz) สองช่องพร้อมกัน" },
+  { ch:9, q:"Inmarsat-C ให้บริการอะไร?", opts:["เสียงและข้อมูลความเร็วสูง","Store-and-Forward ข้อมูล 600 bps ไม่มีเสียง","วิดีโอคอนเฟอเรนซ์","บรอดแบนด์ 50 Mbps"], ans:1, exp:"Inmarsat-C = Store-and-Forward ความเร็ว 600 bps ไม่มีเสียง รองรับ GMDSS SSAS และ SafetyNET" },
+  { ch:9, q:"VTMIS ย่อมาจากอะไร?", opts:["Vessel Traffic Management and Information System","VHF Transmission Maritime Interface System","Vessel Tracking and Monitoring Integrated System","VHF Traffic Management International Standard"], ans:0, exp:"VTMIS = Vessel Traffic Management and Information System ระบบควบคุมการจราจรทางทะเล คล้าย Air Traffic Control" },
+  { ch:9, q:"Inmarsat ORCHESTRA คืออะไร?", opts:["ดาวเทียมรุ่นใหม่","เครือข่าย Hybrid รวม GEO+LEO+5G","บริการโทรศัพท์ L-band","ระบบ GMDSS รุ่นใหม่"], ans:1, exp:"Inmarsat ORCHESTRA = เครือข่าย Hybrid ผสาน GEO (ดาวเทียมคางฟ้า) + LEO (ดาวเทียมวงโคจรต่ำ) + 5G บนพื้นโลก" },
+  { ch:9, q:"Global Xpress (GX) ของ Inmarsat ใช้ย่านความถี่ใด?", opts:["L-band","C-band","Ku-band","Ka-band"], ans:3, exp:"Global Xpress (GX) ใช้ Ka-band ให้บริการบรอดแบนด์ Download 50 Mbps, Upload 5 Mbps" },
+  { ch:9, q:"SafetyNET คืออะไร?", opts:["ระบบแจ้งภัยบนเรือ","EGC ของ Inmarsat-C ส่ง MSI ถึงเรือในพื้นที่ NAVAREA","ระบบเฝ้าระวังการก่อการร้าย","เน็ตเวิร์กความปลอดภัยทางทะเล"], ans:1, exp:"SafetyNET = EGC (Enhanced Group Call) ของ Inmarsat-C ส่ง MSI (Maritime Safety Information) ถึงเรือในพื้นที่ NAVAREA ที่กำหนด" },
+  { ch:9, q:"Inmarsat-7 (I-7) เริ่มดำเนินการเมื่อใด?", opts:["พ.ศ.2566","พ.ศ.2567","พ.ศ.2568","พ.ศ.2569"], ans:2, exp:"Inmarsat-7 (I-7) เริ่มดำเนินการ พ.ศ.2568 ส่วน I-8 เริ่มดำเนินการ พ.ศ.2569" },
+
+  // ===== บทที่ 10 — สัญญาณปฏิบัติการ Q (10 ข้อ) =====
+  // Chapter 11
+
+    { ch:10, q:"QRA หมายความว่าอะไร?", opts:["ท่านอยู่ห่างจากฉันเท่าไร?","ความถี่ของท่านคือเท่าไร?","เรือ/สถานีของท่านชื่ออะไร?","สภาพอากาศเป็นอย่างไร?"], ans:2, exp:"QRA = ชื่อเรือหรือสถานีของท่านคืออะไร เป็นหนึ่งในสัญญาณ Q พื้นฐานที่ใช้บ่อยที่สุด" },
+  { ch:10, q:"สัญญาณ Q ชุด QOA-QQZ สำรองไว้สำหรับอะไร?", opts:["บริการสมัครเลน","บริการกระจายเสียง","บริการเคลื่อนที่ทางทะเล","บริการดาวเทียม"], ans:2, exp:"ชุด QOA-QQZ สำรองไว้เฉพาะสำหรับบริการเคลื่อนที่ทางทะเล (Maritime Mobile Service)" },
+  { ch:10, q:"QRT หมายความว่าอะไร?", opts:["ท่านมีอะไรสำหรับฉัน?","จะให้ฉันหยุดส่งหรือ?","ใครกำลังเรียกฉัน?","ท่านพร้อมหรือ?"], ans:1, exp:"QRT = จะให้ข้าพเจ้าหยุดส่งหรือ? / หยุดส่งได้เลย" },
+  { ch:10, q:"QRK ใช้มาตราวัดเท่าไร?", opts:["1-3","1-5","1-9","1-10"], ans:1, exp:"QRK วัดความสะดวกในการอ่านสัญญาณ ใช้มาตรา 1-5 (1=แย่มาก, 5=ดีมาก)" },
+  { ch:10, q:"QTH หมายความว่าอะไร?", opts:["เวลาที่ถูกต้องคือเท่าไร?","ตำแหน่ง/ที่ตั้งของสถานีของท่านคือ?","ความแรงสัญญาณ?","ท่านมีธุระอยู่หรือ?"], ans:1, exp:"QTH = ตำแหน่งหรือที่ตั้งของสถานีท่านคือ...? ใช้บ่อยมากในการระบุพิกัดหรือสถานที่ตั้ง" },
+  { ch:10, q:"QRZ หมายความว่าอะไร?", opts:["ท่านพร้อมหรือ?","ใครกำลังเรียกข้าพเจ้า?","ท่านมีอะไรสำหรับฉัน?","จะให้ฉันเพิ่มกำลังส่งหรือ?"], ans:1, exp:"QRZ = ใครกำลังเรียกข้าพเจ้า? ใช้เมื่อได้ยินสัญญาณเรียกแต่ไม่ชัดเจน" },
+  { ch:10, q:"เมื่อส่งสัญญาณ Q เป็นคำถามทางวิทยุโทรศัพท์ ใช้อะไรแทนเครื่องหมาย '?'?", opts:["OSCAR KILO","ROMEO QUEBEC (RQ)","CHARLIE KILO","WHISKEY TANGO"], ans:1, exp:"ทางวิทยุโทรศัพท์ใช้ 'RQ' (ROMEO QUEBEC) แทนเครื่องหมายคำถาม '?' ในโทรเลข" },
+  { ch:10, q:"QRM หมายความว่าอะไร?", opts:["ถูกไฟฟ้าสถิตรบกวน","การส่งของข้าพเจ้าถูกรบกวน (Man-made)","สัญญาณจางหาย","ความแรงสัญญาณ"], ans:1, exp:"QRM = การส่งของข้าพเจ้าถูกรบกวน (Man-made interference) ใช้มาตรา 1-5" },
+  { ch:10, q:"เวลาที่ใช้ในสัญญาณ Q ต้องเป็น UTC หรือไม่?", opts:["ไม่จำเป็น ใช้เวลาท้องถิ่นได้","ใช้ UTC เสมอ เว้นแต่ระบุไว้เป็นอย่างอื่น","ใช้เวลาตามประเทศผู้ส่ง","ขึ้นอยู่กับสัญญาณที่ใช้"], ans:1, exp:"สัญญาณ Q ใช้เวลา UTC เสมอ เว้นแต่จะระบุไว้เป็นอย่างอื่นในการสื่อสารนั้น" },
+  { ch:10, q:"QSA หมายความว่าอะไร?", opts:["ท่านสามารถตอบรับได้หรือไม่?","ความแรงของสัญญาณข้าพเจ้าเป็นเท่าใด?","ท่านมีข่าวโทรเลขกี่ฉบับ?","เวลาที่ถูกต้องคือเท่าไร?"], ans:1, exp:"QSA = ความแรงของสัญญาณข้าพเจ้าเป็นเท่าใด? (1=รับไม่ค่อยได้ ถึง 5=ดังดีมาก)" },
+
+  // ===== บทที่ 11 — พระราชบัญญัติและราชกิจจานุเบกษา (10 ข้อ) =====
+  { ch:11, q:"พ.ร.บ.วิทยุคมนาคม ประกาศใช้ พ.ศ.ใด?", opts:["2490","2498","2506","2520"], ans:1, exp:"พระราชบัญญัติวิทยุคมนาคม พ.ศ. 2498 ประกาศใช้เมื่อวันที่ 22 มกราคม พ.ศ.2498 โดยรัชกาลที่ 9" },
+  { ch:11, q:"ใบอนุญาตพนักงานวิทยุคมนาคม มีอายุกี่ปี?", opts:["1 ปี","2 ปี","5 ปี","ตลอดชีพ"], ans:2, exp:"ตาม พ.ร.บ.วิทยุคมนาคม ใบอนุญาตพนักงานวิทยุคมนาคมมีอายุ 5 ปีนับแต่วันออก" },
+  { ch:11, q:"หน่วยงานใดทำหน้าที่กำกับดูแลกิจการวิทยุในประเทศไทยในปัจจุบัน?", opts:["กระทรวงคมนาคม","กระทรวงดิจิทัล","กสทช.","กรมไปรษณีย์โทรเลข"], ans:2, exp:"กสทช. (คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ) กำกับดูแลปัจจุบัน แทนกรมไปรษณีย์โทรเลข" },
+  { ch:11, q:"ใบอนุญาตทำเครื่องวิทยุคมนาคม มีอายุกี่วัน?", opts:["30 วัน","90 วัน","180 วัน","365 วัน"], ans:2, exp:"ใบอนุญาตทำเครื่องวิทยุคมนาคม มีอายุ 180 วัน ส่วนใบอนุญาตนำเข้าก็ 180 วันเช่นกัน" },
+  { ch:11, q:"ใบอนุญาตนำเครื่องวิทยุออกนอกราชอาณาจักร มีอายุกี่วัน?", opts:["30 วัน","60 วัน","90 วัน","180 วัน"], ans:0, exp:"ใบอนุญาตนำเครื่องวิทยุออกนอกราชอาณาจักร มีอายุเพียง 30 วัน" },
+  { ch:11, q:"มาตรา 17 ของ พ.ร.บ.วิทยุ 2498 ห้ามสิ่งใด?", opts:["ส่งสัญญาณโดยไม่มีใบอนุญาต","ดักรับข่าวที่ไม่ได้ส่งถึงตนแล้วนำไปเปิดเผย","ส่งข้อความอันเป็นเท็จ","ตั้งสถานีวิทยุโดยไม่ขออนุญาต"], ans:1, exp:"มาตรา 17 ห้ามดักรับข่าวสารที่ไม่ได้ส่งถึงตนแล้วนำไปเปิดเผย ส่วนมาตรา 16 ห้ามส่งข้อความเท็จ" },
+  { ch:11, q:"ใบอนุญาตค้าเครื่องวิทยุคมนาคม (กรณีซ่อมแซม) มีอายุกี่ปี?", opts:["1 ปี","3 ปี","5 ปี","10 ปี"], ans:2, exp:"ใบอนุญาตค้าเครื่องวิทยุ (ซ่อมแซม) มีอายุ 5 ปี แต่ค้าทั่วไปมีอายุ 1 ปี" },
+  { ch:11, q:"ใบอนุญาตมีเครื่องวิทยุคมนาคม มีอายุกี่ปี?", opts:["180 วัน","1 ปี","5 ปี","ตลอดอายุเครื่อง"], ans:1, exp:"ใบอนุญาตมีเครื่องวิทยุคมนาคม มีอายุ 1 ปี ต้องต่ออายุทุกปี" },
+  { ch:11, q:"ใบอนุญาตใช้เครื่องวิทยุคมนาคม มีอายุตามอะไร?", opts:["1 ปี","5 ปี","ตลอดอายุเครื่องวิทยุ","10 ปี"], ans:2, exp:"ใบอนุญาตใช้เครื่องวิทยุคมนาคม มีอายุตลอดอายุเครื่องวิทยุ ไม่ต้องต่ออายุเหมือนประเภทอื่น" },
+  { ch:11, q:"มาตรา 16 ของ พ.ร.บ.วิทยุ 2498 ห้ามสิ่งใด?", opts:["ดักรับข่าวสาร","ส่งข้อความอันเป็นเท็จที่อาจก่อให้เกิดความเสียหายแก่ประเทศชาติ","ส่งวิทยุโดยไม่มีนามเรียกขาน","ตั้งสถานีวิทยุโดยไม่ขออนุญาต"], ans:1, exp:"มาตรา 16 ห้ามส่งข้อความอันเป็นเท็จที่อาจก่อให้เกิดความเสียหายแก่ประเทศชาติ" },
+
+  // ===========================================================================
+  // ===== ชุดข้อสอบเชิงลึก (ระดับปานกลาง–ยาก) — เพิ่มเติมครอบคลุมทุกบท =====
+  // ===========================================================================
+
+  // ----- บทที่ 1 — คำและคำนิยามศัพท์ (ระดับลึก) -----
+  { ch:1, q:"การวัดในระยะไกลทางวิทยุ (Radiotelemetry) ต่างจาก Telemetry ทั่วไปอย่างไร?", opts:["ใช้ดาวเทียมเท่านั้น","ใช้คลื่นวิทยุเป็นตัวกลางส่งผลการวัด","วัดด้วยมือ ไม่ใช้เครื่อง","ใช้ในห้องปฏิบัติการเท่านั้น"], ans:1, exp:"Radiotelemetry = การวัดในระยะไกลโดยใช้คลื่นวิทยุเป็นตัวกลาง ส่วน Telemetry ทั่วไปคือการใช้โทรคมนาคมใดๆ ส่งผลการวัด" },
+  { ch:1, q:"การกระจายทางโทรโพสเฟียร์ (Tropospheric Scatter) เกิดจากอะไร?", opts:["การสะท้อนจากดวงจันทร์","ความไม่สม่ำเสมอในชั้นบรรยากาศโทรโพสเฟียร์","การหักเหของไอโอโนสเฟียร์","คลื่นที่สะท้อนจากดาวเทียม"], ans:1, exp:"Tropospheric Scatter เกิดจากความไม่สม่ำเสมอ/ไม่ต่อเนื่องของคุณสมบัติทางกายภาพในบรรยากาศชั้นโทรโพสเฟียร์ ใช้ในการสื่อสาร UHF/SHF ระยะกลาง" },
+  { ch:1, q:"Single-Sideband Emission ที่ 'ตัดคลื่นพาห์' (Suppressed Carrier) มีลักษณะใด?", opts:["ส่งคลื่นพาห์เต็ม","ลดคลื่นพาห์เพื่อใช้ดีมอดูเลชั่น","ตัดคลื่นพาห์ และไม่มุ่งหมายใช้ในดีมอดูเลชั่น","ส่งทั้งสองด้านของแถบความถี่"], ans:2, exp:"SSB Suppressed Carrier ตัดความถี่คลื่นพาห์ทิ้ง ไม่ใช้ในการดีมอดูเลชั่น ประหยัดกำลังส่งสูงสุด" },
+  { ch:1, q:"IMO ตั้งขึ้นเพื่อจุดประสงค์ใด?", opts:["กำกับการบินพลเรือนระหว่างประเทศ","กำหนดมาตรฐานความปลอดภัยและคุ้มครองสิ่งแวดล้อมทางทะเล","บริหารดาวเทียมโทรคมนาคม","กำกับสายการบินสมาชิก UN"], ans:1, exp:"IMO (International Maritime Organization) สร้างความร่วมมือเพื่อมาตรฐาน ข้อบังคับ ความปลอดภัยในการเดินเรือ และคุ้มครองสิ่งแวดล้อมทางทะเล" },
+  { ch:1, q:"องค์การ ICAO เกี่ยวข้องกับ IMO อย่างไรในงาน SAR?", opts:["ICAO ดูแลทางทะเล IMO ดูแลทางอากาศ","ทั้งคู่ร่วมจัดทำ IAMSAR Manual เป็นคู่มือมาตรฐาน","ICAO อยู่ใต้ IMO","ทั้งคู่ไม่เกี่ยวข้องกัน"], ans:1, exp:"ICAO (การบินพลเรือน) และ IMO (ทางทะเล) ร่วมกันจัดทำ IAMSAR Manual เป็นคู่มือมาตรฐานสากลสำหรับการคนหาและช่วยเหลืออากาศยานและเรือที่ประสบภัย" },
+  { ch:1, q:"กำลังคลื่นพาห์ (Carrier Power) วัดอย่างไร?", opts:["วัดที่จุดสูงสุดของรูปคลื่นผสม","วัดเฉลี่ยใน 1 วัฏจักรของความถี่ โดยไม่มีการผสมคลื่น","วัดเป็นค่ายอด-ยอด","วัดเฉพาะตอนสูงสุดของการผสม"], ans:1, exp:"Carrier Power = กำลังเฉลี่ยที่ส่งให้สายอากาศใน 1 วัฏจักรความถี่วิทยุ โดย 'ไม่มีการผสมคลื่น' (Unmodulated)" },
+
+  // ----- บทที่ 2 — ความถี่ (ลึก) -----
+  { ch:2, q:"ย่านความถี่ EHF ครอบคลุมช่วงใด?", opts:["3-30 GHz","30-300 GHz","300-3,000 GHz","3-30 MHz"], ans:1, exp:"EHF (Extremely High Frequency) = 30-300 GHz เรียกว่า Millimetric Wave ใช้ในเทคโนโลยีดาวเทียมขั้นสูงและเรดาร์" },
+  { ch:2, q:"ย่านความถี่ VLF ครอบคลุมช่วงใด?", opts:["3-30 Hz","3-30 kHz","30-300 kHz","300-3,000 kHz"], ans:1, exp:"VLF (Very Low Frequency) = 3-30 kHz ใช้ในการสื่อสารกับเรือดำน้ำใต้น้ำ และนำทางบางประเภท" },
+  { ch:2, q:"ความถี่ 27 MHz มีความยาวคลื่นประมาณเท่าไร?", opts:["1.1 เมตร","11 เมตร","110 เมตร","1100 เมตร"], ans:1, exp:"λ = 300/MHz = 300/27 ≈ 11 เมตร อยู่ในย่าน HF (Decametric Wave)" },
+  { ch:2, q:"ITU-D ทำหน้าที่อะไร?", opts:["บริหารความถี่วิทยุ","กำหนดมาตรฐานโทรคมนาคม","พัฒนาโทรคมนาคม โดยเฉพาะในประเทศกำลังพัฒนา","ออกใบอนุญาตวิทยุ"], ans:2, exp:"ITU-D = Telecommunication Development Sector พัฒนาโทรคมนาคมโดยเฉพาะในประเทศกำลังพัฒนา ลดช่องว่างดิจิทัล" },
+  { ch:2, q:"Region 1 ของ ITU ครอบคลุมพื้นที่ใด?", opts:["อเมริกาเหนือและใต้","ยุโรป อัฟริกา ตะวันออกกลาง","เอเชีย-แปซิฟิก","ออสเตรเลียและนิวซีแลนด์เท่านั้น"], ans:1, exp:"Region 1 = ยุโรป อัฟริกา ตะวันออกกลาง | Region 2 = อเมริกา | Region 3 = เอเชีย-แปซิฟิก (ไทยอยู่ที่นี่)" },
+  { ch:2, q:"ในย่าน VHF การแพร่กระจายของคลื่นวิทยุเป็นแบบใดเป็นหลัก?", opts:["คลื่นพื้นดิน (Ground Wave)","คลื่นฟ้า (Sky Wave) หักเหจากไอโอโนสเฟียร์","คลื่นเส้นสายตา (Line-of-Sight)","คลื่นสะท้อนจากดวงจันทร์"], ans:2, exp:"VHF แพร่แบบ Line-of-Sight (เส้นสายตา) จึงจำกัดอยู่ในระยะที่มองเห็นได้ ประมาณ 30 ไมล์ทะเลจากชายฝั่ง" },
+
+  // ----- บทที่ 3 — MMSI/นามเรียกขาน (ลึก) -----
+  { ch:3, q:"หมายเลข MMSI 567020100 หมายถึงอะไร?", opts:["สถานีฝั่งไทย","เรือไทยที่เดินทางในเขต A1","เรือไทยที่เดินทางในเขต A2","เรือไทยที่เดินทางในเขต A3/A4"], ans:2, exp:"MMSI ลงท้ายด้วย XX00 (เลขศูนย์ 2 ตัว) = เขต A2 | XXX000 = A3/A4 | XXXXX0 = A1 | ตัวอย่าง 567020100 ของ ร.ล.อุดมเดช" },
+  { ch:3, q:"นามเรียกขานของกองทัพบกไทย (ทบ.) ใช้ตัวอักษรใด?", opts:["HSH","HSU","HSX","HSZ"], ans:0, exp:"ทบ. = HSH | ทอ. = HSU | ทร. = HSX HSY HSZ | ไทยใช้ HSA-HSZ และ E2A-E2Z" },
+  { ch:3, q:"Bangkok Radio มี MMSI = 005671000 — ตัวเลข 00 ที่ขึ้นต้น 9 หลักนี้แสดงอะไร?", opts:["เขตทะเล A4","สถานีบนฝั่ง (Coast Station)","กลุ่มเรือ","สถานีในยานช่วยชีวิต"], ans:1, exp:"MMSI สถานีฝั่งขึ้นต้นด้วย 00 + MID + 4 หลักท้าย ส่วนกลุ่มเรือขึ้นต้น 0 + MID + 5 หลัก" },
+  { ch:3, q:"ทำไม EPIRB ที่ส่งสัญญาณแจ้งภัยอัตโนมัติจึงได้รับยกเว้นนามเรียกขาน?", opts:["เพราะไม่มีคนควบคุม","เพราะส่งสัญญาณอัตโนมัติพร้อม MMSI/HEX ID ที่ระบุได้แล้ว","เพราะใช้พลังงานต่ำ","เพราะส่งระยะใกล้"], ans:1, exp:"EPIRB และสถานียานช่วยชีวิตที่ส่งอัตโนมัติได้รับยกเว้นเพราะมีรหัส MMSI หรือ HEX ID ในตัวสัญญาณที่ระบุเรือได้แล้ว" },
+  { ch:3, q:"นามเรียกขานควรส่งในช่วงเวลาใดของชั่วโมง?", opts:["ทุกครึ่งชั่วโมง","ในช่วง 5 นาทีก่อนหรือหลังต้นชั่วโมง","ตอนพักครึ่งวัน","ก่อนปิดสถานีเท่านั้น"], ans:1, exp:"ส่งนามเรียกขานอย่างน้อยชั่วโมงละ 1 ครั้ง แนะนำในช่วง 5 นาทีก่อน-หลังต้นชั่วโมง เพื่อสะดวกต่อการตรวจสอบ" },
+
+  // ----- บทที่ 4 — เอกสารบริการ (ลึก) -----
+  { ch:4, q:"เอกสารใดของ ITU เก็บข้อมูลความถี่ที่จัดสรรระหว่างประเทศ?", opts:["List 1","List 4","List 5","Radio Regulations Appendix 17"], ans:0, exp:"List 1 = International Frequency List ทำเนียบความถี่ระหว่างประเทศ" },
+  { ch:4, q:"การที่สถานีในเรือใช้เอกสาร ITU ฉบับเก่า อาจส่งผลอย่างไร?", opts:["ไม่มีผล","ใช้ความถี่หรือนามเรียกขานที่ไม่ถูกต้อง อาจรบกวนหรือถูกตอบโต้กฎหมาย","ทำให้เครื่องวิทยุเสีย","ลดอายุของอุปกรณ์"], ans:1, exp:"ใช้เอกสารเก่าอาจทำให้ใช้ความถี่ผิด สถานีไม่สามารถติดต่อ หรือรบกวนผู้อื่นจนถูกตอบโต้ตามกฎหมายระหว่างประเทศ" },
+  { ch:4, q:"Maritime Radio Aids to Navigation (List 6) จัดเก็บข้อมูลอะไร?", opts:["ความถี่ของอุปกรณ์ช่วยการเดินเรือทางวิทยุ เช่น Beacon DGPS","ค่าใช้จ่ายในการเดินเรือ","ตำแหน่งเรือทุกลำ","สถิติการประสบภัยทางทะเล"], ans:0, exp:"List 6 = ทำเนียบสถานีวิทยุหาตำบลที่และบริการพิเศษ (Beacon, DGPS, NAVTEX, EPIRB Registration ฯลฯ)" },
+
+  // ----- บทที่ 5 — ระเบียบปฏิบัติ (ลึก) -----
+  { ch:5, q:"การตรวจสถานีในเรือมีจุดประสงค์หลักใด?", opts:["ตรวจค่าใช้จ่าย","ตรวจสอบใบอนุญาต อุปกรณ์ และการปฏิบัติตามระเบียบ","ตรวจการทำงานของลูกเรือ","ตรวจสภาพอาหาร"], ans:1, exp:"การตรวจสถานีในเรือ (Inspection) เพื่อตรวจใบอนุญาตสถานี เอกสารบริการ ความพร้อมของอุปกรณ์ และการปฏิบัติตามระเบียบ" },
+  { ch:5, q:"REC 2 (วิทยุอิเล็กทรอนิกส์ชั้นสอง) สามารถซ่อมเครื่องวิทยุในระดับใด?", opts:["ซ่อมได้เต็มระบบทุกส่วน","ซ่อมโดยเปลี่ยนชิ้นส่วน (Module/Card) เท่านั้น","ซ่อมเฉพาะแบตเตอรี่","ไม่สามารถซ่อมได้"], ans:1, exp:"REC 1 ซ่อมได้เต็มระบบ | REC 2 ซ่อมโดยการเปลี่ยนชิ้นส่วน/Module ไม่ลงลึกถึงส่วนประกอบอิเล็กทรอนิกส์" },
+  { ch:5, q:"สถานีในเรือประเภทที่ 4 (H<8) มีลักษณะใด?", opts:["เปิดบริการตลอด 24 ชั่วโมง","เปิดน้อยกว่า 8 ชั่วโมงต่อวัน","เปิดเฉพาะกลางคืน","เปิดเฉพาะกลางวัน"], ans:1, exp:"ประเภทที่ 4 = น้อยกว่าประเภทที่ 3 คือ น้อยกว่า 8 ชั่วโมงต่อวัน" },
+  { ch:5, q:"ระเบียบที่กำกับการเฝ้าฟัง CH16 ของสถานีเรือคือ?", opts:["IMO MSC.1","VRP (VHF Radiotelephone Practices and Procedures Regulations)","ITU R-2","SOLAS Chapter II"], ans:1, exp:"VRP = VHF Radiotelephone Practices and Procedures Regulations กำหนดเรื่องการเฝ้าฟัง CH16 และการใช้วิทยุโทรศัพท์ VHF" },
+  { ch:5, q:"เรือต้องเฝ้าฟัง CH16 ก่อนถอนสมอ/ออกจากท่าอย่างน้อยกี่นาที?", opts:["5 นาที","10 นาที","15 นาที","30 นาที"], ans:2, exp:"ต้องเฝ้าฟัง CH16 อย่างน้อย 15 นาทีก่อนถอนสมอหรือออกจากเทียบท่า และต้องไม่ปิดเครื่องจนกว่าทอดสมอ/เทียบท่าเสร็จสิ้นปลอดภัย" },
+  { ch:5, q:"ขณะเรือจอดเทียบท่า ระเบียบของบางประเทศอาจจำกัดกำลังส่งสูงสุดที่กี่วัตต์?", opts:["0.5 วัตต์","1 วัตต์","5 วัตต์","25 วัตต์"], ans:1, exp:"ขณะเรือจอดเทียบท่า บางประเทศอาจห้ามใช้กำลังส่งเกิน 1 วัตต์ เพื่อลดการรบกวนสถานีอื่น" },
+  { ch:5, q:"เรือที่จดทะเบียนระวางขับน้ำตั้งแต่กี่ตันต้องมีสมุดบันทึกอย่างเป็นทางการเกี่ยวกับเครื่องสื่อสาร?", opts:["20 ตัน","50 ตัน","100 ตัน","500 ตัน"], ans:1, exp:"เรือที่จดทะเบียนระหว่างประเทศหรือในประเทศ ระวางขับน้ำตั้งแต่ 50 ตันขึ้นไป ต้องมีสมุดบันทึกทางการเกี่ยวกับเครื่องสื่อสารและการบำรุงรักษาแบตเตอรี่" },
+
+  // ----- บทที่ 6 — VHF/Procedure (ลึก) -----
+  { ch:6, q:"หากเรียกขาน 3 ครั้งห่างกัน 2 นาทีแล้วไม่ได้รับตอบ ต้องรอนานเท่าไรก่อนเรียกใหม่?", opts:["1 นาที","2 นาที","3 นาที","5 นาที"], ans:2, exp:"หากเรียก 3 ครั้งแล้วไม่ตอบ ต้องรอ 3 นาทีก่อนเรียกใหม่ เพื่อหลีกเลี่ยงการรบกวนการสื่อสารอื่น" },
+  { ch:6, q:"การเรียกแบบ Broadcast ถึง 'ทุกสถานี' ใช้วลีใด?", opts:["ALL SHIPS หรือ ALL STATIONS","CQ CQ CQ","HELLO ALL","BROADCAST NOW"], ans:0, exp:"ใช้ 'ALL SHIPS, ALL SHIPS, ALL SHIPS' หรือ 'ALL STATIONS, ALL STATIONS, ALL STATIONS' เมื่อต้องการเรียกถึงทุกสถานีในพื้นที่" },
+  { ch:6, q:"ในกรณียุ่งยากเกี่ยวกับภาษา 'DE' (This is) ออกเสียงอย่างไร?", opts:["ดี อี","DELTA ECHO","DI EE","ตามภาษาของผู้ส่ง"], ans:1, exp:"DE (This is) ใน NATO Phonetic = DELTA ECHO เพื่อความชัดเจนเมื่อมีปัญหาด้านภาษา" },
+  { ch:6, q:"คำตอบที่ใช้แสดงว่า 'ไม่พร้อมรับข่าว ขอเวลา X นาที' คืออะไร?", opts:["GO AHEAD","STAND BY... (ตามด้วยเวลาเป็นนาที)","WAIT","NOT NOW"], ans:1, exp:"ใช้ 'STAND BY...' ตามด้วยจำนวนนาทีโดยประมาณที่จะพร้อมรับ และลงท้ายด้วย 'OVER'" },
+  { ch:6, q:"เมื่อต้องการขอให้สถานีอีกฝั่งทวนข้อความ ใช้วลีใด?", opts:["REPEAT","SAY AGAIN","ONCE MORE","REWIND"], ans:1, exp:"ใช้ 'SAY AGAIN' ตามมาตรฐาน SMCP — ห้ามใช้ 'REPEAT' เพราะเป็นวลีที่ใช้ในงานทหาร/ปืนใหญ่" },
+  { ch:6, q:"Message Marker 'WARNING' ใน SMCP ใช้กรณีใด?", opts:["แสดงเจตนา","ขอข้อมูล","แจ้งคำเตือน อันตรายที่จะเกิด","ตอบรับคำสั่ง"], ans:2, exp:"WARNING ใช้แจ้งคำเตือนเรื่องอันตรายหรือสถานการณ์ที่อาจเกิดขึ้น เช่น พายุ ภัยธรรมชาติ" },
+  { ch:6, q:"เมื่อจะเปลี่ยนช่องความถี่ทำงาน วลี SMCP ที่ใช้คืออะไร?", opts:["MOVE TO CHANNEL","SWITCH TO (VHF CHANNEL)...","CHANGE FREQUENCY","SHIFT TO BAND"], ans:1, exp:"SMCP มาตรฐานคือ 'SWITCH TO (VHF CHANNEL) ...' หากใช้ทั่วไปอาจพูดว่า 'Change to...' หรือ 'Go to...' ก็ได้" },
+  { ch:6, q:"ลำดับความสำคัญของ 'การหาทิศ' (Direction Finding) อยู่ในอันดับใด?", opts:["อันดับ 3","อันดับ 4","อันดับ 5","อันดับ 6"], ans:1, exp:"ลำดับ: 1.MAYDAY 2.PAN PAN 3.SECURITE 4.การหาทิศ 5.การเดินเรือ/SAR 6.อุตุฯ ราชการ 7.UN Charter 8.ข่าวบริการ 9.ข่าวอื่น" },
+
+  // ----- บทที่ 7 — สื่อสารแจ้งภัย (ลึก) -----
+  { ch:7, q:"PAN PAN ออกเสียงตามภาษาอะไร?", opts:["อังกฤษ","ฝรั่งเศส (panne)","ละติน","สเปน"], ans:1, exp:"PAN PAN ออกเสียงคำภาษาฝรั่งเศสว่า 'panne' (แปลว่า ขัดข้อง/พัง) ต้องพูดทวน 3 ครั้งนำการเรียก" },
+  { ch:7, q:"การขนส่งทางการแพทย์ใช้คำว่าอะไรหลังสัญญาณดวน?", opts:["MEDICAL","MEDIC","MAYDEECAL (medical ภาษาฝรั่งเศส)","DOCTOR"], ans:2, exp:"นำด้วย PAN PAN แล้วตามด้วย 'MAYDEECAL' (ออกเสียงภาษาฝรั่งเศสของ medical) ตามอนุสัญญาเจนีวา ปี 1949" },
+  { ch:7, q:"ความถี่ HF Distress คือความถี่ใดต่อไปนี้ทั้งหมด?", opts:["2182 + 156.8 MHz","4125 / 6215 / 8291 / 12290 / 16420 kHz","490 + 518 kHz","406 + 121.5 MHz"], ans:1, exp:"HF Distress: 4125, 6215, 8291, 12290, 16420 kHz | MF: 2182 kHz | VHF: 156.800 MHz" },
+  { ch:7, q:"DSC ส่งประเภทข่าวสาร (Category) แบ่งเป็นกี่ระดับ?", opts:["2 (แจ้งภัย, ทั่วไป)","3 (แจ้งภัย, ดวน, ทั่วไป)","4 (Distress, Urgency, Safety, Routine)","5"], ans:2, exp:"DSC Category มี 4 ระดับ: Distress, Urgency, Safety, Routine — เลือกได้บนคีย์แป้นพิมพ์ของเครื่อง DSC" },
+  { ch:7, q:"MAYDAY RELAY ใช้กรณีใด?", opts:["ส่งซ้ำ MAYDAY ของตนเอง","ส่งต่อ MAYDAY ของเรืออื่นที่ไม่สามารถส่งเองได้","ทดสอบระบบ","ยกเลิก MAYDAY"], ans:1, exp:"MAYDAY RELAY ใช้เมื่อสถานีใดได้รับ MAYDAY แล้วส่งต่อไปยังสถานีอื่น โดยเฉพาะเมื่อเรือต้นเหตุไม่สามารถส่งซ้ำเอง" },
+  { ch:7, q:"สัญญาณเตือนการเดินเรือใช้เสียงความถี่ใด?", opts:["1300 Hz","2200 Hz เป็นห้วง ¼ วินาที","1000 Hz","3000 Hz"], ans:1, exp:"สัญญาณเตือนการเดินเรือ = เสียง 2200 Hz ส่งหยุดสลับห้วงละ ¼ วินาที (250 ms) นำหน้าคำเตือนสำคัญในย่าน MF" },
+  { ch:7, q:"สัญญาณ EPIRB MF/HF ที่ผสมเสียง 1300 Hz มีระยะเวลาการเปล่งคลื่นเท่าไร?", opts:["0.5 วินาที","1.0–1.2 วินาที","2 วินาที","5 วินาที"], ans:1, exp:"การปล่อยคลื่นผสม 1300 Hz มีระยะ 1.0–1.2 วินาที สลับกับช่วงเงียบ 1.0–1.2 วินาที" },
+  { ch:7, q:"GMDSS เริ่มใช้บางส่วนเมื่อใด?", opts:["1 ก.พ. 2533","1 ก.พ. 2535","1 ก.พ. 2542","1 ก.พ. 2548"], ans:1, exp:"GMDSS เริ่มใช้บางส่วน 1 ก.พ. 2535 และเต็มระบบ 1 ก.พ. 2542" },
+
+  // ----- บทที่ 8 — GMDSS (ลึก) -----
+  { ch:8, q:"พื้นที่ทะเล A2 อยู่ในระยะรัศมี MF-DSC ประมาณเท่าไร?", opts:["~30 NM","~150 NM","~500 NM","~1000 NM"], ans:1, exp:"A2 = นอก A1 อยู่ในระยะ MF-DSC ของสถานีชายฝั่ง โดยทั่วไป 150–300 NM ครอบคลุมความถี่ 2187.5 kHz" },
+  { ch:8, q:"GEOSAR (ดาวเทียมคางฟ้า) อยู่ที่ระดับสูงประมาณเท่าไรจากพื้นโลก?", opts:["850 km","19,000 km","36,000 km","100,000 km"], ans:2, exp:"GEOSAR อยู่ที่วงโคจร Geostationary สูง ~36,000 km มองเห็นพื้นที่ครึ่งซีกโลกได้ตลอดเวลา" },
+  { ch:8, q:"COSPAS เป็นชื่อของระบบประเทศใดร่วมโครงการ COSPAS-SARSAT?", opts:["สหรัฐอเมริกา","แคนาดา","รัสเซีย (เดิมคือสหภาพโซเวียต)","ฝรั่งเศส"], ans:2, exp:"COSPAS = ระบบของรัสเซีย (เดิมโซเวียต) ส่วน SARSAT = ของสหรัฐฯ + แคนาดา + ฝรั่งเศส รวมกันเป็น COSPAS-SARSAT" },
+  { ch:8, q:"SSAS ย่อมาจากอะไร?", opts:["Ship Safety Alert System","Ship Security Alert System","Sea Surveillance and Alarm System","Satellite Search Alert Signal"], ans:1, exp:"SSAS = Ship Security Alert System ระบบแจ้งเตือนด้านความปลอดภัยของเรือ ส่งสัญญาณลับถึงเจ้าหน้าที่บนฝั่งกรณีเรือถูกจี้/โจรสลัด" },
+  { ch:8, q:"การลงทะเบียน EPIRB 406 MHz ระดับสากลทำที่เว็บไซต์ใด?", opts:["www.epirb.com","www.406registration.com","www.imorg.org","www.itu.int"], ans:1, exp:"ลงทะเบียน EPIRB ที่ www.406registration.com (Cospas-Sarsat) เพื่อให้ MRCC ติดต่อเจ้าของเรือได้เมื่อสัญญาณถูกตรวจจับ" },
+  { ch:8, q:"NAVTEX message มี B1 หมายถึงอะไร?", opts:["รหัสประเภทข่าว","รหัสสถานีต้นทาง","หมายเลขข่าว","ภาษาที่ใช้"], ans:1, exp:"B1 = รหัสสถานีต้นทาง | B2 = รหัสประเภทข่าว | B3B4 = หมายเลขข่าว ใช้กรอง/ติดตามข่าวที่ขาดหาย" },
+  { ch:8, q:"พื้นที่ทะเล A3 อยู่ระหว่างละติจูดประมาณเท่าไร?", opts:["50°N–50°S","60°N–60°S","70°N–70°S","85°N–85°S"], ans:2, exp:"A3 = พื้นที่ครอบคลุม INMARSAT GEO ประมาณ 70°N ถึง 70°S | นอกพื้นที่นี้คือ A4 (ขั้วโลก)" },
+  { ch:8, q:"AIS-SART ส่งสัญญาณผ่านระบบใด?", opts:["X-Band Radar","VHF AIS (CH87B/CH88B)","COSPAS-SARSAT","Inmarsat-C"], ans:1, exp:"AIS-SART ส่งสัญญาณผ่าน VHF AIS ทำให้เรือทุกลำที่มี AIS Receiver มองเห็นจุดของผู้ประสบภัยได้ ต่างจาก SART ที่ใช้ X-Band Radar" },
+  { ch:8, q:"ในระบบ COSPAS-SARSAT MCC ทำหน้าที่อะไร?", opts:["รับสัญญาณดาวเทียมโดยตรง","ประสานข้อมูลระหว่าง LUT กับ RCC/MRCC","สั่งการการช่วยเหลือเอง","ผลิตอุปกรณ์ EPIRB"], ans:1, exp:"MCC (Mission Control Center) รับข้อมูลจาก LUT แล้วส่งต่อไปยัง RCC/MRCC ที่รับผิดชอบในพื้นที่นั้น" },
+  { ch:8, q:"แนวคิดของ GMDSS แตกต่างจากระบบเดิมอย่างไร?", opts:["ใช้คนเฝ้าฟังตลอดเวลา","ใช้ระบบอัตโนมัติแจ้งภัย ไม่ต้องรอให้คนรับ","ใช้รหัสมอร์สเร็วขึ้น","ลดจำนวนอุปกรณ์บนเรือ"], ans:1, exp:"GMDSS เปลี่ยนจากการพึ่ง 'คนเฝ้าฟัง' มาเป็นระบบ 'อัตโนมัติแจ้งภัย' ผ่าน DSC, EPIRB, NAVTEX, Inmarsat — เรือประสบภัยจะถูกพบแม้ไม่มีใครส่ง MAYDAY ทัน" },
+
+  // ----- บทที่ 9 — Inmarsat / AIS / VTMIS (ลึก) -----
+  { ch:9, q:"AIS Class B แตกต่างจาก Class A อย่างไร?", opts:["Class B กำลังส่งสูงกว่า","Class B กำลังส่งต่ำ ใช้กับเรือขนาดเล็ก ไม่บังคับ","Class B ใช้ในทะเลลึก","Class B ใช้คลื่น HF"], ans:1, exp:"Class A = บังคับสำหรับเรือใหญ่ (300 GRT+) ส่งความถี่สูง | Class B = สำหรับเรือเล็ก/ส่วนตัว กำลังส่งต่ำ ส่งห่างกว่า ไม่บังคับ" },
+  { ch:9, q:"Global Xpress (GX) มีความเร็ว Upload สูงสุดประมาณเท่าไร?", opts:["1 Mbps","5 Mbps","50 Mbps","100 Mbps"], ans:1, exp:"GX: Download สูงสุด 50 Mbps, Upload สูงสุด 5 Mbps ใน Ka-band" },
+  { ch:9, q:"ELERA ของ Inmarsat ใช้ย่านความถี่ใด?", opts:["L-band","C-band","Ku-band","Ka-band"], ans:0, exp:"ELERA = L-band เพื่อรองรับการเชื่อมต่อ IoT และอุปกรณ์ขนาดเล็ก พร้อมความเชื่อถือสูง" },
+  { ch:9, q:"VTMIS เปรียบเทียบได้กับระบบอะไรบนบก/ทางอากาศ?", opts:["GPS","Air Traffic Control (ATC) สำหรับทางน้ำ","Cellular Network","CCTV"], ans:1, exp:"VTMIS = ATC สำหรับทางน้ำ ควบคุมการจราจรและความปลอดภัยทางทะเล โดยใช้ AIS, Radar, CCTV ผสมรวมกัน" },
+  { ch:9, q:"AIS ส่งข้อมูลใดต่อไปนี้?", opts:["เฉพาะตำแหน่ง","ตำแหน่ง MMSI ความเร็ว ทิศทาง ขนาด สินค้า","เฉพาะชื่อเรือ","เฉพาะรหัสนามเรียกขาน"], ans:1, exp:"AIS ส่งข้อมูลเรือ: MMSI, ชื่อเรือ, ตำแหน่ง GPS, ความเร็ว, ทิศทาง (Heading/COG), ขนาดเรือ, ประเภทสินค้า ฯลฯ" },
+  { ch:9, q:"Inmarsat-6 (I-6) มีลักษณะพิเศษคืออะไร?", opts:["ใช้แค่ Ka-band","Hybrid L-band + Ka-band ให้บริการทั้ง ELERA และ GX","ใช้แค่ L-band","เป็นดาวเทียม LEO"], ans:1, exp:"Inmarsat-6 ใช้สถาปัตยกรรม Hybrid L+Ka รองรับทั้ง ELERA (L-band) และ Global Xpress (Ka-band) ในดาวเทียมดวงเดียว" },
+  { ch:9, q:"SafetyNET ส่งข้อมูลประเภทใดถึงเรือ?", opts:["โฆษณา","MSI (Maritime Safety Information)","ภาพยนตร์","เพลง"], ans:1, exp:"SafetyNET ส่ง MSI = ข้อมูลความปลอดภัยทางทะเล เช่น คำเตือนการเดินเรือ พยากรณ์อากาศ คำเตือน Piracy ผ่าน Inmarsat-C EGC" },
+
+  // ----- บทที่ 10 — สัญญาณ Q (ลึก) -----
+  { ch:10, q:"QRG หมายความว่าอะไร?", opts:["ระยะห่างจากฉันเท่าไร?","ความถี่ที่แน่นอนของท่านคือ?","ใครกำลังเรียกฉัน?","ความสะดวกในการอ่านสัญญาณ?"], ans:1, exp:"QRG = ความถี่ที่แน่นอนของข้าพเจ้า/ของท่านคือเท่าไร?" },
+  { ch:10, q:"QRO หมายความว่าอะไร?", opts:["ลดกำลังส่ง","เพิ่มกำลังส่ง","หยุดส่ง","พร้อมส่งหรือยัง"], ans:1, exp:"QRO = ให้ข้าพเจ้าเพิ่มกำลังส่งหรือ? | QRP = ให้ลดกำลังส่ง" },
+  { ch:10, q:"QRU หมายความว่าอะไร?", opts:["ใครกำลังเรียกฉัน?","มีอะไรสำหรับฉันหรือไม่?","หยุดส่ง","ความถี่ของท่าน"], ans:1, exp:"QRU = ท่านมีข่าวอะไรสำหรับข้าพเจ้าหรือไม่? คำตอบ: ไม่มี/มี n ข่าว" },
+  { ch:10, q:"QRX หมายความว่าอะไร?", opts:["จะเรียกข้าพเจ้าอีกครั้งเมื่อใด?","สัญญาณรบกวน","เปลี่ยนความถี่","หยุดการส่ง"], ans:0, exp:"QRX = ท่านจะเรียกข้าพเจ้าอีกครั้งเมื่อใด? คำตอบ: เวลา/นาที" },
+  { ch:10, q:"QSL หมายความว่าอะไร?", opts:["ความแรงสัญญาณ","ท่านสามารถตอบรับ (acknowledge) ได้หรือไม่?","ความถี่","ตำแหน่ง"], ans:1, exp:"QSL = ท่านสามารถตอบรับ/ยืนยันได้หรือไม่? | คำตอบ: ตอบรับได้/ไม่ได้" },
+  { ch:10, q:"QTR หมายความว่าอะไร?", opts:["ตำแหน่ง","เวลาที่ถูกต้องคือเท่าไร?","ระยะห่าง","ความเร็ว"], ans:1, exp:"QTR = เวลาที่ถูกต้องคือเท่าไร? (ใช้ UTC เสมอ)" },
+  { ch:10, q:"QRH หมายความว่าอะไร?", opts:["ความถี่ของฉันแน่นอนหรือไม่","ความถี่ของฉันเปลี่ยนแปลงหรือไม่ (drifting)","ความถี่ของท่าน","มีรบกวนไหม"], ans:1, exp:"QRH = ความถี่ของข้าพเจ้าเปลี่ยนแปลง (drifting) หรือไม่?" },
+  { ch:10, q:"การยืนยันใช้ตัวอักษรใดในสัญญาณ Q?", opts:["A (ALFA)","C (CHARLIE)","Y (YANKEE)","V (VICTOR)"], ans:1, exp:"การยืนยัน = 'C' (CHARLIE) | การปฏิเสธ = 'NO' | สัญญาณเป็นคำถามเติม '?' (โทรเลข) หรือ 'RQ' (โทรศัพท์)" },
+  { ch:10, q:"QRL หมายความว่าอะไร?", opts:["ท่านยังมีธุระอยู่หรือไม่?","ท่านพร้อมหรือยัง?","ใครกำลังเรียกฉัน?","ลดกำลังส่ง"], ans:0, exp:"QRL = ท่านยังมีธุระอยู่หรือไม่? (ถามก่อนใช้ความถี่นั้นเพื่อไม่รบกวน)" },
+  { ch:10, q:"QRI หมายความว่าอะไร?", opts:["ความสะดวกในการอ่าน","ระดับเสียงในการส่งของท่านเป็นอย่างไร?","ความเร็วในการส่ง","ความถี่"], ans:1, exp:"QRI = ระดับเสียงในการส่งของข้าพเจ้าเป็นอย่างไร? (1=ดี 2=เปลี่ยนแปลง 3=แย่)" },
+
+  // ----- บทที่ 11 — กฎหมาย/ใบอนุญาต (ลึก) -----
+  { ch:11, q:"พ.ร.บ.วิทยุคมนาคม พ.ศ.2498 ตรงกับ ค.ศ. ใด?", opts:["ค.ศ.1955","ค.ศ.1965","ค.ศ.1975","ค.ศ.1985"], ans:0, exp:"พ.ศ.2498 = ค.ศ.1955 | ประกาศใช้ 22 มกราคม 2498 โดยรัชกาลที่ 9 ยกเลิก พ.ร.บ.ก่อนหน้าทั้งหมด (2478–2497)" },
+  { ch:11, q:"ก่อนมีกสทช. หน่วยงานใดดูแลกิจการวิทยุในประเทศไทย?", opts:["กระทรวงคมนาคม","กรมไปรษณีย์โทรเลข","กระทรวงการต่างประเทศ","สำนักนายกรัฐมนตรี"], ans:1, exp:"ก่อนกสทช. กรมไปรษณีย์โทรเลขดูแลกิจการวิทยุในไทย ปัจจุบันเปลี่ยนเป็น กสทช." },
+  { ch:11, q:"กสทช. ย่อมาจากอะไร?", opts:["คณะกรรมการการศึกษาแห่งชาติ","คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ","คณะกรรมการสื่อสารทางโทรเลข","คณะกรรมการสารสนเทศแห่งชาติ"], ans:1, exp:"กสทช. = คณะกรรมการกิจการกระจายเสียง กิจการโทรทัศน์ และกิจการโทรคมนาคมแห่งชาติ" },
+  { ch:11, q:"ใบอนุญาตประเภท 'ใช้' เครื่องวิทยุคมนาคม มีอายุเท่าไร?", opts:["1 ปี","5 ปี","10 ปี","ตลอดอายุเครื่องวิทยุ"], ans:3, exp:"ใบอนุญาตใช้เครื่องวิทยุคมนาคม มีอายุตลอดอายุของเครื่องวิทยุ ไม่ต้องต่ออายุปกติ" },
+  { ch:11, q:"ใบอนุญาตประเภท 'นำเข้า' กับ 'นำออก' มีอายุต่างกันอย่างไร?", opts:["นำเข้า 30 วัน นำออก 180 วัน","นำเข้า 180 วัน นำออก 30 วัน","ทั้งสอง 90 วัน","ทั้งสอง 1 ปี"], ans:1, exp:"นำเข้า = 180 วัน | นำออก = 30 วัน — ใบอนุญาตค้า 1 ปี (ซ่อม 5 ปี)" },
+  { ch:11, q:"พ.ร.บ.วิทยุคมนาคมแบ่งใบอนุญาตเป็นกี่ประเภท?", opts:["6 ประเภท","7 ประเภท","9 ประเภท","12 ประเภท"], ans:2, exp:"แบ่ง 9 ประเภท: ทำ, มี, ใช้, นำเข้า, นำออก, ค้า, ตั้งสถานี, พนักงาน, รับข่าวโฆษณา" },
+  { ch:11, q:"ใบอนุญาตค้าเครื่องวิทยุคมนาคมแบบทั่วไป (ไม่ใช่ซ่อม) มีอายุเท่าไร?", opts:["180 วัน","1 ปี","3 ปี","5 ปี"], ans:1, exp:"ค้าทั่วไป = 1 ปี | ค้า (ซ่อม) = 5 ปี" },
+  { ch:11, q:"ใบอนุญาตตั้งสถานีวิทยุคมนาคม มีอายุเท่าไร?", opts:["1 ปี","5 ปี","10 ปี","ตลอดระยะเวลาที่ใช้สถานีนั้น"], ans:3, exp:"ใบอนุญาตตั้งสถานีวิทยุคมนาคม มีอายุตลอดระยะเวลาที่ใช้สถานีนั้น" },
+  { ch:11, q:"กสทช. มีหน้าที่จัดสรรอะไรให้กับเรือไทย?", opts:["MID","MMSI","นามเรียกขานสากล","ทุกข้อข้างต้น"], ans:3, exp:"กสทช. รับผิดชอบจัดสรร MMSI, นามเรียกขาน และควบคุมการใช้ความถี่/ออกใบอนุญาตเครื่องวิทยุของไทย" },
+  { ch:11, q:"การกระทำใดต่อไปนี้เป็นความผิดตามมาตรา 17?", opts:["ตั้งสถานีโดยไม่ขออนุญาต","ดักรับข่าวที่ไม่ได้ส่งถึงตนแล้วเปิดเผย","ใช้กำลังส่งเกิน","ส่งโดยไม่มีนามเรียกขาน"], ans:1, exp:"มาตรา 17 ห้ามดักรับข่าวที่ไม่ได้ส่งถึงตนแล้วเปิดเผย มาตรา 16 ห้ามส่งข้อความเท็จที่เป็นภัยต่อชาติ" },
+];
+
+const referenceData = [
+  { title:"ย่านความถี่วิทยุ (ITU)", rows:[
+    ["VLF","3-30 kHz"],["LF","30-300 kHz"],["MF","300-3000 kHz"],["HF","3-30 MHz"],["VHF","30-300 MHz"],["UHF","300-3000 MHz"],["SHF","3-30 GHz"],["EHF","30-300 GHz"]
+  ]},
+  { title:"ความถี่แจ้งภัย / ฉุกเฉิน", rows:[
+    ["VHF CH16","156.800 MHz (โทรศัพท์)"],["VHF CH70","156.525 MHz (DSC)"],["MF","2182 kHz (โทรศัพท์)"],["MF DSC","2187.5 kHz"],["EPIRB","406-406.1 MHz"],["EPIRB เก่า","121.5 MHz"],["NAVTEX หลัก","518 kHz"],["NAVTEX ภาษาท้องถิ่น","490 kHz"]
+  ]},
+  { title:"พื้นที่ทะเล GMDSS", rows:[
+    ["A1","ในรัศมี VHF-DSC (~30 NM)"],["A2","นอก A1 ในรัศมี MF-DSC (~150 NM)"],["A3","นอก A1/A2 ในรัศมี INMARSAT"],["A4","ขั้วโลก (นอกครอบคลุมทั้งหมด)"]
+  ]},
+  { title:"ประกาศนียบัตรพนักงานวิทยุ", rows:[
+    ["REC 1","วิทยุอิเล็กทรอนิกส์ชั้นหนึ่ง"],["REC 2","วิทยุอิเล็กทรอนิกส์ชั้นสอง"],["GOC","พนักงานวิทยุประเภทท่วไป"],["ROC","พนักงานวิทยุประเภทจำกัด"]
+  ]},
+  { title:"MMSI ประเทศไทย (กสทช.)", rows:[
+    ["MID วิทยุโทรศัพท์","567"],["MID TELEX/NBDP","456"],["Bangkok Radio","005671000"],["ลงท้าย 000","เขต A3/A4"],["ลงท้าย 00","เขต A2"],["ลงท้าย 0","เขต A1"]
+  ]},
+  { title:"สัญญาณ Q พื้นฐาน", rows:[
+    ["QRA","ชื่อเรือ/สถานีคืออะไร?"],["QRB","ระยะห่างจากฉันเท่าไร?"],["QRG","ความถี่ที่แน่นอนของฉันคือ?"],["QRK","ความสะดวกในการอ่านสัญญาณ?"],["QRN","มีคลื่นรบกวนไหม?"],["QRT","หยุดการส่ง"],["QRZ","ใครกำลังเรียกฉัน?"],["QTH","ตำแหน่ง/ที่ตั้งของสถานี"]
+  ]},
+  { title:"ลำดับความสำคัญการสื่อสาร", rows:[
+    ["1.","แจ้งภัย MAYDAY"],["2.","ฉุกเฉิน PAN PAN"],["3.","ความปลอดภัย SECURITE"],["4.","การหาทิศ"],["5.","การเดินเรือ/ควบคุมอากาศยาน SAR"],["6.","อุตุนิยมวิทยาทางราชการ"],["7.","กฎบัตรสหประชาชาติ"],["8.","ข่าวบริการโทรคมนาคม"],["9.","ข่าวอื่นๆ"]
+  ]},
+  { title:"ชั่วโมงทำงานสถานีในเรือ", rows:[
+    ["ประเภท 1","24 ชั่วโมง"],["ประเภท 2","16 ชั่วโมง"],["ประเภท 3","8 ชั่วโมง"],["ประเภท 4","น้อยกว่าประเภท 3"]
+  ]},
+  { title:"ใบอนุญาต พ.ร.บ.วิทยุ 2498", rows:[
+    ["ใบอนุญาตทำ","180 วัน"],["ใบอนุญาตมี","1 ปี"],["ใบอนุญาตใช้","ตลอดอายุเครื่อง"],["ใบอนุญาตนำเข้า","180 วัน"],["ใบอนุญาตนำออก","30 วัน"],["ใบอนุญาตค้า","1 ปี (ซ่อม=5ปี)"],["ใบอนุญาตตั้งสถานี","ตลอดระยะเวลาใช้"],["ใบอนุญาตพนักงาน","5 ปี"]
+  ]},
+  { title:"Inmarsat (ยุค I-5 ถึง I-8)", rows:[
+    ["I-5","Ka-band, Global Xpress, 5 ดวง"],["I-6","Hybrid L+Ka, ELERA+GX"],["I-7","เริ่มดำเนินการ 2568"],["I-8","เริ่มดำเนินการ 2569"],["ELERA","L-band สำหรับ IoT"],["Global Xpress","Ka-band 50Mbps DL"]
+  ]},
+
+  // ==========================================
+  // ===== ตารางอ้างอิงเชิงลึก (เพิ่มเติม) =====
+  // ==========================================
+
+  { title:"💡 เทคนิคการจำ — ย่านความถี่ ITU", rows:[
+    ["VLF (Very Low)","3-30 kHz — เรือดำน้ำใต้น้ำ"],
+    ["LF (Low)","30-300 kHz"],
+    ["MF (Medium)","300-3,000 kHz — 2182 kHz Distress"],
+    ["HF (High)","3-30 MHz — Short Wave ระยะไกล"],
+    ["VHF (Very High)","30-300 MHz — CH16, AIS, FM Radio"],
+    ["UHF (Ultra High)","300-3,000 MHz — มือถือ"],
+    ["SHF (Super High)","3-30 GHz — VSAT, Inmarsat GX"],
+    ["EHF (Extremely High)","30-300 GHz — เรดาร์, ดาวเทียมขั้นสูง"],
+    ["💡 ตัวจำ","ขึ้นทีละ 10 เท่า เริ่มที่ 3"]
+  ]},
+
+  { title:"📋 ความถี่แจ้งภัย (จำให้ขึ้นใจ)", rows:[
+    ["VHF CH16 ⭐","156.800 MHz — เสียง"],
+    ["VHF CH70","156.525 MHz — DSC"],
+    ["MF","2182 kHz — เสียง"],
+    ["MF DSC","2187.5 kHz"],
+    ["HF Distress","4125, 6215, 8291, 12290, 16420 kHz"],
+    ["EPIRB ดาวเทียม","406-406.1 MHz"],
+    ["EPIRB เก่า","121.5 MHz (รับโดยอากาศยาน)"],
+    ["NAVTEX อังกฤษ","518 kHz"],
+    ["NAVTEX ท้องถิ่น","490 kHz"],
+    ["AIS","CH87B (161.975) + CH88B (162.025)"]
+  ]},
+
+  { title:"🌊 พื้นที่ทะเล GMDSS — รายละเอียด", rows:[
+    ["A1","รัศมี VHF-DSC สถานีชายฝั่ง"],
+    ["A1 ระยะ","~30 NM (Line-of-Sight)"],
+    ["A2","นอก A1 ในรัศมี MF-DSC"],
+    ["A2 ระยะ","~150-300 NM"],
+    ["A3","ในรัศมี INMARSAT GEO"],
+    ["A3 ละติจูด","70°N ถึง 70°S"],
+    ["A4","นอก A3 (ขั้วโลก)"],
+    ["💡 จำ","30→150→70°→ขั้วโลก"]
+  ]},
+
+  { title:"🎓 ประกาศนียบัตร 4 ชั้น", rows:[
+    ["REC 1","วิทยุอิเล็กทรอนิกส์ชั้น 1 (ซ่อมเต็มระบบ)"],
+    ["REC 2","วิทยุอิเล็กทรอนิกส์ชั้น 2 (ซ่อมเปลี่ยนชิ้นส่วน)"],
+    ["GOC","General Op. Cert. — ทุกพื้นที่ A1-A4"],
+    ["ROC","Restricted Op. Cert. — เฉพาะ VHF ชายฝั่ง"],
+    ["💡","REC=ช่าง, GOC/ROC=พนักงาน"]
+  ]},
+
+  { title:"🇹🇭 MMSI ประเทศไทย — ครบ", rows:[
+    ["MID วิทยุโทรศัพท์","567"],
+    ["MID TELEX/NBDP","456"],
+    ["รูปแบบเรือ","567XXXXXX (9 หลัก)"],
+    ["สถานีฝั่ง","00567XXXX"],
+    ["กลุ่มเรือ","0567XXXXX"],
+    ["ลงท้าย 0","พื้นที่ A1"],
+    ["ลงท้าย 00","พื้นที่ A2"],
+    ["ลงท้าย 000","พื้นที่ A3/A4"],
+    ["Bangkok Radio","005671000"],
+    ["ร.ล.จักรีนฤเบศร","567004000"],
+    ["ร.ล.อุดมเดช","567020100"]
+  ]},
+
+  { title:"📻 นามเรียกขานไทย", rows:[
+    ["ทร. (กองทัพเรือ)","HSX, HSY, HSZ"],
+    ["ทบ. (กองทัพบก)","HSH"],
+    ["ทอ. (กองทัพอากาศ)","HSU"],
+    ["ชุดที่ ITU จัดให้ไทย","HSA-HSZ และ E2A-E2Z"],
+    ["💡 จำ","X-Y-Z=เรือ, H=บก, U=อากาศ"]
+  ]},
+
+  { title:"🔤 สัญญาณ Q ที่ใช้บ่อย — ครบ", rows:[
+    ["QRA","ชื่อสถานี/เรือ?"],
+    ["QRB","ระยะห่างเท่าไร?"],
+    ["QRG","ความถี่ที่แน่นอน?"],
+    ["QRH","ความถี่เปลี่ยนไหม?"],
+    ["QRI","ระดับเสียงการส่ง"],
+    ["QRK","ความสะดวกอ่าน (1-5)"],
+    ["QRL","ยังมีธุระอยู่?"],
+    ["QRM","รบกวน Man-made (1-5)"],
+    ["QRN","ไฟฟ้าสถิตรบกวน"],
+    ["QRO","เพิ่มกำลังส่ง"],
+    ["QRP","ลดกำลังส่ง"],
+    ["QRT","หยุดส่ง"],
+    ["QRU","มีอะไรสำหรับฉัน?"],
+    ["QRV","พร้อมหรือยัง?"],
+    ["QRX","เรียกอีกเมื่อใด?"],
+    ["QRZ","ใครเรียกฉัน?"],
+    ["QSA","ความแรงสัญญาณ (1-5)"],
+    ["QSL","ตอบรับได้ไหม?"],
+    ["QTH","ตำแหน่งของท่าน?"],
+    ["QTR","เวลาที่ถูกต้อง? (UTC)"]
+  ]},
+
+  { title:"📢 ลำดับความสำคัญ 9 ระดับ", rows:[
+    ["1.","แจ้งภัย MAYDAY ⭐"],
+    ["2.","ฉุกเฉิน PAN PAN"],
+    ["3.","ความปลอดภัย SECURITE"],
+    ["4.","การหาทิศ"],
+    ["5.","การเดินเรือ/ควบคุมอากาศยาน SAR"],
+    ["6.","อุตุนิยมวิทยาทางราชการ"],
+    ["7.","กฎบัตรสหประชาชาติ"],
+    ["8.","ข่าวบริการโทรคมนาคม"],
+    ["9.","ข่าวอื่นๆ"]
+  ]},
+
+  { title:"⏰ ชั่วโมงทำงานสถานี", rows:[
+    ["ประเภท 1 (H24)","24 ชั่วโมง — เปิดตลอด"],
+    ["ประเภท 2 (H16)","16 ชั่วโมง"],
+    ["ประเภท 3 (H8)","8 ชั่วโมง"],
+    ["ประเภท 4","< 8 ชั่วโมง"],
+    ["💡 จำ","24/16/8/น้อยกว่า 8"]
+  ]},
+
+  { title:"⚖️ ใบอนุญาต พ.ร.บ.วิทยุ 2498", rows:[
+    ["1. ทำ","180 วัน"],
+    ["2. มี","1 ปี"],
+    ["3. ใช้","ตลอดอายุเครื่อง ⭐"],
+    ["4. นำเข้า","180 วัน"],
+    ["5. นำออก","30 วัน (สั้นสุด)"],
+    ["6. ค้า ทั่วไป","1 ปี"],
+    ["6. ค้า (ซ่อม)","5 ปี"],
+    ["7. ตั้งสถานี","ตลอดเวลาใช้ ⭐"],
+    ["8. พนักงาน","5 ปี"],
+    ["9. รับข่าวโฆษณา","1 ปี"]
+  ]},
+
+  { title:"🛰️ COSPAS-SARSAT 3 ระบบ", rows:[
+    ["LEOSAR","วงโคจรต่ำ 850-1,000 km"],
+    ["LEOSAR แม่นยำ","2-5 km (Doppler)"],
+    ["GEOSAR","คางฟ้า 36,000 km"],
+    ["GEOSAR แม่นยำ","ต้องมี GPS (50-100 m)"],
+    ["MEOSAR","วงโคจรกลาง 19,000-24,000 km"],
+    ["ความถี่","406-406.1 MHz"],
+    ["ปีที่เริ่ม","1979"],
+    ["4 ประเทศก่อตั้ง","แคนาดา + ฝรั่งเศส + สหรัฐฯ + รัสเซีย"]
+  ]},
+
+  { title:"💬 IMO SMCP Message Markers", rows:[
+    ["Question","ขึ้นต้นเมื่อจะถาม"],
+    ["Answer","ตอบคำถาม"],
+    ["Instruction","คำสั่ง (ต้องทำ)"],
+    ["Advice","คำแนะนำ"],
+    ["Request","ขอร้อง"],
+    ["Information","แจ้งข้อมูล"],
+    ["Warning","คำเตือน อันตราย"],
+    ["Intention","แสดงเจตนา"],
+    ["Reason ⭐","ใช้แทน 'because' เท่านั้น"]
+  ]},
+
+  { title:"📡 DSC — Categories & Call Types", rows:[
+    ["── Categories (ประเภท) ──",""],
+    ["1. Distress","แจ้งภัย"],
+    ["2. Urgency","ดวน"],
+    ["3. Safety","ปลอดภัย"],
+    ["4. Routine","ทั่วไป"],
+    ["── Call Types (รูปแบบ) ──",""],
+    ["1. Distress call","แจ้งภัย"],
+    ["2. All ships","ทุกลำ"],
+    ["3. Individual","เฉพาะสถานี"],
+    ["4. Semi/Auto","กึ่ง/อัตโนมัติ"]
+  ]},
+
+  { title:"📅 ไทม์ไลน์สำคัญ GMDSS", rows:[
+    ["เม.ย. 2455","ไททานิคจม >1,500 คน"],
+    ["1914","SOLAS 1914 ฉบับแรก"],
+    ["1960, 1974","SOLAS แก้ไข"],
+    ["1979","COSPAS-SARSAT เริ่ม"],
+    ["1 ก.พ. 2535","GMDSS เริ่มใช้บางส่วน"],
+    ["1 ก.พ. 2542 ⭐","GMDSS ใช้เต็มระบบ"],
+    ["20 เม.ย. 2426","ไทยเข้า ITU"],
+    ["22 ม.ค. 2498","พ.ร.บ.วิทยุคมนาคม"],
+    ["พ.ศ.2568","Inmarsat-7 เริ่ม"],
+    ["พ.ศ.2569","Inmarsat-8 เริ่ม"]
+  ]},
+
+  { title:"🚨 3 สัญญาณแจ้งเหตุ — เปรียบเทียบ", rows:[
+    ["MAYDAY","อันตรายร้ายแรง ต้องการช่วยทันที"],
+    ["MAYDAY ที่มา","'M\'aidez' ฝรั่งเศส = Help me"],
+    ["PAN PAN","ฉุกเฉิน ยังไม่ถึง MAYDAY"],
+    ["PAN PAN ที่มา","'Panne' ฝรั่งเศส = ขัดข้อง/พัง"],
+    ["SECURITE","ความปลอดภัยทั่วไป"],
+    ["SECURITE ใช้กับ","อุตุนิยม คำเตือนเดินเรือ"],
+    ["💡 ทั้ง 3","พูดทวน 3 ครั้งนำการเรียก"]
+  ]},
+
+  { title:"📞 ขั้นตอนการเรียกขาน VHF (3-2-3)", rows:[
+    ["1. เรียก","สถานีถูกเรียก × 3 ครั้ง"],
+    ["2. คำว่า","'THIS IS' หรือ 'DE' (DELTA ECHO)"],
+    ["3. ระบุตัว","สถานีตน × 3 ครั้ง"],
+    ["4. ลงท้าย","'OVER'"],
+    ["5. ไม่ตอบ","รอ 2 นาที เรียกซ้ำ"],
+    ["6. ครบ 3 ครั้ง","ต้องรอ 3 นาทีจึงเรียกใหม่"],
+    ["7. พร้อมรับ","ตอบ 'GO AHEAD'"],
+    ["8. ขอเวลา","ตอบ 'STAND BY...'"]
+  ]},
+
+  { title:"🆘 EPIRB / SART / AIS-SART", rows:[
+    ["EPIRB ความถี่","406-406.1 MHz (ดาวเทียม)"],
+    ["EPIRB เก่า","121.5 MHz (อากาศยาน)"],
+    ["EPIRB Float-free","ลอยน้ำ-เปิดเองอัตโนมัติ"],
+    ["EPIRB Manual","กดปุ่มเปิดเอง"],
+    ["EPIRB ลงทะเบียน","www.406registration.com"],
+    ["SART","X-Band 9 GHz (Radar)"],
+    ["SART แสดงผล","แถบจุดบนจอเรดาร์"],
+    ["AIS-SART","VHF AIS (CH87B/CH88B)"],
+    ["AIS-SART แสดงผล","จุดบน AIS Receiver"]
+  ]},
+
+  { title:"🛰️ Inmarsat รุ่นต่างๆ — เต็ม", rows:[
+    ["I-5","Ka-band, GX, 5 ดวง"],
+    ["I-5 GX","Download 50 Mbps, Upload 5 Mbps"],
+    ["I-6","Hybrid L-band + Ka-band"],
+    ["I-6 บริการ","ELERA + Global Xpress"],
+    ["I-7","เริ่ม พ.ศ.2568"],
+    ["I-8","เริ่ม พ.ศ.2569"],
+    ["ELERA","L-band — IoT, ความเชื่อถือสูง"],
+    ["Inmarsat-C","Store-Forward 600 bps, ไม่มีเสียง"],
+    ["Inmarsat-C รองรับ","GMDSS, SSAS, SafetyNET"],
+    ["ORCHESTRA","Hybrid GEO+LEO+5G"]
+  ]},
+
+  { title:"📡 AIS Class A vs B", rows:[
+    ["── Class A (บังคับ) ──",""],
+    ["เรือ ≥ 300 GRT","เดินทางระหว่างประเทศ"],
+    ["เรือโดยสาร","ทุกขนาด"],
+    ["เรือสินค้า ≥ 500 GRT","ในประเทศ"],
+    ["── Class B (สมัครใจ) ──",""],
+    ["เรือเล็ก","ส่วนตัว/ประมง"],
+    ["กำลังส่ง","ต่ำกว่า Class A"],
+    ["ระยะ","สั้นกว่า"]
+  ]},
+
+  { title:"🏛️ ITU — ข้อมูลสำคัญ", rows:[
+    ["ชื่อเต็ม","International Telecommunication Union"],
+    ["ตั้งเมื่อ","พ.ศ.2408 (ค.ศ.1865)"],
+    ["สำนักงานใหญ่","กรุงเจนีวา สวิตเซอร์แลนด์"],
+    ["จำนวนสมาชิก","194 ประเทศ"],
+    ["3 ภาคส่วน","ITU-R / ITU-T / ITU-D"],
+    ["ITU-R","บริหารความถี่วิทยุ"],
+    ["ITU-T","กำหนดมาตรฐานโทรคมนาคม"],
+    ["ITU-D","พัฒนาในประเทศกำลังพัฒนา"],
+    ["3 Regions","R1=ยุโรป-อัฟริกา, R2=อเมริกา, R3=เอเชีย"],
+    ["ไทยเข้าสมาชิก","20 เมษายน 2426"]
+  ]},
+
+  { title:"⚖️ มาตราสำคัญ พ.ร.บ.วิทยุ 2498", rows:[
+    ["มาตรา 16","ห้ามส่งข้อความเท็จที่เสียหายต่อชาติ"],
+    ["มาตรา 17","ห้ามดักรับข่าวที่ไม่ได้ส่งถึงตนแล้วเปิดเผย"],
+    ["💡 จำ","16=เท็จ, 17=ดักรับ"],
+    ["ประกาศใช้","22 มกราคม 2498 (ค.ศ.1955)"],
+    ["โดย","รัชกาลที่ 9"],
+    ["ยกเลิกฉบับเก่า","พ.ร.บ.วิทยุ พ.ศ.2478-2497"]
+  ]},
+
+  { title:"🔧 ใบอนุญาตอายุ 5 ปี (จำง่าย)", rows:[
+    ["ใบอนุญาตพนักงานวิทยุ","5 ปี"],
+    ["ใบอนุญาตค้าเครื่อง (ซ่อม)","5 ปี"],
+    ["💡 จำ","ทั้ง 2 ที่อายุ 5 ปี = พนักงาน + ซ่อม"]
+  ]},
+
+  { title:"🌐 หน่วยงานที่ควรรู้", rows:[
+    ["ITU","กำกับโทรคมนาคมโลก (UN)"],
+    ["IMO","กำกับการเดินเรือโลก (UN)"],
+    ["ICAO","กำกับการบินพลเรือนโลก (UN)"],
+    ["MRCC","ศูนย์ประสาน SAR ทางทะเล"],
+    ["RCC","ศูนย์ประสาน SAR (ทั่วไป)"],
+    ["MCC","Mission Control (COSPAS-SARSAT)"],
+    ["LUT","Local User Terminal (รับสัญญาณจากดาวเทียม)"],
+    ["กสทช. (ไทย)","กำกับวิทยุในไทย ปัจจุบัน"],
+    ["กรมไปรษณีย์โทรเลข","กำกับวิทยุในไทย เดิม"],
+    ["ศรชล. (THAI-MECC)","อำนวยการรักษาผลประโยชน์ทางทะเล"],
+    ["VTC","ควบคุมการจราจรในท่าเรือ (กรมเจ้าท่า)"]
+  ]}
+];
+
+// ===== STATE =====
+let fcCards = [], fcIndex = 0, fcFlipped = false;
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+
+// ===== INIT =====
+function init() {
+  document.getElementById('subjectIcon').textContent = '📡';
+  document.getElementById('subjectName').textContent = 'การสื่อสารสากล';
+  document.getElementById('overviewLabel').textContent = 'เนื้อหา ' + chapters.length + ' บท — คลิกการ์ดเพื่อดูรายละเอียด';
+
+  // Build chapter filters
+  const chNums = [...new Set(flashcards.map(c => c.ch))].sort((a,b)=>a-b);
+  const fcSel = document.getElementById('fcChapterFilter');
+  const qzSel = document.getElementById('quizChapterFilter');
+  chNums.forEach(n => {
+    const ch = chapters.find(c => c.num === n);
+    const label = ch ? `บทที่ ${n} — ${ch.title}` : `บทที่ ${n}`;
+    fcSel.innerHTML += `<option value="${n}">${label}</option>`;
+    qzSel.innerHTML += `<option value="${n}">${label}</option>`;
+  });
+
+  renderChapters();
+  renderReference();
+  initFlashcards();
+}
+
+function showScreen(name, btn) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+// ===== CHAPTERS =====
+function renderChapters() {
+  const grid = document.getElementById('chaptersGrid');
+  grid.innerHTML = chapters.map(c => {
+    const detailHTML = (c.detail||[]).map(d => `
+      <div style="margin-top:10px">
+        <div style="font-size:10px;font-weight:600;color:#5EEAD4;text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;border-bottom:1px solid rgba(255,255,255,0.07);padding-bottom:4px">${d.h}</div>
+        <div style="font-size:12px;color:var(--white);line-height:1.7;opacity:.85">${(d.b||'').split('|').map(s=>`<p style="margin-bottom:3px">• ${s.trim()}</p>`).join('')}</div>
+      </div>
+    `).join('');
+    const topicsHTML = (c.topics||[]).map(t => `<span class="topic-tag">${t}</span>`).join('');
+    const summaryHTML = c.summary ? `<div style="font-size:12px;color:#5EEAD4;margin-bottom:10px;line-height:1.5;font-style:italic;opacity:.85">${c.summary}</div>` : '';
+    return `
+      <div class="chapter-card" onclick="this.querySelector('.ch-detail').style.display=this.querySelector('.ch-detail').style.display==='none'?'block':'none'; this.querySelector('.ch-toggle').textContent=this.querySelector('.ch-detail').style.display==='none'?'▼ คลิกดูรายละเอียด':'▲ ซ่อน'">
+        <div class="ch-num">บทที่ ${c.num}</div>
+        <div class="ch-title">${c.title}</div>
+        ${summaryHTML}
+        <div class="ch-topics">${topicsHTML}</div>
+        ${detailHTML ? `<div class="ch-detail" style="display:none;margin-top:10px;border-top:1px solid var(--border);padding-top:8px">${detailHTML}</div><div class="ch-toggle" style="font-size:10px;color:var(--muted);margin-top:8px">▼ คลิกดูรายละเอียด</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ===== FLASHCARDS =====
+function initFlashcards(filter='all') {
+  fcCards = filter === 'all' ? [...flashcards] : flashcards.filter(c => String(c.ch) === String(filter));
+  fcIndex = 0;
+  renderCard();
+}
+function filterFlashcards() {
+  initFlashcards(document.getElementById('fcChapterFilter').value);
+}
+function shuffleCards() {
+  for(let i=fcCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcCards[i],fcCards[j]]=[fcCards[j],fcCards[i]];}
+  fcIndex=0; renderCard();
+}
+function resetCards() { fcIndex=0; renderCard(); }
+function renderCard() {
+  if(!fcCards.length) return;
+  const card = fcCards[fcIndex];
+  fcFlipped = false;
+  document.getElementById('cardInner').classList.remove('flipped');
+  document.getElementById('cardChapterLabel').textContent = `บทที่ ${card.ch}`;
+  document.getElementById('cardChapterLabel2').textContent = `บทที่ ${card.ch} — คำตอบ`;
+  document.getElementById('cardQuestion').textContent = card.q;
+  document.getElementById('cardAnswer').innerHTML = card.a;
+  document.getElementById('fcCounter').textContent = `${fcIndex+1} / ${fcCards.length}`;
+  document.getElementById('cardProgressFill').style.width = ((fcIndex+1)/fcCards.length*100).toFixed(0)+'%';
+}
+function flipCard() { fcFlipped=!fcFlipped; document.getElementById('cardInner').classList.toggle('flipped',fcFlipped); }
+function nextCard() { if(fcIndex<fcCards.length-1){ fcIndex++; renderCard(); } }
+function prevCard() { if(fcIndex>0){ fcIndex--; renderCard(); } }
+
+// ===== QUIZ =====
+function startQuiz() {
+  const chFilter = document.getElementById('quizChapterFilter').value;
+  const count = parseInt(document.getElementById('quizCount').value);
+  let pool = chFilter==='all' ? [...quizData] : quizData.filter(q => String(q.ch)===String(chFilter));
+  pool = pool.sort(()=>Math.random()-.5).slice(0, Math.min(count,pool.length));
+  quizQuestions=pool; quizIndex=0; quizScore=0;
+  document.getElementById('quizStartScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='none';
+  document.getElementById('quizActiveScreen').style.display='block';
+  renderQuestion();
+}
+function renderQuestion() {
+  if(quizIndex>=quizQuestions.length){ showResult(); return; }
+  quizAnswered=false;
+  const q=quizQuestions[quizIndex];
+  const total=quizQuestions.length;
+  document.getElementById('quizQLabel').textContent=`${quizIndex+1} / ${total}`;
+  document.getElementById('quizProgressFill').style.width=(quizIndex/total*100).toFixed(0)+'%';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+  document.getElementById('quizChapterTag').textContent=`บทที่ ${q.ch}`;
+  document.getElementById('quizQText').textContent=q.q;
+  document.getElementById('quizExplanation').classList.remove('visible');
+  document.getElementById('quizNextBtn').style.display='none';
+  const opts=document.getElementById('quizOptions');
+  opts.innerHTML=q.opts.map((o,i)=>`
+    <div class="quiz-option" onclick="answerQuiz(${i})" id="opt-${i}">
+      <span class="opt-letter">${'ABCD'[i]}</span><span>${o}</span>
+    </div>`).join('');
+}
+function answerQuiz(idx) {
+  if(quizAnswered) return;
+  quizAnswered=true;
+  const q=quizQuestions[quizIndex];
+  if(idx===q.ans) quizScore++;
+  document.querySelectorAll('.quiz-option').forEach((el,i)=>{
+    el.classList.add('disabled');
+    if(i===q.ans) el.classList.add('correct');
+    else if(i===idx&&idx!==q.ans) el.classList.add('wrong');
+  });
+  const exp=document.getElementById('quizExplanation');
+  exp.innerHTML=`<strong>${idx===q.ans?'✓ ถูกต้อง':'✗ ไม่ถูกต้อง'}</strong> — ${q.exp}`;
+  exp.classList.add('visible');
+  document.getElementById('quizNextBtn').style.display='block';
+  document.getElementById('quizScoreBadge').textContent=`${quizScore} คะแนน`;
+}
+function nextQuestion() { quizIndex++; renderQuestion(); }
+function showResult() {
+  document.getElementById('quizActiveScreen').style.display='none';
+  document.getElementById('quizResultScreen').style.display='block';
+  const total=quizQuestions.length;
+  const pct=Math.round(quizScore/total*100);
+  document.getElementById('resultScore').textContent=pct+'%';
+  document.getElementById('resCorrect').textContent=quizScore;
+  document.getElementById('resWrong').textContent=total-quizScore;
+  document.getElementById('resTotal').textContent=total;
+  let grade,color;
+  if(pct>=80){grade='🏆 ยอดเยี่ยม — พร้อมสอบ!';color='var(--green)';}
+  else if(pct>=60){grade='📘 ผ่าน — ทบทวนเพิ่มเติม';color='var(--gold)';}
+  else{grade='📖 ต้องทบทวน — ศึกษาเนื้อหาอีกครั้ง';color='var(--red)';}
+  const el=document.getElementById('resultGrade');
+  el.textContent=grade; el.style.color=color;
+}
+
+// ===== REFERENCE =====
+function renderReference() {
+  const grid=document.getElementById('refGrid');
+  if(!referenceData||!referenceData.length){ grid.innerHTML='<p style="color:var(--muted)">ยังไม่มีตารางอ้างอิง</p>'; return; }
+  grid.innerHTML=referenceData.map(sec=>`
+    <div class="ref-card">
+      <div class="ref-title">${sec.title||sec.t}</div>
+      <table class="ref-table">
+        ${(sec.rows||[]).map(r=>`<tr><td>${r[0]}</td><td class="val">${r[1]}</td></tr>`).join('')}
+      </table>
+    </div>`).join('');
+}
+
+init();
+
+</script>
+</body>
+</html>

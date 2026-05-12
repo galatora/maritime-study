@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สื่อการสอน สสท.ทร. พ.ศ.2568 — หน้าหลัก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0F1B2E;
+  --navy2: #1A2942;
+  --cyan: #5EEAD4;
+  --gold: #FCD34D;
+  --white: #F1F5F9;
+  --muted: #94A3B8;
+  --border: rgba(94,234,212,0.18);
+  --card: rgba(167,243,208,0.04);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;-webkit-font-smoothing:antialiased}
+
+.header{
+  background:var(--navy2);border-bottom:1px solid var(--border);
+  padding:16px 2rem;display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:100;
+}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,#5EEAD4,#14B8A6);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 14px rgba(94,234,212,0.35);flex-shrink:0}
+.logo-text{font-size:16px;font-weight:700;color:var(--white)}
+.logo-sub{font-size:11px;color:var(--muted)}
+
+.main{max-width:1000px;margin:0 auto;padding:3rem 2rem}
+
+.hero{text-align:center;margin-bottom:3rem}
+.hero-title{font-size:clamp(22px,4vw,34px);font-weight:700;line-height:1.3;margin-bottom:12px}
+.hero-title span{color:var(--cyan)}
+.hero-sub{font-size:14px;color:var(--muted);line-height:1.6;max-width:560px;margin:0 auto}
+
+.section-label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+
+.subject-card{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--accent-border);border-radius:14px;
+  padding:1.2rem;text-decoration:none;color:var(--white);
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.subject-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--accent);opacity:0;transition:opacity .2s}
+.subject-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 30px -8px rgba(0,0,0,.4);background:var(--accent-dim)}
+.subject-card:hover::before{opacity:1}
+
+.sc-icon{font-size:28px;flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--accent-dim);border-radius:10px;border:1px solid var(--accent-border)}
+.sc-body{flex:1;min-width:0}
+.sc-name{font-size:14px;font-weight:700;margin-bottom:5px;line-height:1.3}
+.sc-desc{font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.sc-meta{display:flex;align-items:center;justify-content:space-between}
+.sc-badge{font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--accent-dim);border:1px solid var(--accent-border);color:var(--accent)}
+.sc-arrow{font-size:11px;color:var(--accent);font-weight:600;opacity:0;transition:opacity .2s}
+.subject-card:hover .sc-arrow{opacity:1}
+
+.footer{text-align:center;padding:2rem;margin-top:2rem;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+
+@media(max-width:600px){.main{padding:1.5rem 1rem}.hero-title{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="logo-icon">📚</div>
+  <div>
+    <div class="logo-text">สื่อการสอน สสท.ทร.</div>
+    <div class="logo-sub">คู่มือการศึกษา พ.ศ.2568</div>
+  </div>
+</header>
+<main class="main">
+  <div class="hero">
+    <div class="hero-title">เลือก<span>วิชา</span>ที่ต้องการเรียน</div>
+    <div class="hero-sub">สื่อการสอนครบทุกวิชา — Flashcard, ข้อสอบฝึกหัด, ภาพรวมเนื้อหา และตารางอ้างอิง</div>
+  </div>
+  <div class="section-label">วิชาทั้งหมด 7 วิชา</div>
+  <div class="grid">
+    
+    <a class="subject-card" href="maritime.html" style="--accent:#5EEAD4;--accent-dim:rgba(94,234,212,0.15);--accent-border:rgba(94,234,212,0.3)">
+      <div class="sc-icon">📡</div>
+      <div class="sc-body">
+        <div class="sc-name">การสื่อสารสากล</div>
+        <div class="sc-desc">คู่มือ สสท.ทร. พ.ศ.2568 — GMDSS, MMSI, ITU, ความถี่, สัญญาณ Q, พ.ร.บ.วิทยุคมนาคม</div>
+        <div class="sc-meta">
+          <span class="sc-badge">11 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="rachanavy.html" style="--accent:#FCD34D;--accent-dim:rgba(252,211,77,0.15);--accent-border:rgba(252,211,77,0.3)">
+      <div class="sc-icon">⚓</div>
+      <div class="sc-body">
+        <div class="sc-name">ระเบียบปฏิบัติการสื่อสารราชนาวี</div>
+        <div class="sc-desc">คู่มือ สสท.ทร. พ.ศ.2568 — ข่าว วิทยุโทรเลข วิทยุโทรศัพท์ การปฏิบัติงานสถานี</div>
+        <div class="sc-meta">
+          <span class="sc-badge">5 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="navsystem.html" style="--accent:#86EFAC;--accent-dim:rgba(134,239,172,0.15);--accent-border:rgba(134,239,172,0.3)">
+      <div class="sc-icon">🛰️</div>
+      <div class="sc-body">
+        <div class="sc-name">ระบบการสื่อสารของราชนาวี</div>
+        <div class="sc-desc">คู่มือ สสท.ทร. พ.ศ.2568 — ระบบสื่อสาร ดาวเทียม C4ISR ไซเบอร์ EW</div>
+        <div class="sc-meta">
+          <span class="sc-badge">18 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="english.html" style="--accent:#FDBA74;--accent-dim:rgba(253,186,116,0.15);--accent-border:rgba(253,186,116,0.3)">
+      <div class="sc-icon">🇬🇧</div>
+      <div class="sc-body">
+        <div class="sc-name">ภาษาอังกฤษ</div>
+        <div class="sc-desc">ALC Books 12-15 — Vocabulary, Grammar, Phrasal Verbs, Reported Speech</div>
+        <div class="sc-meta">
+          <span class="sc-badge">24 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="regs.html" style="--accent:#FCD34D;--accent-dim:rgba(252,211,77,0.15);--accent-border:rgba(252,211,77,0.3)">
+      <div class="sc-icon">⚖️</div>
+      <div class="sc-body">
+        <div class="sc-name">ระเบียบและข้อบังคับ</div>
+        <div class="sc-desc">พ.ร.บ.วินัยทหาร 2476 การเคารพ ทัณฑ์ การลา สารบรรณ จัดซื้อจัดจ้าง</div>
+        <div class="sc-meta">
+          <span class="sc-badge">12 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="cyber.html" style="--accent:#5EEAD4;--accent-dim:rgba(94,234,212,0.15);--accent-border:rgba(94,234,212,0.3)">
+      <div class="sc-icon">🛡️</div>
+      <div class="sc-body">
+        <div class="sc-name">ความมั่นคงปลอดภัยไซเบอร์</div>
+        <div class="sc-desc">CompTIA Security+ กฎหมายไซเบอร์ไทย 2562 — CIA Triad, OWASP, NIST</div>
+        <div class="sc-meta">
+          <span class="sc-badge">14 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+    <a class="subject-card" href="elcom.html" style="--accent:#FDBA74;--accent-dim:rgba(253,186,116,0.15);--accent-border:rgba(253,186,116,0.3)">
+      <div class="sc-icon">⚡</div>
+      <div class="sc-body">
+        <div class="sc-name">อิเล็กทรอนิกส์และคอมพิวเตอร์</div>
+        <div class="sc-desc">ไฟฟ้าและอิเล็กทรอนิกส์เบื้องต้น กฎโอห์ม วงจร AC/DC Hardware OS</div>
+        <div class="sc-meta">
+          <span class="sc-badge">14 บท</span>
+          <span class="sc-arrow">เปิดเรียน →</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</main>
+<footer class="footer">สสท.ทร. พ.ศ.2568 — สื่อการสอนดิจิทัล</footer>
+</body>
+</html>
